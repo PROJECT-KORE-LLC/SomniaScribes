@@ -2930,8 +2930,11 @@
                 </div>
                 <div class="ctrl-row" style="margin-top: 10px;">
                     <label style="color: var(--primary);">Master volume</label>
-                    <input type="range" class="ctrl-slider" id="master-gain-slider" min="0" max="2" step="0.1" value="1" oninput="setMasterGain(this.value)">
+                    <input type="range" class="ctrl-slider" id="master-gain-slider" min="0" max="1" step="0.05" value="0.7" aria-label="Master volume" oninput="setMasterGain(this.value)">
                 </div>
+                <div class="ctrl-row"><label for="audio-sleep-timer">Sleep timer</label><select id="audio-sleep-timer" class="audio-sleep-select" onchange="setAudioSleep(this.value)"><option value="0">Off</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="480">8 hours</option></select></div>
+                <p id="audio-sleep-status" class="audio-status" aria-live="polite"></p>
+                <p id="audio-status" class="audio-status" role="status">Ambience paused</p>
                 <div id="mixer-container" style="display:flex; flex-direction:column; gap:10px; margin-top: 10px;"></div>
             </div>
 
@@ -2966,11 +2969,11 @@
                 <div class="ctrl-row"><label for="opac-slider">Glow intensity</label><input type="range" class="ctrl-slider" id="opac-slider" min="0" max="1" step="0.1" value="0.3" oninput="updateVar('--glow-opac', this.value); saveCurrentState();"></div>
                 <div class="ctrl-row"><label>Brightness</label><input type="range" class="ctrl-slider" id="bright-slider" min="0.2" max="2" step="0.1" value="0.85" oninput="updateVar('--bg-bright', this.value); saveCurrentState();"></div>
                 <div class="ctrl-row"><label>Zoom</label><input type="range" class="ctrl-slider" id="zoom-slider" min="1" max="2" step="0.1" value="1" oninput="updateVar('--bg-zoom', this.value); saveCurrentState();"></div>
-                <div class="ctrl-row"><label>Density</label><input type="range" class="ctrl-slider" id="density-slider" min="10" max="200" value="50" step="10" oninput="updateParticleDensity(this.value); saveCurrentState();"></div>
+                <div class="ctrl-row"><label>Density</label><input type="range" class="ctrl-slider" id="density-slider" min="0" max="200" value="50" step="10" oninput="updateParticleDensity(this.value); saveCurrentState();"></div>
                 <div class="ctrl-row"><label for="glow-size-slider">Glow size</label><input type="range" class="ctrl-slider" id="glow-size-slider" min="0.25" max="2" step="0.05" value="1" oninput="updateVar('--glow-size',this.value);saveCurrentState()"></div>
                 <div class="ctrl-row"><label for="particle-size-slider">Particle size</label><input type="range" class="ctrl-slider" id="particle-size-slider" min="0.25" max="4" step="0.1" value="1" oninput="updateVar('--particle-size',this.value);saveCurrentState()"></div>
                 <div class="ctrl-row"><label for="particle-opacity-slider">Particle intensity</label><input type="range" class="ctrl-slider" id="particle-opacity-slider" min="0" max="1" step="0.05" value="0.65" oninput="updateVar('--particle-opacity',this.value);saveCurrentState()"></div>
-                <div class="ctrl-row" style="margin-top: 5px;"><label>Low GPU</label><input type="checkbox" id="lowGpuToggle" style="accent-color: var(--primary); transform: scale(1.2);" onclick="toggleLowGpu()"></div>
+                <div class="ctrl-row" style="margin-top: 5px;"><label for="lowGpuToggle">Low GPU</label><input type="checkbox" id="lowGpuToggle" style="accent-color: var(--primary); transform: scale(1.2);" onclick="toggleLowGpu()"></div>
             </div>
 
             <div id="tab-pomodoro" class="tab-content">
@@ -3530,7 +3533,7 @@
                     document.documentElement.className = state.bodyClass || 'lunar-mode';
                     document.getElementById('glow-layer').className = state.glowClass || 'glow-pulse';
                     window.particleType = state.particleType || 'dust';
-                    window.particleCount = state.particleCount || 50;
+                    window.particleCount = state.particleCount ?? 50;
 
                     if (state.vars) {
                         updateVar('--anim-speed', state.vars.speed);
@@ -3608,7 +3611,7 @@
                     particleSize: getComputedStyle(document.documentElement).getPropertyValue('--particle-size').trim(),
                     pOpacity: getComputedStyle(document.documentElement).getPropertyValue('--particle-opacity').trim()
                 },
-                audio: Object.keys(activeAudio).map(id => ({ id: id, vol: document.getElementById(`vol-${id}`).value }))
+                audio: Object.keys(activeAudio).map(id => ({ id, vol: activeAudio[id].vol }))
             };
 
             savedVault.push(state);
@@ -3641,7 +3644,9 @@
             }
         }
 
+        let presetRevision=0;
         async function loadPreset(index) {
+            const rev=++presetRevision;
             const state = savedVault[index];
             if (!state) return;
 
@@ -3661,6 +3666,7 @@
 
             } else if (state.bgKey) {
                 const blob = await getMedia(state.bgKey);
+                if(rev!==presetRevision)return;
                 if(blob) {
                     document.getElementById('bg-anchor').style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
                     localStorage.setItem('somnia_active_bg_key', state.bgKey);
@@ -3683,17 +3689,7 @@
             if(document.getElementById('zoom-slider')) document.getElementById('zoom-slider').value = state.vars.zoom;
             if(document.getElementById('density-slider')) document.getElementById('density-slider').value = state.particleCount;
 
-            stopAllAudio(); 
-            if(state.audio) {
-                state.audio.forEach(track => {
-                    const sound = soundLibrary.find(s => s.id === track.id) || customAudioLibrary.find(s => s.id === track.id);
-                    if (sound) {
-                        const slider = document.getElementById(`vol-${track.id}`);
-                        if (slider) slider.value = track.vol; 
-                        toggleStem(track.id, sound.url); 
-                    }
-                });
-            }
+            applyAudioMix(state.audio);
             saveCurrentState();
         }
 
@@ -3726,16 +3722,168 @@
         ];
         let customAudioLibrary = [];
 
+        // BLOCK 04 — smooth, cancellable audio transitions.
+        const ambientLoopIds = new Set(['cat','clock','crickets','fire','frogs','owls','rain','raven','simmeringpot','thunder','windchimes','winterwind']);
+        const audioLoopBudget = 48 * 1024 * 1024;
+        let loopBytes = 0, audioLimitNode, audioSleepDeadline = null, audioSleepInterval = null;
+        const retiringAudio = new Set(), streamOnlyAudio = new Set();
+        const clampAudio = (value,fallback=.5) => Number.isFinite(Number(value)) ? Math.max(0,Math.min(1,Number(value))) : fallback;
+        function audioStatus(text){const el=document.getElementById('audio-status');if(el)el.textContent=text;}
         function initAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                masterGainNode = audioCtx.createGain();
-                masterGainNode.gain.value = document.getElementById('master-gain-slider') ? document.getElementById('master-gain-slider').value : 1;
-                masterGainNode.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            try {
+                if (!audioCtx) {
+                    const Context=window.AudioContext || window.webkitAudioContext;
+                    if(!Context)throw Error('Web Audio unavailable');
+                    audioCtx = new Context();
+                    masterGainNode = audioCtx.createGain();
+                    masterGainNode.gain.value = clampAudio(document.getElementById('master-gain-slider')?.value, .7);
+                    // Gentle peak control protects against several overlapping stems.
+                    audioLimitNode = audioCtx.createDynamicsCompressor();
+                    audioLimitNode.threshold.value=-12;audioLimitNode.knee.value=18;audioLimitNode.ratio.value=5;audioLimitNode.attack.value=.015;audioLimitNode.release.value=.35;
+                    masterGainNode.connect(audioLimitNode);audioLimitNode.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') audioCtx.resume().catch(()=>{});
+                return true;
+            }catch(e){audioStatus('Audio unavailable in this browser.');return false;}
         }
-        function setMasterGain(val) { if (masterGainNode) masterGainNode.gain.value = val; }
+        function smoothGain(param,value,seconds=.35) {
+            const now=audioCtx.currentTime;
+            if(typeof param.cancelAndHoldAtTime==='function')param.cancelAndHoldAtTime(now);
+            else {const current=param.value;param.cancelScheduledValues(now);param.setValueAtTime(current,now);}
+            param.linearRampToValueAtTime(value,now+seconds);
+        }
+        function setMasterGain(val) {
+            const volume=clampAudio(val,.7);
+            if(masterGainNode)smoothGain(masterGainNode.gain,volume,.18);
+            try{localStorage.setItem('somnia_master_volume',String(volume));}catch(e){}
+        }
+        function restoreAudioSettings(){
+            try{const v=localStorage.getItem('somnia_master_volume');if(v!==null)document.getElementById('master-gain-slider').value=clampAudio(v,.7);}catch(e){}
+        }
+        function audioCardState(id,mode){
+            const card=document.getElementById('card-'+id);
+            if(!card)return;
+            card.classList.toggle('playing',mode==='playing');
+            card.classList.toggle('loading',mode==='loading');
+            const btn=card.querySelector('.mixer-btn');if(btn){btn.setAttribute('aria-pressed',String(mode!=='off'));btn.title=mode==='loading'?'Preparing loop — click to cancel':mode==='playing'?'Playing — click to stop':'Play sound';}
+        }
+        function syncAudioStatus(){
+            const tracks=Object.values(activeAudio);
+            if(tracks.some(t=>t.state==='loading'))audioStatus('Preparing ambience…');
+            else if(tracks.length)audioStatus(tracks.length+' sound'+(tracks.length===1?'':'s')+' playing');
+            else audioStatus('Ambience paused');
+        }
+        function releaseTrack(track){
+            if(track.released)return;
+            track.released=true;retiringAudio.delete(track);
+            if(track.stopTimer)clearTimeout(track.stopTimer);
+            try{track.controller?.abort();}catch(e){}
+            try{if(track.audio){track.audio.pause();track.audio.removeAttribute('src');track.audio.load();}}catch(e){}
+            try{if(track.bufferSource)track.bufferSource.stop();}catch(e){}
+            try{track.source?.disconnect();track.gain?.disconnect();}catch(e){}
+            if(track.bytes){loopBytes=Math.max(0,loopBytes-track.bytes);track.bytes=0;}
+            track.source=null;track.bufferSource=null;track.audio=null;
+        }
+        function stopStem(id,seconds=.85){
+            const track=activeAudio[id];if(!track)return;
+            delete activeAudio[id];audioCardState(id,'off');
+            if(track.state==='loading' || !track.source || !seconds){releaseTrack(track);}
+            else{
+                retiringAudio.add(track);
+                try{smoothGain(track.gain.gain,0,seconds);if(track.bufferSource)track.bufferSource.stop(audioCtx.currentTime+seconds+.03);}catch(e){}
+                track.stopTimer=setTimeout(()=>releaseTrack(track),seconds*1000+100);
+            }
+            syncAudioStatus();
+        }
+        // Match the tail of a natural sound to its head with a short overlap, then loop
+        // from the first untouched head sample. No JS timers are needed at the loop seam.
+        function smoothLoopBuffer(buffer){
+            const count=Math.min(Math.floor(buffer.sampleRate*.28),Math.floor(buffer.length/8));
+            if(count<2)return 0;
+            for(let ch=0;ch<buffer.numberOfChannels;ch++){
+                const a=buffer.getChannelData(ch),end=buffer.length-count;
+                for(let i=0;i<count;i++){const t=i/(count-1),mix=.5-.5*Math.cos(Math.PI*t);a[end+i]=a[end+i]*(1-mix)+a[i]*mix;}
+            }
+            return count/buffer.sampleRate;
+        }
+        function trackStarted(track){
+            if(activeAudio[track.id]!==track || track.released){releaseTrack(track);return;}
+            track.state='playing';smoothGain(track.gain.gain,track.vol,1.35);audioCardState(track.id,'playing');syncAudioStatus();
+        }
+        async function startNativeTrack(track){
+            if(track.released||activeAudio[track.id]!==track)return;
+            const audio=new Audio();audio.preload='auto';audio.loop=true;audio.src=track.url;
+            track.audio=audio;track.source=audioCtx.createMediaElementSource(audio);track.source.connect(track.gain);
+            audio.addEventListener('error',()=>trackFailed(track),{once:true});
+            await audio.play();trackStarted(track);
+        }
+        function trackFailed(track){
+            if(activeAudio[track.id]!==track){releaseTrack(track);return;}
+            delete activeAudio[track.id];releaseTrack(track);audioCardState(track.id,'off');
+            audioStatus('Could not play a sound. Tap it again to retry.');
+        }
+        async function prepareTrack(track){
+            try{
+                if(ambientLoopIds.has(track.id) && !streamOnlyAudio.has(track.id) && loopBytes<audioLoopBudget && typeof fetch==='function'){
+                    try{
+                        track.controller=new AbortController();
+                        const response=await fetch(track.url,{signal:track.controller.signal});if(!response.ok)throw Error('Unavailable');
+                        const data=await response.arrayBuffer();if(track.released)return;
+                        const buffer=await audioCtx.decodeAudioData(data);if(track.released || activeAudio[track.id]!==track)return;
+                        const bytes=buffer.length*buffer.numberOfChannels*4;
+                        if(loopBytes+bytes<=audioLoopBudget){
+                            const start=smoothLoopBuffer(buffer);const source=audioCtx.createBufferSource();
+                            source.buffer=buffer;source.loop=true;source.loopStart=start;source.loopEnd=buffer.duration;
+                            track.bufferSource=source;track.source=source;track.bytes=bytes;loopBytes+=bytes;
+                            source.connect(track.gain);source.onended=()=>{if(activeAudio[track.id]!==track)releaseTrack(track);};
+                            source.start(0,start);trackStarted(track);return;
+                        }
+                    }catch(e){if(track.released)return;if(track.source)throw e;streamOnlyAudio.add(track.id);/* fall back to streaming */}
+                }
+                await startNativeTrack(track);
+            }catch(e){trackFailed(track);}
+        }
+        function ensureStem(id,url,vol){
+            const volume=clampAudio(vol);
+            if(activeAudio[id]){adjustVol(id,volume);return;}
+            for(const old of retiringAudio)if(old.id===id)releaseTrack(old);
+            if(!initAudioContext())return;
+            const gain=audioCtx.createGain();gain.gain.value=0;gain.connect(masterGainNode);
+            const track={id,url,gain,vol:volume,state:'loading',released:false};activeAudio[id]=track;
+            audioCardState(id,'loading');syncAudioStatus();prepareTrack(track);
+        }
+        function toggleStem(id,url){
+            if(activeAudio[id])stopStem(id);
+            else ensureStem(id,url,document.getElementById('vol-'+id)?.value??.5);
+        }
+        function adjustVol(id,val){const t=activeAudio[id];if(t){t.vol=clampAudio(val);if(t.state==='playing')smoothGain(t.gain.gain,t.vol,.18);}}
+        function applyAudioMix(tracks){
+            const desired=new Map((Array.isArray(tracks)?tracks:[]).map(t=>[t.id,t]));
+            for(const id of Object.keys(activeAudio))if(!desired.has(id))stopStem(id,1.15);
+            for(const [id,track] of desired){
+                const sound=soundLibrary.find(s=>s.id===id)||customAudioLibrary.find(s=>s.id===id);if(!sound)continue;
+                const volume=clampAudio(track.vol);const slider=document.getElementById('vol-'+id);if(slider)slider.value=volume;
+                ensureStem(id,sound.url,volume);
+            }
+        }
+        function stopAllAudio(){for(const id of Object.keys(activeAudio))stopStem(id);clearAudioSleep();syncAudioStatus();}
+        function clearAudioSleep(){
+            audioSleepDeadline=null;clearInterval(audioSleepInterval);audioSleepInterval=null;
+            const sel=document.getElementById('audio-sleep-timer');if(sel)sel.value='0';
+            const status=document.getElementById('audio-sleep-status');if(status)status.textContent='';
+        }
+        function tickAudioSleep(){
+            if(audioSleepDeadline===null)return;
+            const remaining=audioSleepDeadline-Date.now();
+            if(remaining<=0){for(const id of Object.keys(activeAudio))stopStem(id,2.5);clearAudioSleep();audioStatus('Sleep timer complete');return;}
+            const mins=Math.ceil(remaining/60000),h=Math.floor(mins/60),m=mins%60;
+            const status=document.getElementById('audio-sleep-status');if(status)status.textContent='Fades out in '+(h?h+'h ':'')+m+'m';
+        }
+        function setAudioSleep(minutes){
+            clearAudioSleep();const n=Number(minutes);if(![30,60,120,240,480].includes(n))return;
+            audioSleepDeadline=Date.now()+n*60000;document.getElementById('audio-sleep-timer').value=String(n);tickAudioSleep();audioSleepInterval=setInterval(tickAudioSleep,15000);
+        }
+        document.addEventListener('visibilitychange',tickAudioSleep);
 
         async function loadCustomAudio(reload = false) {
             if(reload) customAudioLibrary = [];
@@ -3752,30 +3900,27 @@
         }
 
         function initMixer() {
-            const container = document.getElementById('mixer-container');
-            const allSounds = [...customAudioLibrary, ...soundLibrary];
-            container.innerHTML = allSounds.map(track => {
-                let editBtn = track.isCustom ? `<button class="toy-btn" style="padding: 5px 10px; background:transparent; border:none; margin-right: 5px;" onclick="renameCustomItem('${track.id}', 'audio')">✏️</button>` : '';
-                let delBtn = track.isCustom ? `<button class="toy-btn" style="padding: 5px 10px; background:transparent; border:none; margin-right: 5px; color:#fb7185;" onclick="promptDeleteAudio('${track.id}')">✕</button>` : '';
-                
-                return `
-                <div class="mixer-card" id="card-${track.id}">
-                    <button class="mixer-btn" onclick="toggleStem('${track.id}', '${track.url}')">${track.name}</button>
-                    ${editBtn}
-                    ${delBtn}
-                    <input type="range" id="vol-${track.id}" class="mixer-slider" min="0" max="1" step="0.05" value="0.5" oninput="adjustVol('${track.id}', this.value)">
-                </div>
-            `}).join('');
-            Object.keys(activeAudio).forEach(id => { const c = document.getElementById(`card-${id}`); if(c) c.classList.add('playing'); });
+            const container=document.getElementById('mixer-container');
+            const oldVolumes=new Map(Array.from(container.querySelectorAll('input[type=range]')).map(el=>[el.id,el.value]));
+            container.replaceChildren();
+            for(const track of [...customAudioLibrary,...soundLibrary]){
+                const card=document.createElement('div');card.className='mixer-card';card.id='card-'+track.id;
+                const btn=document.createElement('button');btn.type='button';btn.className='mixer-btn';btn.textContent=track.name;btn.onclick=()=>toggleStem(track.id,track.url);card.appendChild(btn);
+                if(track.isCustom){
+                    for(const [symbol,label,handler] of [['✎','Rename',()=>renameCustomItem(track.id,'audio')],['×','Delete',()=>promptDeleteAudio(track.id)]]){
+                        const b=document.createElement('button');b.type='button';b.className='toy-btn mixer-mini';b.textContent=symbol;b.setAttribute('aria-label',label+' '+track.name);b.onclick=handler;card.appendChild(b);
+                    }
+                }
+                const slider=document.createElement('input');slider.type='range';slider.id='vol-'+track.id;slider.className='mixer-slider';slider.min='0';slider.max='1';slider.step='.05';slider.value=activeAudio[track.id]?.vol??oldVolumes.get(slider.id)??.5;slider.setAttribute('aria-label',track.name+' volume');slider.oninput=()=>adjustVol(track.id,slider.value);card.appendChild(slider);container.appendChild(card);
+                audioCardState(track.id,activeAudio[track.id]?.state||'off');
+            }
+            syncAudioStatus();
         }
 
         async function promptDeleteAudio(id) {
             const confirmed = await somniaConfirm("TRASH THIS SOUND?", "Are you sure you want to delete this custom audio?");
             if(confirmed) {
-                if(activeAudio[id]) {
-                    activeAudio[id].audio.pause();
-                    delete activeAudio[id];
-                }
+                stopStem(id,0);
                 await deleteMedia(id);
                 customAudioLibrary = [];
                 await loadCustomAudio(true);
@@ -3797,22 +3942,6 @@
             });
             input.value = ""; 
         }
-
-        function toggleStem(id, url) {
-            initAudioContext(); 
-            const card = document.getElementById(`card-${id}`);
-            if (activeAudio[id]) {
-                activeAudio[id].audio.pause(); delete activeAudio[id]; if(card) card.classList.remove('playing'); updateAmbienceButton();
-            } else {
-                const audio = new Audio(url); audio.loop = true; 
-                const source = audioCtx.createMediaElementSource(audio); const gain = audioCtx.createGain();
-                gain.gain.value = document.getElementById(`vol-${id}`) ? document.getElementById(`vol-${id}`).value : 0.5;
-                source.connect(gain); gain.connect(masterGainNode);
-                audio.play().then(() => { activeAudio[id] = { audio, gain }; if(card) card.classList.add('playing'); updateAmbienceButton(); }).catch(e => console.log("Audio playback unavailable",e));
-            }
-        }
-        function adjustVol(id, val) { if (activeAudio[id]) activeAudio[id].gain.gain.value = val; }
-        function stopAllAudio() { Object.keys(activeAudio).forEach(id => { activeAudio[id].audio.pause(); document.getElementById(`card-${id}`)?.classList.remove('playing'); delete activeAudio[id]; }); updateAmbienceButton(); }
 
         // === 6. ATMOS & PARTICLES ===
         const colors = [
@@ -3840,7 +3969,7 @@
             const grid = document.getElementById(id);
             arr.forEach((item, index) => {
                 const isObj = typeof item === 'object';
-                const label = isObj ? item.name : item;
+                const label = isObj ? item.name : (type==='glow'&&item==='strobe'?'Thunder roll':item);
                 const val = isObj ? item.value : item;
                 const b = document.createElement('button');
                 b.className = 'toy-btn'; b.textContent = label; b.dataset.value=val;
@@ -3860,80 +3989,89 @@
             });
         }
 
-        window.particleType = 'dust'; window.particleCount = 50; 
-        function buildParticles(w, h) { return Array.from({ length: window.particleCount }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.5, vx: (Math.random() - 0.5), vy: (Math.random() - 0.5), t: Math.random() * 100 })); }
-        function updateParticleDensity(val) { window.particleCount = parseInt(val); }
-
-        let lowGpu = false;
-        let resizeParticleCanvas = null;
+        window.particleType='dust';window.particleCount=50;
+        function buildParticles(w,h){
+            const n=Math.max(0,Math.min(200,Math.round(Number(window.particleCount)||0)));
+            return Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.9+.5,vx:Math.random()-.5,vy:Math.random()-.5,t:Math.random()*Math.PI*2,phase:Math.random()*Math.PI*2,alpha:.45+Math.random()*.55,glyph:Math.floor(Math.random()*80)}));
+        }
+        function updateParticleDensity(val){window.particleCount=Math.max(0,Math.min(200,Math.round(Number(val)||0)));}
+        let lowGpu=false,resizeParticleCanvas=null;
         function toggleLowGpu(){
-            lowGpu=!lowGpu;
+            const box=document.getElementById('lowGpuToggle');lowGpu=!!box?.checked;
+            document.body.classList.toggle('low-gpu',lowGpu);
+            try{localStorage.setItem('somnia_low_gpu',lowGpu?'1':'0');}catch(e){}
             if(resizeParticleCanvas)resizeParticleCanvas();
         }
         function initParticles(){
-            const canvas=document.getElementById('particleCanvas');const ctx=canvas.getContext('2d');
-            let w=window.innerWidth,h=window.innerHeight,particles=buildParticles(w,h);
+            const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
+            const weakDevice=(navigator.hardwareConcurrency||8)<4;
+            const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+            try{const saved=localStorage.getItem('somnia_low_gpu');lowGpu=saved===null?weakDevice:saved==='1';}catch(e){lowGpu=weakDevice;}
+            document.getElementById('lowGpuToggle').checked=lowGpu;document.body.classList.toggle('low-gpu',lowGpu);
+            let w=0,h=0,particles=[],last=0,raf=0,idleTimer=0,styleAt=-Infinity,settings={},lastType='',cleared=false;
+            function readSettings(){
+                const cs=getComputedStyle(document.documentElement);
+                let color=cs.getPropertyValue('--particle-color').trim();
+                if(color.includes('var(')){const m=color.match(/var\(([^)]+)\)/);if(m)color=cs.getPropertyValue(m[1].trim()).trim();}
+                settings={color:color||'#ffffff',speed:Math.min(5,10/(parseFloat(cs.getPropertyValue('--anim-speed'))||10)),size:Math.max(.25,parseFloat(cs.getPropertyValue('--particle-size'))||1),opacity:parseFloat(cs.getPropertyValue('--particle-opacity'))};
+            }
             resizeParticleCanvas=()=>{
                 w=window.innerWidth;h=window.innerHeight;
-                const ratio=lowGpu?0.5:1;
-                canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.style.transform='';
-                canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
-                ctx.setTransform(ratio,0,0,ratio,0,0);
-                particles=buildParticles(w,h);
+                const ratio=lowGpu?.5:1;canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.style.transform='';
+                canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));ctx.setTransform(ratio,0,0,ratio,0,0);
+                particles=buildParticles(w,h);styleAt=-Infinity;last=0;cleared=false;
             };
-            resizeParticleCanvas();window.addEventListener('resize',resizeParticleCanvas);
-            const isDinosaur = navigator.hardwareConcurrency < 4 || window.innerWidth < 1024;
-            let lastTime = 0;
-
-            function loop(timestamp) {
-                requestAnimationFrame(loop);
-                if (!timestamp) timestamp = performance.now();
-                if (timestamp - lastTime < (isDinosaur ? 33 : 16)) return;
-                lastTime = timestamp;
-
-                ctx.clearRect(0, 0, w, h);
-                if (particles.length !== window.particleCount) particles = buildParticles(w, h);
-
-                //  Fetch the correct colors natively from the root element
-                let color = getComputedStyle(document.documentElement).getPropertyValue('--particle-color').trim();
-                if (color.includes('var(')) { const varName = color.match(/var\(([^)]+)\)/)[1].trim(); color = getComputedStyle(document.documentElement).getPropertyValue(varName).trim(); }
-                const visualStyle=getComputedStyle(document.documentElement);
-                const mult=10/(parseFloat(visualStyle.getPropertyValue('--anim-speed'))||10);
-                const size=Math.max(.25,parseFloat(visualStyle.getPropertyValue('--particle-size'))||1);
-                ctx.shadowBlur=lowGpu?2:(isDinosaur?0:8);ctx.shadowColor=color;
-                ctx.font=(12*size)+'px Georgia';
-                particles.forEach((p,i)=>{
-                    const r=Math.max(.2,p.r*size);
-                    ctx.fillStyle=color;ctx.globalAlpha=1;
-                    if(p.x < -20)p.x=w+20;else if(p.x>w+20)p.x=-20;
-                    if(p.y < -20)p.y=h+20;else if(p.y>h+20)p.y=-20;
-
-                    if (window.particleType === 'dust') { p.x += p.vx * mult; p.y += p.vy * mult; }
-                    else if (window.particleType === 'embers') { p.y -= (Math.abs(p.vy)+0.5)*mult; p.x += p.vx*mult; }
-                    else if (window.particleType === 'snow') { p.y += (Math.abs(p.vy)+0.5)*mult; p.x += Math.sin(p.y/50)*mult; }
-                    else if (window.particleType === 'void') { p.x += p.vx*2*mult; p.y += p.vy*2*mult; ctx.shadowBlur=0; }
-                    else if (window.particleType === 'rain') { p.y += 8*mult; p.x -= 1*mult; }
-                    else if (window.particleType === 'ash') { p.y -= p.vy*mult; p.x += Math.cos(p.y/30)*mult;  }
-                    else if (window.particleType === 'stars') { p.x += 0.05*mult; p.y += 0.05*mult; if(Math.random()<0.01) p.r = Math.random()*3; }
-                    else if (window.particleType === 'bubbles') { p.y -= 2*mult; p.x += Math.sin(p.y/20)*2*mult; ctx.beginPath(); ctx.arc(p.x,p.y,r*2,0,Math.PI*2); ctx.strokeStyle=color; ctx.stroke(); return; }
-                    else if (window.particleType === 'matrix') { p.y += 4*mult; if(i%2===0) ctx.fillText(String.fromCharCode(0x30A0+Math.random()*96), p.x, p.y); return; }
-                    else if (window.particleType === 'spores') { p.x += (Math.random()-0.5)*mult; p.y += (Math.random()-0.5)*mult; p.r = Math.abs(Math.sin(Date.now()/1000+i))*3; }
-                    else if (window.particleType === 'leaves') { p.y += (Math.abs(p.vy)+1)*mult; p.x += Math.sin(p.y/30)*2*mult; ctx.fillRect(p.x, p.y, r*2, p.r); return; }
-                    else if (window.particleType === 'glitch') { if(Math.random()<0.05){ p.x = Math.random()*w; p.y = Math.random()*h; } ctx.fillRect(p.x, p.y, r*10, Math.max(1,2*size)); return; }
-                    else if (window.particleType === 'runes') { p.y -= 1*mult; ctx.fillText(String.fromCharCode(0x16A0+Math.random()*80), p.x, p.y); return; }
-                    else if (window.particleType === 'fireflies') { p.x += Math.sin(p.t)*mult; p.y += Math.cos(p.t)*mult; p.t+=0.05; ctx.shadowBlur = 15; ctx.beginPath(); ctx.arc(p.x, p.y, r*1.5, 0, Math.PI * 2); ctx.fill(); return; }
-                    else if (window.particleType === 'fog') { p.x += p.vx*mult; ctx.globalAlpha=0.1; ctx.beginPath(); ctx.arc(p.x, p.y, r*20, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha=1; return; }
-                    else if (window.particleType === 'petals') { p.y += 2*mult; p.x += Math.sin(p.y/40)*3*mult;  ctx.beginPath(); ctx.ellipse(p.x, p.y, r*3, r, Math.PI/4, 0, 2*Math.PI); ctx.fill(); return; }
-                    else if (window.particleType === 'sparks') { p.y -= (Math.abs(p.vy)+3)*mult; p.x += (Math.random()-0.5)*mult; ctx.fillRect(p.x, p.y, 2, r*4); return; }
-                    else if (window.particleType === 'bats') { p.x += p.vx*3*mult; p.y += Math.sin(p.x/20)*2*mult; ctx.fillText('v', p.x, p.y); return; }
-                    else if (window.particleType === 'static') { if(Math.random()<0.1) { p.x=Math.random()*w; p.y=Math.random()*h; } ctx.fillRect(p.x, p.y, 2, 2); return; }
-                    else if (window.particleType === 'motes') { p.y -= 0.5*mult; p.x += Math.sin(p.y/50)*mult; ctx.globalAlpha=Math.abs(Math.sin(p.t)); p.t+=0.02; ctx.beginPath(); ctx.arc(p.x, p.y, p.r/2, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha=1; return; }
-
-                    if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
-                });
+            function schedule(){if(!raf&&!idleTimer&&!document.hidden)raf=requestAnimationFrame(frame);}
+            function frame(now){
+                raf=0;if(document.hidden){last=0;return;}schedule();
+                const interval=lowGpu?50:33;
+                if(last&&now-last<interval-2)return;
+                const dt=last?Math.min(3,(now-last)/16.667):1;last=now;
+                if(now-styleAt>180){readSettings();styleAt=now;}
+                const type=window.particleType,n=Math.max(0,Math.min(200,Math.round(Number(window.particleCount)||0)));
+                if(reduced.matches||type==='none'||n===0||settings.opacity===0){if(!cleared){ctx.clearRect(0,0,w,h);cleared=true;}if(raf)cancelAnimationFrame(raf);raf=0;idleTimer=setTimeout(()=>{idleTimer=0;last=0;schedule();},200);return;}
+                cleared=false;
+                if(particles.length!==n||type!==lastType){particles=buildParticles(w,h);lastType=type;}
+                const speed=dt*settings.speed,size=settings.size,color=settings.color;
+                ctx.clearRect(0,0,w,h);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.shadowColor=color;ctx.font=(12*size)+'px Georgia';
+                for(let i=0;i<particles.length;i++){
+                    const p=particles[i],r=Math.max(.2,p.r*size),wave=Math.sin(p.t+p.phase);
+                    p.t+=.017*speed;ctx.globalAlpha=p.alpha;ctx.shadowBlur=0;
+                    if(type==='dust'){p.x+=(p.vx*.55+wave*.16)*speed;p.y+=(p.vy*.5-.12)*speed;}
+                    else if(type==='embers'){p.y-=(Math.abs(p.vy)+.30)*speed;p.x+=(p.vx*.5+wave*.28)*speed;ctx.globalAlpha*=.72+.28*wave;}
+                    else if(type==='snow'){p.y+=(Math.abs(p.vy)+.38)*speed;p.x+=wave*.5*speed;}
+                    else if(type==='void'){p.x+=p.vx*1.2*speed;p.y+=p.vy*1.2*speed;}
+                    else if(type==='rain'){p.y+=(5+p.r*1.8)*speed;p.x-=.7*speed;}
+                    else if(type==='ash'){p.y-=(.15+Math.abs(p.vy)*.45)*speed;p.x+=wave*.35*speed;}
+                    else if(type==='stars'){p.x+=.035*speed;p.y+=.024*speed;ctx.globalAlpha*=.65+.35*wave;}
+                    else if(type==='bubbles'){p.y-=.9*speed;p.x+=wave*.65*speed;}
+                    else if(type==='matrix'){p.y+=2.5*speed;}
+                    else if(type==='spores'){p.x+=(p.vx*.35+wave*.22)*speed;p.y+=(p.vy*.35+Math.cos(p.t)*.22)*speed;ctx.globalAlpha*=.65+.35*wave;}
+                    else if(type==='leaves'){p.y+=(Math.abs(p.vy)+.7)*speed;p.x+=wave*1.1*speed;}
+                    else if(type==='glitch'){p.x+=p.vx*.25*speed;p.y+=p.vy*.25*speed;ctx.globalAlpha*=.5+.3*wave;}
+                    else if(type==='runes'){p.y-=.45*speed;p.x+=wave*.1*speed;}
+                    else if(type==='fireflies'){p.x+=wave*.7*speed;p.y+=Math.cos(p.t+p.phase)*.6*speed;ctx.globalAlpha*=.55+.45*wave;}
+                    else if(type==='fog'){p.x+=p.vx*.25*speed;p.y+=p.vy*.15*speed;ctx.globalAlpha=.045*p.alpha;}
+                    else if(type==='petals'){p.y+=.9*speed;p.x+=wave*1.1*speed;}
+                    else if(type==='sparks'){p.y-=(Math.abs(p.vy)+2)*speed;p.x+=wave*.65*speed;}
+                    else if(type==='bats'){p.x+=p.vx*2*speed;p.y+=wave*1.0*speed;}
+                    else if(type==='static'){ctx.globalAlpha*=.45+.35*wave;}
+                    else if(type==='motes'){p.y-=.27*speed;p.x+=wave*.3*speed;ctx.globalAlpha*=.55+.45*wave;}
+                    if(p.x<-25)p.x=w+25;else if(p.x>w+25)p.x=-25;
+                    if(p.y<-25)p.y=h+25;else if(p.y>h+25)p.y=-25;
+                    if(type==='rain'){ctx.lineWidth=Math.max(.6,size*.8);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+1.8*size,p.y-(8+p.r*5)*size);ctx.stroke();continue;}
+                    if(type==='bubbles'){ctx.lineWidth=Math.max(.5,size*.65);ctx.beginPath();ctx.arc(p.x,p.y,r*2,0,Math.PI*2);ctx.stroke();continue;}
+                    if(type==='matrix'||type==='runes'||type==='bats'){if(type!=='matrix'||i%2===0)ctx.fillText(type==='bats'?'v':String.fromCharCode((type==='matrix'?0x30A0:0x16A0)+p.glyph),p.x,p.y);continue;}
+                    if(type==='leaves'||type==='petals'){ctx.beginPath();ctx.ellipse(p.x,p.y,r*2.6,r,Math.sin(p.t)*.8,0,Math.PI*2);ctx.fill();continue;}
+                    if(type==='glitch'||type==='static'||type==='sparks'){ctx.fillRect(p.x,p.y,type==='glitch'?r*5:Math.max(.8,size),type==='sparks'?r*3:Math.max(.8,size));continue;}
+                    if(!lowGpu&&!weakDevice&&['embers','fireflies','motes','stars'].includes(type))ctx.shadowBlur=type==='fireflies'?8:3;
+                    ctx.beginPath();ctx.arc(p.x,p.y,type==='fog'?r*16:type==='fireflies'?r*1.4:type==='motes'?r*.65:r,0,Math.PI*2);ctx.fill();
+                }
+                ctx.globalAlpha=1;ctx.shadowBlur=0;
             }
-            requestAnimationFrame(loop);
+            resizeParticleCanvas();window.addEventListener('resize',resizeParticleCanvas);
+            document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);if(idleTimer)clearTimeout(idleTimer);idleTimer=0;raf=0;last=0;}else{styleAt=-Infinity;last=0;schedule();}});
+            schedule();
         }
 
         // === 7. NATIVE SOCIAL SHARE ===
@@ -3999,7 +4137,7 @@
             const ctx = window.audioCtx || audioCtx;
             if (!ctx) return;
 
-            const master = window.masterGainNode || ctx.destination;
+            const master = masterGainNode || ctx.destination;
             const now = ctx.currentTime;
             const notes = [880, 1174.66, 1318.51];
 
@@ -4010,7 +4148,7 @@
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(freq, now + (i * 0.16));
                     gain.gain.setValueAtTime(0.0001, now + (i * 0.16));
-                    gain.gain.exponentialRampToValueAtTime(0.22, now + (i * 0.16) + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.075, now + (i * 0.16) + 0.07);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + (i * 0.16) + 1.15);
                     osc.connect(gain);
                     gain.connect(master);
@@ -4211,54 +4349,55 @@
         }
 
         function applyScriptoriumPreset(key) {
+            ++presetRevision;
             const presets = {
                 rainyWindow: {
                     label: 'Rainy Window', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.rainyWindow,
                     mode: 'frost-mode', glow: 'glow-wave', particle: 'rain', count: 90,
                     vars: { speed: '12s', opac: '0.42', bright: '0.72', zoom: '1.05', pColor: '#bae6fd', gColor: 'rgba(186,230,253,0.36)' },
-                    audio: [{ id: 'rain', vol: '0.55' }, { id: 'teacup', vol: '0.2' }]
+                    audio: [{ id: 'rain', vol: '0.45' }, { id: 'fire', vol: '0.16' }, { id: 'teacup', vol: '0.06' }]
                 },
                 candleDesk: {
                     label: 'Candle Desk', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.candleDesk,
                     mode: 'sepia-mode', glow: 'glow-flicker', particle: 'embers', count: 45,
-                    vars: { speed: '9s', opac: '0.34', bright: '0.86', zoom: '1', pColor: '#fbbf24', gColor: 'rgba(251,191,36,0.32)' },
-                    audio: [{ id: 'fire', vol: '0.48' }, { id: 'clock', vol: '0.18' }]
+                    vars: { speed: '12s', opac: '0.34', bright: '0.86', zoom: '1', pColor: '#fbbf24', gColor: 'rgba(251,191,36,0.32)' },
+                    audio: [{ id: 'fire', vol: '0.42' }, { id: 'clock', vol: '0.09' }]
                 },
                 midnightPages: {
                     label: 'Midnight Pages', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.midnightPages,
                     mode: 'twilight-mode', glow: 'glow-breathe', particle: 'stars', count: 65,
                     vars: { speed: '14s', opac: '0.32', bright: '0.68', zoom: '1.04', pColor: '#e0e7ff', gColor: 'rgba(99,102,241,0.34)' },
-                    audio: [{ id: 'clock', vol: '0.22' }, { id: 'musicbox1', vol: '0.18' }]
+                    audio: [{ id: 'clock', vol: '0.08' }, { id: 'musicbox1', vol: '0.16' }]
                 },
                 forestMargins: {
                     label: 'Forest Margins', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.forestMargins,
                     mode: 'emerald-mode', glow: 'glow-nebula', particle: 'motes', count: 80,
                     vars: { speed: '11s', opac: '0.36', bright: '0.75', zoom: '1.03', pColor: '#34d399', gColor: 'rgba(52,211,153,0.28)' },
-                    audio: [{ id: 'crickets', vol: '0.32' }, { id: 'frogs', vol: '0.22' }, { id: 'owls', vol: '0.16' }]
+                    audio: [{ id: 'crickets', vol: '0.28' }, { id: 'frogs', vol: '0.13' }, { id: 'owls', vol: '0.055' }]
                 },
                 blanketFort: {
                     label: 'Blanket Fort', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.blanketFort,
                     mode: 'vellum-mode', glow: 'glow-heartbeat', particle: 'snow', count: 40,
                     vars: { speed: '13s', opac: '0.3', bright: '0.9', zoom: '1', pColor: '#fef3c7', gColor: 'rgba(254,243,199,0.25)' },
-                    audio: [{ id: 'cat', vol: '0.38' }, { id: 'fire', vol: '0.28' }, { id: 'teacup', vol: '0.16' }]
+                    audio: [{ id: 'cat', vol: '0.30' }, { id: 'fire', vol: '0.28' }, { id: 'teacup', vol: '0.05' }]
                 },
                 inkAndThunder: {
                     label: 'Ink and Thunder', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.inkAndThunder,
                     mode: 'noir-mode', glow: 'glow-strobe', particle: 'rain', count: 120,
-                    vars: { speed: '8s', opac: '0.5', bright: '0.62', zoom: '1.07', pColor: '#a5b4fc', gColor: 'rgba(212,175,55,0.32)' },
-                    audio: [{ id: 'rain', vol: '0.5' }, { id: 'thunder', vol: '0.36' }]
+                    vars: { speed: '12s', opac: '0.32', bright: '0.62', zoom: '1.07', pColor: '#a5b4fc', gColor: 'rgba(212,175,55,0.32)' },
+                    audio: [{ id: 'rain', vol: '0.43' }, { id: 'thunder', vol: '0.14' }]
                 },
                 gentleStatic: {
                     label: 'Gentle Static', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.gentleStatic,
                     mode: 'obsidian-mode', glow: 'glow-static', particle: 'dust', count: 55,
                     vars: { speed: '16s', opac: '0.26', bright: '0.78', zoom: '1', pColor: '#cbd5e1', gColor: 'rgba(203,213,225,0.22)' },
-                    audio: [{ id: 'binarymusicbox', vol: '0.2' }, { id: 'windchimes', vol: '0.16' }]
+                    audio: [{ id: 'binarymusicbox', vol: '0.14' }, { id: 'windchimes', vol: '0.08' }]
                 },
                 moonlitArchive: {
                     label: 'Moonlit Archive', bgImage: BUILTIN_SCRIPTORIUM_BACKGROUNDS.moonlitArchive,
                     mode: 'lunar-mode', glow: 'glow-halo', particle: 'stars', count: 75,
                     vars: { speed: '15s', opac: '0.38', bright: '0.7', zoom: '1.02', pColor: '#e0e7ff', gColor: 'rgba(224,231,255,0.34)' },
-                    audio: [{ id: 'windchimes', vol: '0.22' }, { id: 'raven', vol: '0.12' }, { id: 'musicbox2', vol: '0.16' }]
+                    audio: [{ id: 'windchimes', vol: '0.10' }, { id: 'raven', vol: '0.05' }, { id: 'musicbox2', vol: '0.15' }]
                 }
             };
 
@@ -4292,18 +4431,7 @@
             safeSetSlider('zoom-slider', preset.vars.zoom);
             safeSetSlider('density-slider', preset.count);
 
-            stopAllAudio();
-            if (Array.isArray(preset.audio)) {
-                preset.audio.forEach(track => {
-                    const sound = soundLibrary.find(s => s.id === track.id) || customAudioLibrary.find(s => s.id === track.id);
-                    if (sound) {
-                        const slider = document.getElementById(`vol-${track.id}`);
-                        if (slider) slider.value = track.vol;
-                        toggleStem(track.id, sound.url);
-                        setTimeout(() => adjustVol(track.id, track.vol), 80);
-                    }
-                });
-            }
+            applyAudioMix(preset.audio);
 
             saveCurrentState();
 
@@ -4316,6 +4444,7 @@
             parseUrlState();
 
             
+            restoreAudioSettings();
             initStickers();
             resetJournalPage();
             populateGrid('color-grid', colors, 'color');
@@ -4777,6 +4906,36 @@ body.drawer-open .menu-handle {visibility:hidden;opacity:0;pointer-events:none;}
 .sj-mobile-tabs{display:none}
 @media(max-width:800px){#scratchpad-modal{padding:8px!important}.scribe-journal{height:calc(100dvh - 16px)!important}.sj-header{padding:12px 15px}.sj-emblem{width:36px;height:36px;font-size:23px}.sj-body{grid-template-columns:1fr}.sj-mobile-tabs{display:flex;border-bottom:1px solid var(--frame-line);flex:none;padding:5px 15px;gap:8px}.scribe-journal .sj-mobile-tabs button{flex:1;border:1px solid transparent;border-radius:6px;padding:8px;background:transparent;font-size:14px}.scribe-journal .sj-mobile-tabs button[aria-pressed=true]{border-color:var(--frame-line);background:#ffffff0b;color:var(--frame-gold)}.scribe-journal[data-view=write] .sj-archive,.scribe-journal[data-view=archive] .sj-writing{display:none}.sj-archive{border-right:0;padding:15px}.sj-writing{padding:12px 12px 13px;gap:10px}.sj-sheet{padding:20px 18px 12px}.sj-brand{gap:9px}.sj-header-actions{gap:7px}.sj-header .journal-timer{font-size:11px;max-width:85px}.sj-tool-row{gap:6px}.scribe-journal .sj-tool{padding:8px 9px;font-size:12px;min-height:35px}.scribe-journal .sj-save{font-size:16px;padding:9px 13px}.sj-stickers{left:auto;right:0}.sj-page-meta{font-size:11px}}
 @media(max-height:500px){.sj-header{padding:8px 12px}.sj-brand p{display:none}.sj-writing{padding:9px;gap:6px}.sj-sheet{padding:10px 14px 8px}.scribe-journal #journal-title{padding:4px 0;font-size:25px}.sj-rule{margin-bottom:3px}.sj-paper-foot{padding-top:5px;margin-top:4px}.sj-attachment{min-height:30px}.sj-image-button{height:32px;width:45px}}
+
+</style>
+<style>
+/* BLOCK 04 — low-glare, continuous lighting and audio settings, using existing theme. */
+#glow-layer.glow-pulse, #glow-layer.glow-halo, #glow-layer.glow-aurora {animation:g-pulse max(5s,var(--anim-speed)) infinite alternate ease-in-out}
+#glow-layer.glow-breathe,#glow-layer.glow-eclipse {animation:scribe-breath max(6s,var(--anim-speed)) infinite ease-in-out}
+#glow-layer.glow-strobe,#glow-layer.glow-thunder {animation:scribe-thunder max(8s,var(--anim-speed)) infinite ease-in-out}
+#glow-layer.glow-flicker,#glow-layer.glow-inferno {animation:scribe-candle max(5s,var(--anim-speed)) infinite ease-in-out}
+#glow-layer.glow-heartbeat {animation:scribe-heart max(6s,var(--anim-speed)) infinite ease-in-out}
+#glow-layer.glow-glitch {animation:scribe-glitch max(5s,var(--anim-speed)) infinite ease-in-out}
+#glow-layer.glow-nebula {animation:scribe-nebula max(8s,var(--anim-speed)) infinite alternate ease-in-out}
+#glow-layer.glow-ripple {animation:scribe-ripple max(5s,var(--anim-speed)) infinite ease-in-out}
+@keyframes scribe-breath {0%,100%{opacity:calc(var(--glow-opac)*.43);transform:scale(.97)}50%{opacity:var(--glow-opac);transform:scale(1.045)}}
+@keyframes scribe-thunder {0%,100%{opacity:calc(var(--glow-opac)*.4)}28%{opacity:calc(var(--glow-opac)*.56)}46%{opacity:var(--glow-opac)}67%{opacity:calc(var(--glow-opac)*.48)}80%{opacity:calc(var(--glow-opac)*.73)}}
+@keyframes scribe-candle {0%,100%{opacity:calc(var(--glow-opac)*.82);transform:scale(1)}23%{opacity:calc(var(--glow-opac)*.61);transform:scale(.99)}42%{opacity:var(--glow-opac);transform:scale(1.025)}65%{opacity:calc(var(--glow-opac)*.72)}83%{opacity:calc(var(--glow-opac)*.93)}}
+@keyframes scribe-heart {0%,100%{opacity:calc(var(--glow-opac)*.52);transform:scale(1)}30%{opacity:var(--glow-opac);transform:scale(1.035)}55%{opacity:calc(var(--glow-opac)*.7);transform:scale(1.01)}70%{opacity:calc(var(--glow-opac)*.86);transform:scale(1.025)}}
+@keyframes scribe-glitch {0%,100%{opacity:calc(var(--glow-opac)*.62);transform:translate(0,0)}40%{opacity:calc(var(--glow-opac)*.8);transform:translate(2px,-1px)}70%{opacity:var(--glow-opac);transform:translate(-1px,1px)}}
+@keyframes scribe-nebula {0%{opacity:calc(var(--glow-opac)*.6);transform:scale(1)}100%{opacity:var(--glow-opac);transform:scale(1.12)}}
+@keyframes scribe-ripple {0%,100%{opacity:calc(var(--glow-opac)*.32);transform:scale(.85)}50%{opacity:var(--glow-opac);transform:scale(1.12)}}
+#maker-panel .audio-sleep-select {min-width:0;flex:1;font:13px Georgia,serif;color:var(--frame-text);background:#171720;border:1px solid var(--frame-line);border-radius:7px;padding:6px 7px}
+#maker-panel .audio-sleep-select option {background:#171720;color:#f3efff}
+#maker-panel #audio-sleep-status:empty{display:none}
+#maker-panel .audio-status {color:var(--frame-soft);font:12px/1.4 Georgia,serif;margin:0;min-height:17px}
+#maker-panel .mixer-card.loading {border-color:var(--frame-line);background:#ffffff0c}
+#maker-panel .mixer-card.loading .mixer-btn::after {content:" …";color:var(--frame-gold)}
+#maker-panel .mixer-card .mixer-mini {padding:2px 5px!important;min-height:26px;flex:none;font-size:12px!important}
+body.low-gpu #maker-panel {backdrop-filter:blur(10px)}
+body.low-gpu #scratchpad-modal .scribe-journal {backdrop-filter:blur(10px)}
+body.low-gpu #glow-layer {filter:none!important}
+@media(prefers-reduced-motion:reduce){#glow-layer{animation:none!important;transition:none!important}#particleCanvas{visibility:hidden!important}#bg-anchor{transition:none!important}}
 
 </style>
 </body>
