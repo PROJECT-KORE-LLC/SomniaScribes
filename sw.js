@@ -1,4 +1,4 @@
-/* SomniaScribes Block 05 — scoped offline PWA.
+/* SomniaScribes Block 06 — scoped offline PWA.
  * Update SHELL_VERSION whenever releasing a new app shell.
  * CacheStorage is origin-wide on GitHub Pages: never delete unrelated caches.
  */
@@ -6,7 +6,7 @@
 const ROOT = new URL(self.registration.scope);
 const ROOT_PATH = ROOT.pathname;
 const PREFIX = 'somniascribes-pwa:' + ROOT_PATH + ':';
-const SHELL_VERSION = '05.1';
+const SHELL_VERSION = '06.1';
 const SHELL_CACHE = PREFIX + 'shell-' + SHELL_VERSION;
 const ASSET_CACHE = PREFIX + 'assets-v1';
 const shellFiles = ['index.html','manifest.json','icon1.0.png','icon1.0-192.png','icon1.0-180.png','icon1.0-48.png','icon1.0-maskable.png'];
