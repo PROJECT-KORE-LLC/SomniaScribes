@@ -3068,46 +3068,40 @@
     </div>
 
     <div id="scratchpad-modal" class="modal-overlay" onclick="toggleModal('scratchpad-modal')">
-        <div class="scribes-bubble journal-bubble" onclick="event.stopPropagation()">
-            <div class="archive-vault">
-                <div class="vault-header">
-                    <div>
-                        <h2>The Scriptorium</h2>
-                        <div id="journal-timer" class="journal-timer" hidden></div>
-                    </div>
-                    <div class="journal-top-actions"><input type="search" id="search-annals" aria-label="Search journal" placeholder="Find a page..." oninput="renderAnnals()"><button type="button" class="drawer-close" aria-label="Close journal" onclick="toggleModal('scratchpad-modal')">×</button></div>
-                </div>
-
-                <div id="annals" class="annals-body"></div></div>
-                
-                <div class="editor-container">
-                    <div class="sticker-bar" id="sticker-bar"></div>
-                    <textarea id="lore-editor" class="lore-input" rows="3" placeholder="Set one fragment on the desk... [ENTER to save]"></textarea>
-                    
-                    <div class="lore-actions">
-                        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                            <label class="toy-btn" style="padding: 8px 16px; font-size:0.65rem; border-color:var(--glass-border);">
-                                📸 Attach Memory
-                                <input type="file" style="display:none;" accept="image/*" onchange="handleJournalMedia(this)">
-                            </label>
-                            <button class="toy-btn journal-soft-prompt" style="padding: 8px 16px; font-size:0.65rem;" onclick="offerJournalPrompt(event)">I don't know what to write</button>
-                            <span id="journal-media-name" style="font-size:0.65rem; color:var(--accent); font-family:monospace;"></span>
-                        </div>
-                        <button class="toy-btn" style="padding: 8px 25px; border-color:var(--accent); background:rgba(255,255,255,0.05); color:var(--text-main);" onclick="commitLore()">Set It Down ✨</button>
-                    </div>
-                </div>
-
-            <div class="command-array">
-                <button class="toy-btn" onclick="jolt('noir')">Noir</button>
-                <button class="toy-btn" onclick="jolt('lunar')">Lunar</button>
-                <button class="toy-btn" onclick="jolt('amethyst')">Amethyst</button>
-                <button class="toy-btn" style="border-color: rgba(255,255,255,0.1);" onclick="exportScribes()">Export Journal</button>
-                <button class="toy-btn" style="border-color: rgba(255,255,255,0.1);" onclick="document.getElementById('import-trigger').click()">Import Journal</button>
+      <section class="scribe-journal" role="dialog" aria-modal="true" aria-labelledby="journal-heading" onclick="event.stopPropagation()" data-view="write">
+        <header class="sj-header">
+          <div class="sj-brand"><span class="sj-emblem" aria-hidden="true">✧</span><div><h2 id="journal-heading">The Scriptorium</h2><p>Personal journal</p></div></div>
+          <div class="sj-header-actions"><span id="journal-timer" class="journal-timer" hidden></span><button class="sj-icon sj-close" type="button" aria-label="Close journal" onclick="toggleModal('scratchpad-modal')">×</button></div>
+        </header>
+        <div class="sj-mobile-tabs"><button type="button" id="journal-archive-tab" onclick="journalView('archive')" aria-pressed="false">Archive</button><button type="button" id="journal-write-tab" onclick="journalView('write')" aria-pressed="true">Writing desk</button></div>
+        <div class="sj-body">
+          <aside class="sj-archive" aria-label="Saved journal pages">
+            <div class="sj-archive-heading"><div><h3>Collected pages</h3><span id="journal-count">0 pages</span></div><button type="button" class="sj-new" onclick="newJournalPage()">＋ New page</button></div>
+            <div class="sj-search"><span aria-hidden="true">⌕</span><input type="search" id="search-annals" aria-label="Search journal" placeholder="Find a page…" oninput="renderAnnals()"></div>
+            <div id="annals" class="sj-pages"></div>
+            <div class="sj-backups"><button type="button" onclick="exportScribes()">↓ Export</button><button type="button" onclick="document.getElementById('import-trigger').click()">↑ Import</button><input type="file" id="import-trigger" hidden accept=".json,application/json" onchange="importScribes(event)"></div>
+          </aside>
+          <section class="sj-writing" aria-label="Writing desk">
+            <div class="sj-sheet">
+              <div class="sj-page-meta"><span id="journal-page-date"></span><span id="journal-page-mode">New page</span></div>
+              <input id="journal-title" type="text" maxlength="180" placeholder="Give today a title…" aria-label="Page title (optional)" oninput="journalChanged()">
+              <div class="sj-rule" aria-hidden="true"><span>◇</span></div>
+              <textarea id="lore-editor" placeholder="Let the words find their way here…" aria-label="Journal entry" oninput="journalChanged()"></textarea>
+              <div class="sj-attachment" id="journal-attachment" hidden><button type="button" class="sj-image-button" onclick="viewJournalImage()" aria-label="View attached image"><img id="journal-preview" alt="Attached memory"></button><span id="journal-media-name"></span><button type="button" class="sj-icon" onclick="removeJournalMedia()" aria-label="Remove attachment">×</button></div>
+              <div class="sj-paper-foot"><span id="journal-words">0 words</span><span id="journal-status" role="status" aria-live="polite">New page</span></div>
             </div>
-
-            <div class="kore-footer">© 2026 SOMNIASCRIBES</div>
-            <input type="file" id="import-trigger" style="display:none" accept=".json" onchange="importScribes(event)">
+            <div class="sj-tools">
+              <div class="sj-tool-row">
+                <label class="sj-tool sj-upload" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">＋ Image<input type="file" hidden accept="image/*" onchange="handleJournalMedia(this)"></label>
+                <button class="sj-tool" type="button" onclick="offerJournalPrompt(event)">✧ Writing prompt</button>
+                <details class="sj-sticker-menu"><summary class="sj-tool">☾ Symbols</summary><div id="sticker-bar" class="sj-stickers"></div></details>
+                <button class="sj-tool sj-delete" type="button" id="journal-delete" onclick="shredEntry()" hidden>Delete page</button>
+                <button class="sj-save" type="button" id="journal-save" onclick="commitLore()">Save page <span aria-hidden="true">✧</span></button>
+              </div>
+            </div>
+          </section>
         </div>
+      </section>
     </div>
 
     <div id="cast-modal" class="modal-overlay" onclick="toggleModal('cast-modal')">
@@ -3289,14 +3283,17 @@
         function openJournal(){
             toggleEditorCollapse(true,false);
             toggleModal('scratchpad-modal');
+            if (!journalSelected && !journalDirty) sj('journal-page-date').textContent=journalNow();
         }
         function toggleModal(modalId){
             const modal=document.getElementById(modalId); if(!modal)return;
+            if(modalId==='scratchpad-modal' && modal.classList.contains('active') && journalBusy)return;
             const active=modal.classList.toggle('active');
             if(modalId==='scratchpad-modal'){
                 document.getElementById('nav-journal').classList.toggle('selected',active);
                 document.getElementById('nav-journal').setAttribute('aria-expanded',String(active));
                 if(!active)document.getElementById('menu-handle').focus();
+                else modal.querySelector('.sj-close').focus();
             }
         }
         function toggleFullscreen(){
@@ -4065,173 +4062,106 @@
             updatePomoDisplay();
         }
 
-        // === 8. SOMNIASCRIBES JOURNAL & STICKERS (INDEXEDDB UPGRADED) ===
-        let archive = JSON.parse(localStorage.getItem('kore_archive')) || [];
-        let pendingBlob = null;
-
-        const stickers = ['✨','🌙','🔮','🦋','🌿','☕','💻','🔥','🪐','💀','👁️','🗝️','⚡','🤍'];
-        
-        function initStickers() {
-            const bar = document.getElementById('sticker-bar');
-            stickers.forEach(s => {
-                const btn = document.createElement('button');
-                btn.className = 'sticker-btn';
-                btn.innerText = s;
-                btn.onclick = () => {
-                    const editor = document.getElementById('lore-editor');
-                    editor.value += s;
-                    editor.focus();
-                };
-                bar.appendChild(btn);
-            });
+        // BLOCK 03 — journal data remains under the existing kore_archive key.
+        let archive = [], journalReadError = false;
+        try { const old = JSON.parse(localStorage.getItem('kore_archive') || '[]'); if (!Array.isArray(old) || old.some(e=>!e || typeof e.text!=='string')) throw Error('Invalid archive'); archive=old; } catch(e){journalReadError=true;}
+        let journalSelected = null, pendingBlob = null, journalRemoved = false, journalDirty = false, journalBusy = false, journalLoading = 0, journalImageURL = '';
+        const sj = id => document.getElementById(id);
+        const journalNow = () => new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+        const journalId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+        const journalImageData = src => typeof src==='string' && /^data:image\/(?:png|jpeg|jpg|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(src);
+        function journalView(view){sj('scratchpad-modal').querySelector('.scribe-journal').dataset.view=view;sj('journal-archive-tab').setAttribute('aria-pressed',String(view==='archive'));sj('journal-write-tab').setAttribute('aria-pressed',String(view==='write'));}
+        function journalStatus(text){sj('journal-status').textContent=text;}
+        function journalChanged(){journalDirty=true;sj('journal-words').textContent=(sj('lore-editor').value.trim().match(/\S+/g)||[]).length+' words';journalStatus('Unsaved changes');}
+        function journalLock(busy){journalBusy=busy;sj('journal-save').disabled=busy;sj('journal-delete').disabled=busy;sj('journal-title').readOnly=busy;sj('lore-editor').readOnly=busy;}
+        function journalWriteArchive(next){if(journalReadError)throw Error('Original journal could not be read. Do not overwrite it.');localStorage.setItem('kore_archive',JSON.stringify(next));archive=next;}
+        async function journalStoreMedia(key,blob){const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Image storage failed'));tx.objectStore('media').put(blob,key);});}
+        async function journalDeleteMedia(key){try{if(!key||archive.some(e=>e.mediaKey===key))return;const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);tx.objectStore('media').delete(key);});}catch(e){}}
+        function journalClearPreview(){if(journalImageURL.startsWith('blob:'))URL.revokeObjectURL(journalImageURL);journalImageURL='';sj('journal-preview').removeAttribute('src');sj('journal-attachment').hidden=true;}
+        function journalSetPreview(src,label){journalClearPreview();journalImageURL=src;sj('journal-preview').src=src;sj('journal-media-name').textContent=label;sj('journal-attachment').hidden=false;}
+        function viewJournalImage(){if(journalImageURL)viewImage(journalImageURL);}
+        async function journalShowMedia(entry){const seq=++journalLoading;journalClearPreview();if(!entry)return;try{if(entry.mediaKey){const blob=await getMedia(entry.mediaKey);if(seq!==journalLoading)return;if(blob instanceof Blob && /^image\/(png|jpeg|gif|webp|avif)$/.test(blob.type))journalSetPreview(URL.createObjectURL(blob),'Attached memory');else journalStatus('Saved image unavailable');}else if(journalImageData(entry.media?.data))journalSetPreview(entry.media.data,'Attached memory');}catch(e){if(seq===journalLoading)journalStatus('Saved image unavailable');}}
+        function removeJournalMedia(){if(journalBusy)return;++journalLoading;pendingBlob=null;journalRemoved=true;journalClearPreview();journalChanged();}
+        const stickers = ['✧','☾','✦','❦','✨','🌙','🔮','🦋','🌿','☕','🔥','🪐','🗝️','🤍'];
+        function initStickers(){const bar=sj('sticker-bar');stickers.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label','Insert '+s);b.onclick=()=>{if(journalBusy)return;const editor=sj('lore-editor');editor.setRangeText(s,editor.selectionStart,editor.selectionEnd,'end');bar.closest('details').open=false;editor.focus();journalChanged();};bar.appendChild(b);});}
+        async function handleJournalMedia(input){
+            const file=input.files?.[0];input.value='';if(!file||journalBusy)return;
+            if(!file.type.startsWith('image/'))return somniaAlert('Image unavailable','Choose an image file.');
+            const seq=++journalLoading;const url=URL.createObjectURL(file);
+            journalLock(true);
+            try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url;});const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.88));if(!blob)throw Error('Image processing failed');if(seq!==journalLoading)return;pendingBlob=blob;journalRemoved=false;journalSetPreview(URL.createObjectURL(blob),file.name);journalChanged();}catch(e){await somniaAlert('Image unavailable','That image could not be opened. Your page is unchanged.');}finally{URL.revokeObjectURL(url);journalLock(false);}
         }
-
-        function handleJournalMedia(input) {
-            if(!input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const reader = new FileReader();
-            
-            reader.onload = async (e) => {
-                if(file.type.startsWith('image/')) {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const ctx = canvas.getContext('2d');
-                        const MAX_WIDTH = 800;
-                        let width = img.width; let height = img.height;
-                        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                        canvas.width = width; canvas.height = height;
-                        ctx.drawImage(img, 0, 0, width, height);
-                        
-                        canvas.toBlob((blob) => {
-                            pendingBlob = blob;
-                            document.getElementById('journal-media-name').innerText = "📎 Memory Attached!";
-                        }, 'image/jpeg', 0.8);
-                    };
-                    img.src = e.target.result;
-                } else {
-                    somniaAlert("Oops!", "We only support cozy image files in the journal right now.");
-                    input.value = "";
-                }
-            };
-            reader.readAsDataURL(file);
+        function journalEntryTitle(entry){return (typeof entry.title==='string' ? entry.title.trim() : '') || entry.text.trim().split(/\n/)[0].slice(0,85) || 'Untitled memory';}
+        function renderAnnals(){
+            const container=sj('annals');if(!container)return;
+            const query=sj('search-annals').value.trim().toLowerCase(),scroll=container.scrollTop;container.replaceChildren();
+            sj('journal-count').textContent=archive.length+' '+(archive.length===1?'page':'pages');
+            const entries=archive.filter(e=>[e.title,e.text,e.timestamp].join(' ').toLowerCase().includes(query));
+            if(!entries.length){const empty=document.createElement('p');empty.className='sj-empty';empty.textContent=journalReadError?'The existing archive could not be read. It has not been overwritten.':query?'No matching pages.':'Your saved pages will rest here.';container.appendChild(empty);}
+            entries.forEach(entry=>{const node=document.createElement('button');node.type='button';node.className='sj-entry'+(journalSelected===entry?' selected':'');node.setAttribute('aria-pressed',String(journalSelected===entry));const date=document.createElement('span');date.className='sj-entry-date';date.textContent=entry.timestamp||'Undated';const title=document.createElement('span');title.className='sj-entry-title';title.textContent=journalEntryTitle(entry);const preview=document.createElement('span');preview.className='sj-entry-text';preview.textContent=entry.text.trim().replace(/\s+/g,' ').slice(0,180)||(entry.mediaKey||entry.media?'Image attachment':'');node.append(date,title,preview);node.onclick=()=>loadJournalPage(entry);container.appendChild(node);});
+            container.scrollTop=scroll;
         }
-
-        function renderAnnals() {
-            const query = (document.getElementById('search-annals')?.value || "").toLowerCase();
-            const container = document.getElementById('annals');
-            if (!container) return;
-            container.innerHTML = "";
-
-            archive.forEach((entry, index) => {
-                if (entry.text.toLowerCase().includes(query)) {
-                    const node = document.createElement('div');
-                    node.className = 'lore-entry';
-                    
-                    let mediaHtml = '';
-                    if(entry.mediaKey) {
-                        mediaHtml = `<img data-key="${entry.mediaKey}" class="media-preview-img async-img" src="" onclick="viewImage(this.src)">`;
-                    } else if(entry.media && entry.media.data) {
-                        mediaHtml = `<img src="${entry.media.data}" class="media-preview-img" onclick="viewImage(this.src)">`;
-                    }
-
-                    node.innerHTML = `
-                        <div class="entry-meta">${entry.timestamp}</div>
-                        <button class="shred-btn" onclick="shredEntry(${index})">✕</button>
-                        <div><span style="color:var(--primary); opacity:0.6; margin-right:10px; font-weight:bold;">></span> ${entry.text.replace(/\n/g, '<br>')}</div>
-                        ${mediaHtml}
-                    `;
-                    container.appendChild(node);
-                }
-            });
-
-            // Asynchronously load images from DB to prevent UI freezing
-            document.querySelectorAll('.async-img').forEach(async img => {
-                const key = img.getAttribute('data-key');
-                const blob = await getMedia(key);
-                if(blob) {
-                    img.src = URL.createObjectURL(blob);
-                }
-            });
-
-            // Keep scrolling at top since we unshift
-            container.scrollTop = 0;
+        async function journalCanLeave(){return !journalDirty || await somniaConfirm('Leave this page?','This page has unsaved changes. Discard them?');}
+        function resetJournalPage(entry=null){
+            journalSelected=entry;pendingBlob=null;journalRemoved=false;journalDirty=false;
+            sj('journal-title').value=entry?.title||'';sj('lore-editor').value=entry?.text||'';sj('journal-page-date').textContent=entry?.timestamp||journalNow();sj('journal-page-mode').textContent=entry?'Saved page':'New page';sj('journal-delete').hidden=!entry;sj('journal-save').firstChild.textContent=entry?'Save changes ':'Save page ';sj('journal-words').textContent=(sj('lore-editor').value.trim().match(/\S+/g)||[]).length+' words';journalStatus(entry?'Saved on this device':'New page');journalShowMedia(entry);renderAnnals();
         }
-
-        async function commitLore() {
-            const input = document.getElementById('lore-editor');
-            if (!input || (input.value.trim() === "" && !pendingBlob)) return;
-
-            const now = new Date();
-            const timestamp = now.toLocaleDateString() + " // " + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            let mediaKey = null;
-            if (pendingBlob) {
-                mediaKey = 'jimg_' + Date.now();
-                await saveMedia(mediaKey, pendingBlob);
-            }
-
-            const newEntry = { text: input.value, timestamp: timestamp };
-            if(mediaKey) newEntry.mediaKey = mediaKey;
-
-            archive.unshift(newEntry);
-            
-            try {
-                localStorage.setItem('kore_archive', JSON.stringify(archive));
-            } catch(e) {
-                somniaAlert("Memory Full!", "Your text journal is packed! Export it and clear some space to keep writing.");
-                archive.shift();
-                return;
-            }
-
-            input.value = "";
-            pendingBlob = null;
-            document.getElementById('journal-media-name').innerText = "";
-            renderAnnals();
-
-
-
-
-            if (!window.hasRemindedExport) {
-                somniaAlert("Memory Saved! ✨", "Just a tiny reminder, sweet brain: don't forget to 'Export Journal' every so often to keep these cozy thoughts safe forever!");
-                window.hasRemindedExport = true;
-            }
+        async function loadJournalPage(entry){if(journalBusy)return;if(journalSelected===entry){journalView('write');return;}if(!await journalCanLeave())return;resetJournalPage(entry);journalView('write');}
+        async function newJournalPage(){if(journalBusy||!await journalCanLeave())return;resetJournalPage();journalView('write');sj('journal-title').focus();}
+        async function commitLore(){
+            if(journalBusy)return;
+            const title=sj('journal-title').value.trim(),text=sj('lore-editor').value,previous=journalSelected;
+            if(!title&&!text.trim()&&!pendingBlob&&!(previous&&!journalRemoved&&(previous.mediaKey||previous.media)))return;
+            const now=new Date(),timestamp=previous?.timestamp || now.toLocaleDateString()+' // '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+            const entry={...(previous||{}),id:previous?.id||journalId(),title,text,timestamp,updatedAt:now.toISOString()};
+            if(!previous)entry.createdAt=now.toISOString();
+            let createdKey=null;
+            journalLock(true);
+            try{
+                if(journalRemoved){delete entry.mediaKey;delete entry.media;}
+                if(pendingBlob){createdKey='jimg_'+journalId();await journalStoreMedia(createdKey,pendingBlob);entry.mediaKey=createdKey;delete entry.media;}
+                const next=previous?archive.map(e=>e===previous?entry:e):[entry,...archive];journalWriteArchive(next);
+                resetJournalPage(entry);
+                if(previous?.mediaKey&&previous.mediaKey!==entry.mediaKey)await journalDeleteMedia(previous.mediaKey);
+            }catch(e){if(createdKey)await journalDeleteMedia(createdKey);journalStatus('Not saved — your draft is still here');await somniaAlert('Page not saved',journalReadError?'The old journal could not be read. It has not been overwritten.':'Your device could not save this page. Your draft is still here; try again or free up storage.');}
+            finally{journalLock(false);}
         }
-
-        async function shredEntry(index) {
-            const confirmed = await somniaConfirm("TRASH THIS THOUGHT?", "Are you sure you want to delete this memory?");
-            if(confirmed) {
-                const entry = archive[index];
-                if (entry.mediaKey) {
-                    await deleteMedia(entry.mediaKey);
-                }
-                archive.splice(index, 1);
-                localStorage.setItem('kore_archive', JSON.stringify(archive));
-                renderAnnals();
-            }
+        async function shredEntry(){
+            if(journalBusy||!journalSelected)return;const entry=journalSelected;
+            if(!await somniaConfirm('Delete this page?','This permanently removes the saved page and any current edits.'))return;
+            journalLock(true);
+            try{journalWriteArchive(archive.filter(e=>e!==entry));resetJournalPage();await journalDeleteMedia(entry.mediaKey);}catch(e){await somniaAlert('Page not deleted','The original page is unchanged.');}finally{journalLock(false);}
         }
-
-        function jolt(palette) { applyPalette(palette); saveCurrentState(); }
-        
-        function exportScribes() {
-            const blob = new Blob([JSON.stringify(archive, null, 2)], { type: "application/json" });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-            a.download = "SOMNIASCRIBES.json"; a.click();
+        function jolt(palette){applyPalette(palette);saveCurrentState();}
+        function journalBlobToData(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob);});}
+        async function exportScribes(){
+            if(journalBusy)return;
+            if(journalReadError)return somniaAlert('Export unavailable','The existing archive could not be read. It has not been changed.');
+            journalLock(true);
+            try{
+                const entries=[];let missing=0;
+                for(const original of archive){const e={...original};if(e.mediaKey){try{const blob=await getMedia(e.mediaKey);if(blob){const data=await journalBlobToData(blob);if(journalImageData(data)){e.media={data};delete e.mediaKey;}else missing++;}else missing++;}catch(err){missing++;}}entries.push(e);}
+                const url=URL.createObjectURL(new Blob([JSON.stringify({format:'SomniaScribes',version:2,entries},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='SomniaScribes-Journal-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+                if(missing)await somniaAlert('Backup saved with missing images',missing+' image(s) could not be retrieved. All saved text is included.');
+                else journalStatus('Backup exported');
+            }catch(e){await somniaAlert('Export failed','No saved pages were changed.');}finally{journalLock(false);}
         }
-
-        function importScribes(e) {
-            const reader = new FileReader();
-            reader.onload = (x) => {
-                try {
-                    archive = JSON.parse(x.target.result);
-                    localStorage.setItem('kore_archive', JSON.stringify(archive));
-                    renderAnnals();
-                } catch (err) { somniaAlert("Yikes!", "Import failed. The file might be a little broken."); }
-            };
-            if (e.target.files[0]) { reader.readAsText(e.target.files[0]); e.target.value = ''; }
+        async function importScribes(event){
+            const file=event.target.files?.[0];event.target.value='';if(!file||journalBusy)return;
+            if(journalReadError)return somniaAlert('Import unavailable','The existing archive could not be read. It has not been changed.');
+            if(!await somniaConfirm('Import saved pages?','Imported pages will be added to your current archive. Existing pages and your draft will not be replaced.'))return;
+            journalLock(true);const newKeys=[];
+            try{const data=JSON.parse(await file.text());const rows=Array.isArray(data)?data:data?.format==='SomniaScribes'&&data.version===2?data.entries:null;
+                if(!Array.isArray(rows)||rows.some(e=>!e||typeof e.text!=='string'||(e.title!=null&&typeof e.title!=='string')||(e.timestamp!=null&&typeof e.timestamp!=='string')))throw Error('Invalid backup');
+                const imported=[];const identifiers=new Set(archive.map(e=>e.id).filter(Boolean));
+                for(const row of rows){if(row.id&&identifiers.has(row.id))continue;if(!row.id&&archive.some(e=>e.text===row.text&&e.timestamp===row.timestamp&&(e.title||'')===(row.title||'')))continue;const e={id:typeof row.id==='string'?row.id:journalId(),title:row.title||'',text:row.text,timestamp:row.timestamp||'Undated'};identifiers.add(e.id);
+                    if(journalImageData(row.media?.data)){const blob=await (await fetch(row.media.data)).blob();const key='jimg_'+journalId();await journalStoreMedia(key,blob);newKeys.push(key);e.mediaKey=key;}
+                    // Legacy backups contain references, not actual images. Reuse only a locally existing image.
+                    else if(typeof row.mediaKey==='string'&&row.mediaKey.startsWith('jimg_')&&await getMedia(row.mediaKey))e.mediaKey=row.mediaKey;
+                    imported.push(e);}
+                journalWriteArchive([...imported,...archive]);renderAnnals();await somniaAlert('Journal imported',imported.length+' page(s) added. Older backups may not include their image files.');
+            }catch(e){for(const key of newKeys)await journalDeleteMedia(key);await somniaAlert('Import failed','No existing journal pages were replaced. Check that the file is a valid SomniaScribes backup.');}finally{journalLock(false);}
         }
-
-
 
         // === 8.5. CHRONICLE + WEATHER WIDGETS ===
         // === 8.75. SCRIPTORIUM REVISION HELPERS ===
@@ -4246,12 +4176,13 @@
         function offerJournalPrompt(event) {
             if (event) event.stopPropagation();
             const editor = document.getElementById('lore-editor');
-            if (!editor) return;
+            if (!editor || journalBusy) return;
             const prompt = SCRIPTORIUM_JOURNAL_PROMPTS[Math.floor(Math.random() * SCRIPTORIUM_JOURNAL_PROMPTS.length)];
             const existing = editor.value.trim();
             editor.value = existing ? existing + "\n\n" + prompt + "\n" : prompt + "\n";
             editor.focus();
             editor.selectionStart = editor.selectionEnd = editor.value.length;
+            journalChanged();
 
         }
 
@@ -4386,6 +4317,7 @@
 
             
             initStickers();
+            resetJournalPage();
             populateGrid('color-grid', colors, 'color');
             populateGrid('particle-grid', particlesList, 'particle');
             populateGrid('glow-grid', glows, 'glow');
@@ -4401,7 +4333,7 @@
             renderVault(); 
             updatePomoDisplay();
 const editor = document.getElementById('lore-editor');
-            if (editor) { editor.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitLore(); } }); }
+            if (editor) { editor.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); commitLore(); } }); }
 
             renderAnnals();
         });
@@ -4782,5 +4714,70 @@ body.drawer-open .menu-handle {visibility:hidden;opacity:0;pointer-events:none;}
 @media(max-height:500px){.drawer-header{padding:8px 15px;}.drawer-navigation{padding:5px;}.drawer-section-title{padding:8px 13px;}}
 @media(prefers-reduced-motion:reduce){#maker-panel,#ui-wrapper,.menu-handle{transition:none!important;}}
     </style>
+<style>
+/* BLOCK 03 — The illuminated writing desk. Scoped to the journal. */
+#lightbox-modal {z-index:250;}
+#scratchpad-modal {background:radial-gradient(ellipse at center,#08091330,#03040b9c);backdrop-filter:blur(5px);padding:clamp(12px,3vw,42px)!important;}
+#scratchpad-modal .scribe-journal {box-sizing:border-box;position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(1190px,100%);height:min(780px,calc(100dvh - 64px));max-height:100%;min-height:0;overflow:hidden;border:1px solid var(--frame-line);border-radius:19px;background:linear-gradient(140deg,rgba(33,31,43,.87),rgba(7,9,16,.82) 48%,rgba(19,18,28,.87));backdrop-filter:blur(19px) saturate(1.12);box-shadow:0 28px 100px #000a,inset 0 1px 0 #ffffff29,0 0 25px #0006;color:var(--frame-text);font:15px/1.45 Georgia,'Times New Roman',serif}
+#scratchpad-modal .scribe-journal *,#scratchpad-modal .scribe-journal *::before,#scratchpad-modal .scribe-journal *::after{box-sizing:border-box}
+.scribe-journal [hidden]{display:none!important}
+.scribe-journal button,.scribe-journal input,.scribe-journal textarea,.scribe-journal summary{font:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+.scribe-journal button,.scribe-journal summary,.sj-upload{cursor:pointer}
+.scribe-journal button:focus-visible,.scribe-journal input:focus-visible,.scribe-journal textarea:focus-visible,.scribe-journal summary:focus-visible,.sj-upload:focus-visible{outline:2px solid var(--frame-gold);outline-offset:2px}
+.sj-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 26px;border-bottom:1px solid var(--frame-line);background:linear-gradient(90deg,#ffffff09,transparent)}
+.sj-brand,.sj-header-actions{display:flex;align-items:center;gap:14px;min-width:0}
+.sj-brand h2{font:normal clamp(23px,3vw,35px)/1.05 'Times New Roman',Georgia,serif;letter-spacing:.035em;margin:0;color:var(--frame-gold);text-shadow:0 0 15px var(--primary-glow)}
+.sj-brand p{font:12px/1.4 Georgia,serif;color:var(--frame-soft);margin:4px 0 0;letter-spacing:.1em}
+.sj-emblem{border:1px solid var(--frame-line);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:29px/1 Georgia,serif;color:var(--frame-gold);box-shadow:inset 0 0 14px var(--primary-glow),0 0 14px #0005;flex:none}
+.scribe-journal .sj-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;padding:0;border:1px solid var(--frame-line);border-radius:50%;background:#ffffff08;font:24px/1 Georgia,serif}
+.sj-header .journal-timer{margin:0;font:13px Georgia,serif;text-align:right}
+.sj-body{display:grid;grid-template-columns:minmax(245px,31%) minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+.sj-archive{display:flex;flex-direction:column;min-width:0;min-height:0;padding:22px 16px 16px;background:linear-gradient(110deg,#0004,#0001);border-right:1px solid var(--frame-line)}
+.sj-archive-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 3px 16px}
+.sj-archive h3{font:normal 20px/1.2 'Times New Roman',Georgia,serif;margin:0;color:var(--frame-gold)}
+#journal-count{font:12px Georgia,serif;color:var(--frame-soft)}
+.scribe-journal .sj-new{white-space:nowrap;border:1px solid var(--frame-line);border-radius:7px;background:linear-gradient(135deg,#ffffff0f,#0002);padding:8px 10px;font:13px Georgia,serif}
+.sj-search{display:flex;align-items:center;gap:8px;border:1px solid var(--frame-line);border-radius:7px;background:#0003;padding:0 10px;margin-bottom:14px}
+.sj-search span{font-size:24px;color:var(--frame-gold);line-height:1}
+#scratchpad-modal .sj-search #search-annals{margin:0!important;min-width:0;width:100%;flex:1;max-width:none;height:40px;padding:8px 0!important;border:none!important;outline:none;background:transparent!important;box-shadow:none!important;color:var(--frame-text)!important;font:14px Georgia,serif!important;text-transform:none}
+.sj-pages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:3px 3px 10px;scrollbar-width:thin;scrollbar-color:var(--frame-line) transparent}
+.scribe-journal .sj-entry{position:relative;flex:none;display:block;width:100%;text-align:left;padding:13px 12px 13px 15px;min-width:0;border:1px solid #ffffff14;border-radius:8px;background:linear-gradient(140deg,#ffffff09,#0002);box-shadow:0 4px 8px #0002}
+.scribe-journal .sj-entry:hover,.scribe-journal .sj-entry.selected{border-color:var(--frame-gold);background:linear-gradient(130deg,#ffffff13,#ffffff05);box-shadow:inset 2px 0 0 var(--frame-gold),0 4px 15px #0004}
+.sj-entry-date{display:block;color:var(--frame-soft);font:11px/1.3 Georgia,serif;margin:0 0 6px;letter-spacing:.025em}
+.sj-entry-title{display:block;font:normal 18px/1.2 'Times New Roman',Georgia,serif;color:var(--frame-gold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sj-entry-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:13px/1.45 Georgia,serif;color:var(--frame-soft);margin-top:6px}
+.sj-empty{align-self:stretch;margin:auto 10px;text-align:center;color:var(--frame-soft);font:italic 15px/1.7 Georgia,serif}
+.sj-backups{flex:none;display:flex;justify-content:center;gap:8px;border-top:1px solid var(--frame-line);padding-top:14px;margin-top:8px}
+.scribe-journal .sj-backups button{flex:1;border:1px solid var(--frame-line);border-radius:7px;padding:9px 5px;background:#ffffff05;font:13px Georgia,serif}
+.sj-writing{display:flex;flex-direction:column;min-height:0;min-width:0;gap:15px;padding:24px 27px 18px;background:radial-gradient(ellipse at 60% 0%,#ffffff06,transparent 70%)}
+.sj-sheet{position:relative;display:flex;flex-direction:column;min-height:0;flex:1;padding:clamp(17px,3vw,39px);padding-bottom:15px;border:1px solid var(--frame-line);border-radius:5px 11px 11px 5px;background:linear-gradient(105deg,#ffffff08,#090a13b5 12%,#0c0c15b0 75%,#ffffff06);box-shadow:0 14px 30px #0005,inset 4px 0 0 #ffffff07,inset 0 1px 0 #ffffff12}
+.sj-sheet::before,.sj-sheet::after{content:"";position:absolute;width:21px;height:21px;pointer-events:none;border-color:var(--frame-gold);border-style:solid;opacity:.7}
+.sj-sheet::before{top:8px;left:8px;border-width:1px 0 0 1px}.sj-sheet::after{bottom:8px;right:8px;border-width:0 1px 1px 0}
+.sj-page-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--frame-soft);font:12px/1.35 Georgia,serif;letter-spacing:.045em;flex:none}
+.scribe-journal #journal-title{width:100%;min-width:0;flex:none;display:block;padding:17px 0 10px;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--frame-gold);font:normal clamp(25px,3.5vw,43px)/1.25 'Times New Roman',Georgia,serif}
+.scribe-journal #journal-title::placeholder{color:var(--frame-text);opacity:.62}
+.sj-rule{display:flex;align-items:center;gap:10px;color:var(--frame-gold);font:16px/1 Georgia,serif;margin:0 0 11px;flex:none}
+.sj-rule::before,.sj-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--frame-line))}
+.sj-rule::after{transform:rotate(180deg)}
+.scribe-journal #lore-editor{display:block;flex:1;min-height:60px;width:100%;resize:none;padding:5px 2px 6px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-main);font:normal clamp(17px,1.55vw,21px)/1.85 Georgia,'Times New Roman',serif;letter-spacing:.005em;text-align:left;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--frame-line) transparent;user-select:text}
+.scribe-journal #lore-editor::placeholder{color:var(--frame-soft);opacity:.67;font-style:italic}
+.sj-paper-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--frame-line);color:var(--frame-soft);font:12px Georgia,serif;flex:none}
+.sj-attachment{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:45px;flex:none;font:13px Georgia,serif}
+.sj-image-button{padding:0;border:1px solid var(--frame-line);border-radius:6px;overflow:hidden;width:65px;height:48px;background:#0004;flex:none}
+.sj-image-button img{display:block;width:100%;height:100%;object-fit:cover}
+.sj-attachment span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sj-tools{flex:none;min-width:0}.sj-tool-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scribe-journal .sj-tool{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;min-height:38px;border:1px solid var(--frame-line);border-radius:7px;background:#ffffff06;color:var(--frame-text);font:13px/1.2 Georgia,serif;white-space:nowrap;list-style:none}
+.sj-tool::-webkit-details-marker{display:none}.sj-sticker-menu{position:relative}
+.sj-stickers{position:absolute;bottom:calc(100% + 8px);left:0;z-index:4;display:grid;grid-template-columns:repeat(5,34px);gap:5px;padding:9px;border:1px solid var(--frame-line);border-radius:9px;background:#14141fed;box-shadow:0 9px 24px #0008;backdrop-filter:blur(12px)}
+.scribe-journal .sj-stickers button{padding:6px;border:1px solid transparent;border-radius:5px;background:#ffffff08;text-align:center;font-size:16px}
+.scribe-journal .sj-save{margin-left:auto;display:flex;align-items:center;gap:12px;justify-content:center;padding:11px 20px;min-height:42px;border:1px solid var(--frame-gold);border-radius:7px;background:linear-gradient(135deg,#ffffff19,#ffffff05);color:var(--frame-gold);font:normal 17px/1.2 'Times New Roman',Georgia,serif;box-shadow:inset 0 1px 0 #ffffff1a,0 4px 14px #0005;white-space:nowrap}
+.scribe-journal button:not(:disabled):hover,.scribe-journal .sj-tool:hover{border-color:var(--frame-gold);color:var(--frame-gold)}
+.scribe-journal button:disabled{opacity:.45;cursor:wait}
+.sj-mobile-tabs{display:none}
+@media(max-width:800px){#scratchpad-modal{padding:8px!important}.scribe-journal{height:calc(100dvh - 16px)!important}.sj-header{padding:12px 15px}.sj-emblem{width:36px;height:36px;font-size:23px}.sj-body{grid-template-columns:1fr}.sj-mobile-tabs{display:flex;border-bottom:1px solid var(--frame-line);flex:none;padding:5px 15px;gap:8px}.scribe-journal .sj-mobile-tabs button{flex:1;border:1px solid transparent;border-radius:6px;padding:8px;background:transparent;font-size:14px}.scribe-journal .sj-mobile-tabs button[aria-pressed=true]{border-color:var(--frame-line);background:#ffffff0b;color:var(--frame-gold)}.scribe-journal[data-view=write] .sj-archive,.scribe-journal[data-view=archive] .sj-writing{display:none}.sj-archive{border-right:0;padding:15px}.sj-writing{padding:12px 12px 13px;gap:10px}.sj-sheet{padding:20px 18px 12px}.sj-brand{gap:9px}.sj-header-actions{gap:7px}.sj-header .journal-timer{font-size:11px;max-width:85px}.sj-tool-row{gap:6px}.scribe-journal .sj-tool{padding:8px 9px;font-size:12px;min-height:35px}.scribe-journal .sj-save{font-size:16px;padding:9px 13px}.sj-stickers{left:auto;right:0}.sj-page-meta{font-size:11px}}
+@media(max-height:500px){.sj-header{padding:8px 12px}.sj-brand p{display:none}.sj-writing{padding:9px;gap:6px}.sj-sheet{padding:10px 14px 8px}.scribe-journal #journal-title{padding:4px 0;font-size:25px}.sj-rule{margin-bottom:3px}.sj-paper-foot{padding-top:5px;margin-top:4px}.sj-attachment{min-height:30px}.sj-image-button{height:32px;width:45px}}
+
+</style>
 </body>
 </html>
