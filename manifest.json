@@ -1,11 +1,18 @@
 {
+  "id": "./",
   "name": "SomniaScribes",
   "short_name": "Scribes",
-  "description": "SOMNIASCRIBES // The Scriptorium.",
+  "description": "A private writing sanctuary with customizable ambience.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#020204",
-  "theme_color": "#020204",
-  "orientation": "any"
+  "background_color": "#08060b",
+  "theme_color": "#08060b",
+  "orientation": "any",
+  "lang": "en",
+  "icons": [
+    { "src": "icon1.0-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon1.0.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon1.0-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
