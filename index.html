@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="scriptorium-build" content="standalone-pwa-block-05">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' https://api.open-meteo.com blob: data:; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="scriptorium-build" content="standalone-pwa-block-06">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A personal writing sanctuary with customizable ambience and a local journal.">
     <meta name="theme-color" content="#08060b">
@@ -10,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="./icon1.0-48.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon1.0-180.png">
     <meta name="apple-mobile-web-app-title" content="Scribes">
-    <meta name="somniascribes-build" content="standalone-pwa-block-05">
+    <meta name="somniascribes-build" content="standalone-pwa-block-06">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>SomniaScribes | The Scriptorium</title>
@@ -19,7 +21,7 @@
 
     <!-- SOMNIASCRIBES PRESET IMAGE PREFETCH -->
 
-    <!-- NIB REACTION SPRITE PREFETCH -->
+    
 
     <style>
         /* ============================================================
@@ -82,37 +84,6 @@
 
         /* Allow typing and selection where it matters */
         input, textarea { user-select: auto; }
-
-        /* --- STUNNING BOOT SCREEN --- */
-        #boot-screen {
-            position: fixed; inset: 0; z-index: 20000;
-            background: rgba(10, 10, 15, 0.7); backdrop-filter: blur(40px);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 1.5s ease-in-out;
-        }
-        
-        .kore-orb {
-            position: absolute; width: 350px; height: 350px;
-            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-            animation: orb-breathe 5s infinite alternate ease-in-out;
-            z-index: -1; pointer-events: none;
-        }
-        @keyframes orb-breathe { 0% { transform: scale(0.8); opacity: 0.4; filter: hue-rotate(0deg); } 100% { transform: scale(1.3); opacity: 0.9; filter: hue-rotate(15deg); } }
-
-        .boot-content {
-            max-width: 90%; width: 650px; padding: 50px; text-align: center;
-            border: 1px solid var(--glass-border); border-radius: 40px;
-            background: rgba(255,255,255,0.03); box-shadow: 0 40px 80px rgba(0,0,0,0.6);
-            position: relative; z-index: 10; backdrop-filter: blur(20px);
-        }
-        .boot-title {
-            color: var(--primary); font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: 12px; margin: 0 0 20px 0;
-            text-shadow: 0 0 30px var(--primary-glow); text-transform: uppercase; font-family: 'Times New Roman', serif;
-        }
-        .boot-disclaimer {
-            color: var(--text-main); font-size: 0.95rem; line-height: 1.8; letter-spacing: 1px;
-            margin-bottom: 35px; font-family: 'Georgia', serif; font-style: italic; opacity: 0.9;
-        }
 
         /* --- VISUAL CANVAS --- */
         #bg-anchor {
@@ -261,22 +232,7 @@
             .chronicle-date, .weather-label { font-size: 0.58rem; }
         }
 
-        @keyframes oracle-float {
-            0% { transform: translateY(0px) rotate(-0.5deg); }
-            50% { transform: translateY(-10px) rotate(0.5deg); }
-            100% { transform: translateY(0px) rotate(-0.5deg); }
-        }
-
-        @keyframes oracle-glow {
-            0% { opacity: 0.28; transform: scale(0.94); }
-            100% { opacity: 0.72; transform: scale(1.06); }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .ink-oracle-inner,
-            .ink-oracle-inner::after {
-                animation: none !important;
-            }
         }
 
         /* --- THE MAKER PANEL --- */
@@ -311,14 +267,12 @@
             #top-nav { display: flex; gap: 10px; padding: 20px; width: 100%; justify-content: center; flex-wrap: wrap; }
             .nav-logo { margin: 15px 0; }
             #maker-panel { width: 95%; max-width: 500px; max-height: 70dvh; border-radius: 25px; }
-            .boot-content { padding: 30px; }
         }
         /* TV OPTIMIZATION */
         @media (min-width: 1800px) {
             .scribes-bubble { max-width: 1400px !important; height: 75dvh !important; padding: 50px !important; }
             .lore-input { font-size: 1.3rem !important; line-height: 1.8 !important; }
             .pomo-display { font-size: 8rem !important; margin: 40px 0 !important; }
-            .boot-title { font-size: 4rem !important; }
             .nav-logo { font-size: 2rem !important; }
             #maker-panel { width: 550px !important; }
             .artifact-btn { font-size: 0.9rem !important; padding: 15px 30px !important; }
@@ -448,137 +402,10 @@
         .pomo-flash { animation: pomoPulseAlert 1s infinite alternate; color: #fb7185 !important; text-shadow: 0 0 30px #fb7185 !important; }
         @keyframes pomoPulseAlert { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
 
-        /* INK ORACLE LORE COMPANION MODAL */
-        .oracle-chat-body { flex: 1; overflow-y: auto; padding-right: 10px; display: flex; flex-direction: column; gap: 15px; scrollbar-width: none; }
-        .oracle-msg { padding: 15px 20px; border-radius: 12px; max-width: 85%; font-size: 0.95rem; line-height: 1.6; font-family: 'Georgia', serif; }
-        .oracle-msg.user { background: rgba(255,255,255,0.05); align-self: flex-end; color: var(--text-main); border: 1px solid var(--glass-border); border-bottom-right-radius: 2px;}
-        .oracle-msg.ai { background: rgba(0,0,0,0.6); align-self: flex-start; color: var(--primary); border: 1px solid var(--primary); border-bottom-left-radius: 2px; box-shadow: 0 0 15px rgba(0,0,0,0.5);}
-
-
-
-        #oracle-modal {
-            z-index: 10020;
-            background: transparent;
-            backdrop-filter: none;
-            pointer-events: none;
-        }
-
-        body.oracle-open #oracle-modal {
-            display: flex;
-        }
-
-        #oracle-modal .scribes-bubble {
-            pointer-events: auto;
-        }
-
-        /* --- THE INK ORACLE FLOATING WIDGET --- */
-        .ink-oracle-outer {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 160px;  /* Default floating size - made larger */
-            height: 160px; /* Default floating size - made larger */
-            z-index: 10050;  /* Floats above every screen except Cloak UI */
-            cursor: pointer;
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
-                        opacity 0.5s ease, 
-                        bottom 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
-                        right 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
-                        width 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
-                        height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Ensure the oracle hides gracefully when cloaking is active */
-        body.cloaked .ink-oracle-outer,
-        body.booting .ink-oracle-outer {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .ink-oracle-inner {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            animation: oracle-float 5s infinite alternate ease-in-out;
-        }
-
-        .oracle-avatar {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 0 15px var(--primary-glow));
-            transition: filter 0.3s ease;
-        }
-
-        /* Ambient Pulsing Glow behind Oracle */
-        .ink-oracle-inner::after {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-            z-index: -1;
-            border-radius: 50%;
-            animation: oracle-glow 2.5s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-
-        .ink-oracle-outer:hover .oracle-avatar {
-            filter: drop-shadow(0 0 25px var(--primary));
-        }
-
-        /* --- TRUE SIDE-BY-SIDE POP-OUT BEHAVIOR --- */
-        #oracle-modal .scribes-bubble {
-            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
         @media (min-width: 768px) {
-            /* When chat is open, Oracle expands in-place to 240px */
-            body.oracle-open .ink-oracle-outer {
-                bottom: 30px;
-                right: 30px;
-                width: 240px; /* Zoomed larger */
-                height: 240px;
-            }
-
-            /* The Oracle panel slides side-by-side onto her left side */
-            #oracle-modal .scribes-bubble {
-                position: absolute;
-                bottom: 30px;
-                right: 300px; /* 30px screen margin + 240px widget + 30px gap */
-                width: 450px; /* Elegant cozy chat panel size */
-                max-width: calc(100vw - 340px);
-                height: 75dvh;
-                margin: 0;
-            }
         }
 
         @media (max-width: 767px) {
-            /* Mobile adjustments */
-            .ink-oracle-outer {
-                bottom: 20px;
-                right: 20px;
-                width: 110px;
-                height: 110px;
-            }
-
-            /* Responsive layout centering her dynamically at the bottom below stacked chat */
-            body.oracle-open .ink-oracle-outer {
-                bottom: 20px;
-                right: calc(50% - 100px); /* Center coordinates for 200px width */
-                width: 200px;
-                height: 200px;
-            }
-
-            #oracle-modal .scribes-bubble {
-                position: absolute;
-                bottom: 240px; /* Aligns neatly above the bottom widget */
-                right: 20px;
-                left: 20px;
-                width: calc(100% - 40px);
-                height: 55dvh;
-                margin: 0;
-                max-width: none;
-            }
         }
     
         /* --- SOMNIA SIGNAL WIDGETS: TIME + WEATHER --- */
@@ -742,118 +569,13 @@
             margin-bottom: 4px;
         }
 
-        .oracle-intent-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--glass-border);
-            padding-bottom: 15px;
-        }
-
         .journal-soft-prompt {
             border-color: var(--accent) !important;
             color: var(--primary) !important;
             background: rgba(255,255,255,0.055) !important;
         }
 
-
-        /* --- INTEGRATION HUD: XP + NIB --- */
-        .xp-display {
-            position: absolute;
-            left: 35px;
-            top: 62px;
-            z-index: 120;
-            padding: 8px 16px;
-            border-radius: 999px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0,0,0,0.32);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            color: var(--primary);
-            font-family: monospace;
-            font-size: 0.66rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            box-shadow: 0 8px 22px rgba(0,0,0,0.3);
-            text-shadow: 0 0 12px var(--primary-glow);
-            pointer-events: none;
-        }
-
-        body.booting .xp-display {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        #pet-nib {
-            position: fixed !important;
-            width: 74px !important;
-            height: 74px !important;
-            z-index: 14000 !important;
-            pointer-events: auto !important;
-            cursor: pointer;
-            opacity: 0;
-            display: block !important;
-            transform: translateY(10px) scale(0.92);
-            transition: opacity 0.8s ease, transform 0.8s ease, left 0.8s ease, top 0.8s ease;
-        }
-
-        #pet-nib.nib-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        body.booting #pet-nib,
-        body.cloaked #pet-nib {
-            opacity: 0 !important;
-            pointer-events: none !important;
-        }
-
-        #pet-nib img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 0 14px rgba(251,191,36,0.55)) drop-shadow(0 0 28px var(--primary-glow));
-        }
-
-        #pet-nib::after {
-            content: '';
-            position: absolute;
-            inset: 20%;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(251,191,36,0.32), transparent 72%);
-            z-index: -1;
-            animation: oracle-glow 2.8s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-
-        #pet-nib-lore {
-            position: absolute !important;
-            bottom: 78px !important;
-            left: 50% !important;
-            min-width: 190px;
-            max-width: 250px;
-            transform: translateX(-50%) !important;
-            border-radius: 18px !important;
-            border: 1px solid var(--glass-border);
-            background: rgba(8,10,16,0.78) !important;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: var(--text-main) !important;
-            padding: 10px 13px !important;
-            font-family: 'Georgia', serif !important;
-            font-size: 0.78rem !important;
-            line-height: 1.45 !important;
-            text-align: center;
-            box-shadow: 0 16px 35px rgba(0,0,0,0.45);
-        }
-
         @media (max-width: 949px) {
-            .xp-display {
-                position: static;
-                margin: -4px auto 10px auto;
-                width: fit-content;
-            }
         }
 
 
@@ -1023,332 +745,7 @@
             opacity: 0.92;
         }
 
-
-        /* --- NIB MINI-GAMES --- */
-        .nib-games-panel {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .nib-game-btn {
-            min-height: 64px;
-            border-radius: 22px;
-            white-space: normal;
-            line-height: 1.35;
-            background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(0,0,0,0.24));
-        }
-
-        .nib-game-btn span {
-            display: block;
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-        }
-
-        .nib-game-stage {
-            position: relative;
-            width: min(92vw, 820px);
-            height: min(70dvh, 560px);
-            border-radius: 34px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-            background-image:
-                linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.54)),
-                radial-gradient(circle at 50% 20%, rgba(251,191,36,0.18), transparent 42%);
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 40px 90px rgba(0,0,0,0.76), inset 0 1px 0 rgba(255,255,255,0.08);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            user-select: none;
-            touch-action: manipulation;
-            isolation: isolate;
-        }
-
-        .nib-game-stage::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 50% 100%, rgba(0,0,0,0.16), rgba(0,0,0,0.62)),
-                linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.16));
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .nib-game-stage > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .nib-game-header {
-            position: absolute;
-            top: 14px;
-            left: 16px;
-            right: 16px;
-            z-index: 6;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            pointer-events: none;
-        }
-
-        .nib-game-title {
-            color: var(--primary);
-            font-family: 'Times New Roman', serif;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            font-size: 0.95rem;
-            text-shadow: 0 0 16px var(--primary-glow);
-        }
-
-        .nib-game-stats {
-            color: var(--text-main);
-            font-family: monospace;
-            letter-spacing: 2px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            opacity: 0.98;
-            background: rgba(0,0,0,0.38);
-            padding: 7px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .nib-game-instructions {
-            position: absolute;
-            left: 18px;
-            right: 18px;
-            bottom: 16px;
-            z-index: 7;
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-            border-radius: 24px;
-            border: 1px solid rgba(255,255,255,0.08);
-            background: rgba(0,0,0,0.42);
-            color: var(--text-main);
-            font-size: 0.72rem;
-            line-height: 1.45;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            pointer-events: none;
-        }
-
-        .nib-game-instructions strong {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .nib-game-close {
-            pointer-events: auto;
-            position: absolute;
-            right: 14px;
-            bottom: 84px;
-            z-index: 10;
-        }
-
-        .nib-catch-target {
-            position: absolute;
-            width: 112px;
-            height: 112px;
-            object-fit: contain;
-            cursor: pointer;
-            z-index: 9;
-            border-radius: 50%;
-            padding: 8px;
-            background: radial-gradient(circle, rgba(255,255,255,0.28), rgba(255,255,255,0.06) 54%, rgba(0,0,0,0.12) 72%);
-            border: 1px solid rgba(255,255,255,0.2);
-            filter: drop-shadow(0 0 18px rgba(251,191,36,0.72)) drop-shadow(0 0 26px rgba(0,0,0,0.42));
-            animation: nibGamePulse 0.9s infinite alternate ease-in-out;
-            transition: left 0.18s ease, top 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-            pointer-events: auto;
-        }
-
-        .nib-catch-target:hover {
-            transform: scale(1.08) rotate(2deg);
-            box-shadow: 0 0 20px rgba(251,191,36,0.44);
-        }
-
-        .nib-feed-guide {
-            position: absolute;
-            left: 50%;
-            bottom: 82px;
-            transform: translateX(-50%);
-            width: 142px;
-            height: 142px;
-            object-fit: contain;
-            z-index: 6;
-            display: none;
-            filter: drop-shadow(0 0 22px rgba(251,191,36,0.32)) drop-shadow(0 0 30px rgba(0,0,0,0.42));
-            animation: nibGamePulse 1.2s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-
-        .nib-feed-item {
-            position: absolute;
-            width: 78px;
-            height: 78px;
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            cursor: pointer;
-            z-index: 9;
-            font-size: 2rem;
-            background: radial-gradient(circle, rgba(255,255,255,0.24), rgba(0,0,0,0.14));
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 0 20px rgba(255,255,255,0.08);
-            animation: nibFoodFall linear forwards;
-            touch-action: manipulation;
-            pointer-events: auto;
-        }
-
-        .nib-feed-item small {
-            font-size: 0.5rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.86);
-            line-height: 1;
-        }
-
-        .nib-feed-item.good {
-            border-color: rgba(251,191,36,0.42);
-            background: radial-gradient(circle, rgba(251,191,36,0.28), rgba(0,0,0,0.14));
-            filter: drop-shadow(0 0 12px rgba(251,191,36,0.52));
-        }
-
-        .nib-feed-item.bad {
-            border-color: rgba(251,113,133,0.42);
-            background: radial-gradient(circle, rgba(251,113,133,0.22), rgba(0,0,0,0.14));
-            filter: drop-shadow(0 0 12px rgba(251,113,133,0.46));
-        }
-
-        .nib-game-toast {
-            position: absolute;
-            left: 50%;
-            bottom: 150px;
-            z-index: 10;
-            transform: translateX(-50%);
-            padding: 10px 16px;
-            border-radius: 999px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0,0,0,0.62);
-            color: var(--primary);
-            font-family: monospace;
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-
-        .nib-game-toast.show {
-            opacity: 1;
-        }
-
-        @keyframes nibGamePulse {
-            0% { transform: translateY(0) scale(0.98); }
-            100% { transform: translateY(-5px) scale(1.03); }
-        }
-
-        @keyframes nibFoodFall {
-            from { transform: translateY(-80px) rotate(0deg); opacity: 0; }
-            8% { opacity: 1; }
-            to { transform: translateY(calc(min(70dvh, 560px) + 115px)) rotate(240deg); opacity: 0.98; }
-        }
-
         @media (max-width: 767px) {
-            .nib-game-stage {
-                width: 94vw;
-                height: 66dvh;
-                border-radius: 26px;
-            }
-
-            .nib-game-header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .nib-catch-target {
-                width: 92px;
-                height: 92px;
-            }
-
-            .nib-feed-guide {
-                width: 118px;
-                height: 118px;
-            }
-
-            .nib-feed-item {
-                width: 66px;
-                height: 66px;
-                font-size: 1.7rem;
-                border-radius: 20px;
-            }
-
-            .nib-game-instructions {
-                left: 12px;
-                right: 12px;
-                bottom: 12px;
-                font-size: 0.62rem;
-                padding: 10px 12px;
-            }
-
-            .nib-game-close {
-                bottom: 92px;
-            }
-
-            .nib-game-toast {
-                bottom: 160px;
-                font-size: 0.64rem;
-            }
-        }
-
-        /* --- SCRIPTORIUM ALIGNMENT V1: LORE BUBBLE ONLY ORACLE --- */
-        #oracle-modal .oracle-intent-row,
-        #oracle-modal .castellan-field-row,
-        #oracle-modal .core-input,
-        #oracle-modal input,
-        #oracle-modal textarea,
-        #oracle-modal button[onclick*="ask"],
-        #oracle-modal button[onclick*="send"],
-        #oracle-modal button[onclick*="reflect"],
-        #oracle-modal button[onclick*="untangle"],
-        #oracle-modal button[onclick*="story"] {
-            display: none !important;
-        }
-
-        #oracle-modal .scribes-bubble {
-            height: auto !important;
-            max-height: 430px !important;
-        }
-
-        #oracle-modal .oracle-chat-body {
-            min-height: 160px !important;
-            max-height: 300px !important;
-        }
-
-        #oracle-modal .oracle-msg.user {
-            display: none !important;
-        }
-
-        #oracle-modal .oracle-msg.ai {
-            max-width: 100% !important;
-            align-self: center !important;
-            border-radius: 22px !important;
-            border-bottom-left-radius: 22px !important;
-            text-align: center !important;
         }
 
         /* --- SCRIPTORIUM ALIGNMENT V1: EDITOR BREATHING ROOM --- */
@@ -1356,10 +753,6 @@
             #maker-panel {
                 top: 106px !important;
             }
-        }
-
-        .xp-display {
-            top: 64px !important;
         }
 
         /* --- SCRIPTORIUM ALIGNMENT V1: SMALLER LIFTED TIME/WEATHER WIDGETS --- */
@@ -1503,418 +896,22 @@
             }
         }
 
-        /* --- SCRIPTORIUM ALIGNMENT V3: LORE ORACLE + TOWER CHIME COPY --- */
-        #oracle-modal .oracle-local-badge {
-            letter-spacing: 2px !important;
-        }
-
-        #oracle-modal .vault-header h2::after {
-            content: " ✦";
-            color: var(--accent);
-            text-shadow: 0 0 12px var(--primary-glow);
-        }
-
-        /* --- SCRIPTORIUM ALIGNMENT V4: ORACLE BUTTONS ONLY, NO TYPING FIELD --- */
-        #oracle-modal .editor-container,
-        #oracle-modal .lore-actions,
-        #oracle-modal .command-array,
-        #oracle-modal .oracle-intent-row,
-        #oracle-modal .castellan-field-row,
-        #oracle-modal .core-input,
-        #oracle-modal .lore-input,
-        #oracle-modal input,
-        #oracle-modal textarea,
-        #oracle-modal form,
-        #oracle-modal label.upload-zone,
-        #oracle-modal .upload-zone {
-            display: none !important;
-        }
-
-        #oracle-modal .scribes-bubble {
-            height: auto !important;
-            max-height: 470px !important;
-        }
-
-        #oracle-modal .oracle-chat-body {
-            min-height: 150px !important;
-            max-height: 255px !important;
-            margin-bottom: 12px !important;
-        }
-
-        .oracle-guide-buttons {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 9px;
-            padding-top: 12px;
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .oracle-guide-btn {
-            border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.045);
-            color: var(--primary);
-            border-radius: 999px;
-            padding: 10px 12px;
-            font-family: monospace;
-            font-size: 0.62rem;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.25s ease;
-        }
-
-        .oracle-guide-btn:hover {
-            border-color: var(--accent);
-            color: #fff;
-            box-shadow: 0 0 14px var(--primary-glow);
-            background: rgba(255,255,255,0.075);
+        @media (max-width: 767px) {
         }
 
         @media (max-width: 767px) {
-            .oracle-guide-buttons {
-                grid-template-columns: 1fr 1fr;
-                gap: 7px;
-            }
-
-            .oracle-guide-btn {
-                padding: 9px 8px;
-                font-size: 0.56rem;
-                letter-spacing: 0.9px;
-            }
-        }
-        /* Keep Oracle as lore guide only: no typing/composer inside the Oracle modal. */
-        #oracle-modal .editor-container,
-        #oracle-modal .lore-actions,
-        #oracle-modal .command-array,
-        #oracle-modal .oracle-intent-row,
-        #oracle-modal .castellan-field-row,
-        #oracle-modal .core-input,
-        #oracle-modal .lore-input,
-        #oracle-modal input,
-        #oracle-modal textarea,
-        #oracle-modal form,
-        #oracle-modal label.upload-zone,
-        #oracle-modal .upload-zone {
-            display: none !important;
-        }
-}
-
-        /* --- SCRIPTORIUM ALIGNMENT V7: INLINE ORACLE BUTTONS FIXED --- */
-        #oracle-guide-buttons-inline.oracle-guide-buttons-inline {
-            width: 100% !important;
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 9px !important;
-            margin-top: 12px !important;
-            padding-top: 12px !important;
-            border-top: 1px solid var(--glass-border) !important;
-            pointer-events: auto !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            position: relative !important;
-            z-index: 3 !important;
-        }
-
-        #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn {
-            display: block !important;
-            border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.055);
-            color: var(--primary);
-            border-radius: 999px;
-            padding: 10px 12px;
-            font-family: monospace;
-            font-size: 0.62rem;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.25s ease;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-            white-space: normal;
-            line-height: 1.2;
-            min-height: 38px;
-            pointer-events: auto !important;
-        }
-
-        #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn:hover {
-            border-color: var(--accent);
-            color: #fff;
-            box-shadow: 0 0 14px var(--primary-glow);
-            background: rgba(255,255,255,0.09);
-            transform: translateY(-1px);
-        }
-
-        #oracle-modal .oracle-chat-body {
-            max-height: 235px !important;
-            overflow-y: auto !important;
         }
 
         @media (max-width: 767px) {
-            #oracle-guide-buttons-inline.oracle-guide-buttons-inline {
-                grid-template-columns: 1fr 1fr !important;
-                gap: 7px !important;
-            }
-
-            #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn {
-                padding: 9px 8px;
-                font-size: 0.56rem;
-                letter-spacing: 0.85px;
-                min-height: 34px;
-            }
-        }
-
-        /* Keep Oracle as lore guide only: hide typing/composer but NEVER hide inline guide buttons. */
-        #oracle-modal .editor-container,
-        #oracle-modal .lore-actions,
-        #oracle-modal .command-array,
-        #oracle-modal .oracle-intent-row,
-        #oracle-modal .castellan-field-row,
-        #oracle-modal .core-input,
-        #oracle-modal .lore-input,
-        #oracle-modal input,
-        #oracle-modal textarea,
-        #oracle-modal form,
-        #oracle-modal label.upload-zone,
-        #oracle-modal .upload-zone {
-            display: none !important;
-        }
-
-        #oracle-modal #oracle-guide-buttons-inline,
-        #oracle-modal #oracle-guide-buttons-inline button {
-            display: grid !important;
-        }
-
-        #oracle-modal #oracle-guide-buttons-inline button {
-            display: block !important;
-        }
-
-        /* --- SCRIPTORIUM ALIGNMENT V8: READABLE ORACLE BUTTONS --- */
-        #oracle-modal .scribes-bubble {
-            max-height: 520px !important;
-            overflow: visible !important;
-        }
-
-        #oracle-modal .oracle-chat-body {
-            min-height: 115px !important;
-            max-height: 185px !important;
-            overflow-y: auto !important;
-        }
-
-        #oracle-guide-buttons-inline.oracle-guide-buttons-inline {
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            gap: 7px !important;
-            margin-top: 10px !important;
-            padding-top: 10px !important;
-        }
-
-        #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn {
-            min-height: 32px !important;
-            padding: 8px 6px !important;
-            font-size: 0.58rem !important;
-            letter-spacing: 0.8px !important;
-            line-height: 1.1 !important;
-            white-space: nowrap !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
-        }
-
-        @media (max-width: 767px) {
-            #oracle-modal .scribes-bubble {
-                max-height: 60dvh !important;
-            }
-
-            #oracle-modal .oracle-chat-body {
-                max-height: 150px !important;
-            }
-
-            #oracle-guide-buttons-inline.oracle-guide-buttons-inline {
-                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-                gap: 5px !important;
-            }
-
-            #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn {
-                min-height: 30px !important;
-                padding: 7px 4px !important;
-                font-size: 0.52rem !important;
-                letter-spacing: 0.5px !important;
-            }
         }
 
         @media (max-width: 420px) {
-            #oracle-guide-buttons-inline.oracle-guide-buttons-inline {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            }
-
-            #oracle-modal #oracle-guide-buttons-inline .oracle-guide-btn {
-                white-space: normal !important;
-            }
-        }
-
-        /* --- SCRIPTORIUM ALIGNMENT V9: WORKING ORACLE BUTTON PANEL --- */
-        #oracle-modal {
-            display: none !important;
-            pointer-events: none !important;
-        }
-
-        .oracle-lore-panel {
-            position: fixed;
-            right: 210px;
-            bottom: 38px;
-            width: min(430px, calc(100vw - 270px));
-            max-height: 430px;
-            z-index: 10070;
-            display: none;
-            flex-direction: column;
-            gap: 12px;
-            padding: 16px;
-            border: 1px solid var(--glass-border);
-            border-radius: 28px;
-            background:
-                radial-gradient(circle at 20% 0%, rgba(224,231,255,0.08), transparent 42%),
-                rgba(5, 8, 12, 0.82);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            box-shadow: 0 30px 65px rgba(0,0,0,0.72), 0 0 20px var(--primary-glow);
-            pointer-events: auto;
-        }
-
-        body.oracle-open .oracle-lore-panel,
-        body.oracle-panel-open .oracle-lore-panel {
-            display: flex !important;
-        }
-
-        .oracle-lore-log {
-            width: 100%;
-            min-height: 135px;
-            max-height: 235px;
-            overflow-y: auto;
-            padding: 12px;
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            background: rgba(0,0,0,0.34);
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
-        }
-
-        .oracle-lore-log .oracle-msg.ai {
-            max-width: 100% !important;
-            margin-bottom: 10px;
-            color: var(--primary);
-            border: 1px solid rgba(224,231,255,0.22);
-            background: rgba(0,0,0,0.32);
-            border-radius: 18px;
-            padding: 12px 14px;
-            line-height: 1.55;
-            text-align: left;
-            font-style: italic;
-        }
-
-        .oracle-lore-buttons {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 7px;
-        }
-
-        .oracle-lore-btn {
-            display: block !important;
-            min-height: 34px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.06);
-            color: var(--primary);
-            border-radius: 999px;
-            padding: 8px 6px;
-            font-family: monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.8px;
-            line-height: 1.1;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.25s ease;
-            pointer-events: auto !important;
-            user-select: none;
-        }
-
-        .oracle-lore-btn:hover {
-            border-color: var(--accent);
-            color: #fff;
-            background: rgba(255,255,255,0.1);
-            box-shadow: 0 0 14px var(--primary-glow);
-            transform: translateY(-1px);
-        }
-
-        body.cloaked .oracle-lore-panel,
-        body.booting .oracle-lore-panel {
-            display: none !important;
-            pointer-events: none !important;
         }
 
         @media (max-width: 767px) {
-            .oracle-lore-panel {
-                left: 18px;
-                right: 18px;
-                bottom: 145px;
-                width: auto;
-                max-height: 55dvh;
-            }
-
-            .oracle-lore-log {
-                min-height: 105px;
-                max-height: 185px;
-            }
-
-            .oracle-lore-buttons {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 5px;
-            }
-
-            .oracle-lore-btn {
-                min-height: 31px;
-                padding: 7px 4px;
-                font-size: 0.52rem;
-                letter-spacing: 0.5px;
-            }
         }
 
         @media (max-width: 420px) {
-            .oracle-lore-buttons {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .oracle-lore-btn {
-                white-space: normal;
-            }
-        }
-
-        /* --- SCRIPTORIUM ALIGNMENT V10: ORACLE CLOSE BUTTON + AVATAR TOGGLE --- */
-        .oracle-lore-panel {
-            padding-top: 34px !important;
-        }
-
-        .oracle-lore-close {
-            position: absolute;
-            top: 9px;
-            right: 12px;
-            width: 30px;
-            height: 30px;
-            border: 1px solid var(--glass-border);
-            border-radius: 999px;
-            background: rgba(0,0,0,0.38);
-            color: var(--primary);
-            font-size: 1.15rem;
-            line-height: 1;
-            cursor: pointer;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.25s ease;
-        }
-
-        .oracle-lore-close:hover {
-            color: #fff;
-            border-color: var(--accent);
-            box-shadow: 0 0 14px var(--primary-glow);
-            background: rgba(255,255,255,0.08);
         }
 
         /* --- SCRIPTORIUM ALIGNMENT V11: CLEAN JOURNAL LAYOUT --- */
@@ -2520,9 +1517,7 @@
         #scratchpad-modal .journal-bubble,
         #scratchpad-modal .journal-bubble .annals-body,
         #scratchpad-modal .journal-bubble .archive-vault,
-        #scratchpad-modal .journal-bubble .lore-input,
-        #oracle-lore-log,
-        #oracle-modal .oracle-chat-body {
+        #scratchpad-modal .journal-bubble .lore-input{
             scrollbar-width: thin;
             scrollbar-color: rgba(224,231,255,0.34) rgba(0,0,0,0.18);
         }
@@ -2530,9 +1525,7 @@
         #scratchpad-modal .journal-bubble::-webkit-scrollbar,
         #scratchpad-modal .journal-bubble .annals-body::-webkit-scrollbar,
         #scratchpad-modal .journal-bubble .archive-vault::-webkit-scrollbar,
-        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar,
-        #oracle-lore-log::-webkit-scrollbar,
-        #oracle-modal .oracle-chat-body::-webkit-scrollbar {
+        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar{
             width: 8px;
             height: 8px;
         }
@@ -2540,9 +1533,7 @@
         #scratchpad-modal .journal-bubble::-webkit-scrollbar-track,
         #scratchpad-modal .journal-bubble .annals-body::-webkit-scrollbar-track,
         #scratchpad-modal .journal-bubble .archive-vault::-webkit-scrollbar-track,
-        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-track,
-        #oracle-lore-log::-webkit-scrollbar-track,
-        #oracle-modal .oracle-chat-body::-webkit-scrollbar-track {
+        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-track{
             background: rgba(0,0,0,0.16);
             border-radius: 999px;
             margin: 10px 0;
@@ -2551,9 +1542,7 @@
         #scratchpad-modal .journal-bubble::-webkit-scrollbar-thumb,
         #scratchpad-modal .journal-bubble .annals-body::-webkit-scrollbar-thumb,
         #scratchpad-modal .journal-bubble .archive-vault::-webkit-scrollbar-thumb,
-        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-thumb,
-        #oracle-lore-log::-webkit-scrollbar-thumb,
-        #oracle-modal .oracle-chat-body::-webkit-scrollbar-thumb {
+        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-thumb{
             background:
                 linear-gradient(
                     180deg,
@@ -2568,9 +1557,7 @@
         #scratchpad-modal .journal-bubble::-webkit-scrollbar-thumb:hover,
         #scratchpad-modal .journal-bubble .annals-body::-webkit-scrollbar-thumb:hover,
         #scratchpad-modal .journal-bubble .archive-vault::-webkit-scrollbar-thumb:hover,
-        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-thumb:hover,
-        #oracle-lore-log::-webkit-scrollbar-thumb:hover,
-        #oracle-modal .oracle-chat-body::-webkit-scrollbar-thumb:hover {
+        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-thumb:hover{
             background:
                 linear-gradient(
                     180deg,
@@ -2583,130 +1570,13 @@
         #scratchpad-modal .journal-bubble::-webkit-scrollbar-corner,
         #scratchpad-modal .journal-bubble .annals-body::-webkit-scrollbar-corner,
         #scratchpad-modal .journal-bubble .archive-vault::-webkit-scrollbar-corner,
-        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-corner,
-        #oracle-lore-log::-webkit-scrollbar-corner,
-        #oracle-modal .oracle-chat-body::-webkit-scrollbar-corner {
+        #scratchpad-modal .journal-bubble .lore-input::-webkit-scrollbar-corner{
             background: transparent;
         }
 
         /* --- SCRIPTORIUM v16: FULL SCREEN DESKTOP MODE --- */
         body:fullscreen #ui-wrapper {
             min-height: 100dvh;
-        }
-
-        /* --- SCRIPTORIUM v17: INK CATCH POLISH --- */
-        .ink-catch-target {
-            width: 124px !important;
-            height: 124px !important;
-            border: 0 !important;
-            border-radius: 999px !important;
-            padding: 0 !important;
-            background:
-                radial-gradient(circle at 50% 48%, rgba(255,245,210,0.22), transparent 38%),
-                radial-gradient(circle at 50% 55%, rgba(139,92,246,0.18), transparent 58%),
-                radial-gradient(circle at 50% 50%, rgba(0,0,0,0.42), rgba(0,0,0,0.1) 63%, transparent 72%) !important;
-            box-shadow:
-                0 0 18px rgba(251,191,36,0.58),
-                0 0 34px rgba(139,92,246,0.32),
-                inset 0 0 28px rgba(255,255,255,0.06) !important;
-            filter: drop-shadow(0 0 18px rgba(251,191,36,0.62)) drop-shadow(0 0 30px rgba(0,0,0,0.55)) !important;
-            overflow: visible;
-            animation: inkCatchPulse 1s infinite alternate ease-in-out;
-        }
-
-        .ink-catch-target::before {
-            content: '';
-            position: absolute;
-            inset: -15px;
-            border-radius: 999px;
-            border: 1px solid rgba(251,191,36,0.34);
-            background:
-                conic-gradient(from 40deg,
-                    transparent 0 12%,
-                    rgba(251,191,36,0.34) 13% 16%,
-                    transparent 17% 38%,
-                    rgba(165,180,252,0.32) 39% 42%,
-                    transparent 43% 68%,
-                    rgba(236,72,153,0.22) 69% 72%,
-                    transparent 73% 100%);
-            box-shadow: 0 0 24px rgba(251,191,36,0.18);
-            animation: inkCatchOrbit 3.8s linear infinite;
-            pointer-events: none;
-        }
-
-        .ink-catch-target::after {
-            content: 'NIB';
-            position: absolute;
-            left: 50%;
-            top: calc(100% + 7px);
-            transform: translateX(-50%);
-            font-family: monospace;
-            font-size: 0.52rem;
-            letter-spacing: 3px;
-            color: rgba(255,238,190,0.88);
-            text-shadow: 0 0 10px rgba(0,0,0,0.9), 0 0 12px rgba(251,191,36,0.38);
-            pointer-events: none;
-        }
-
-        .ink-catch-target img {
-            position: absolute;
-            inset: 12px;
-            width: calc(100% - 24px);
-            height: calc(100% - 24px);
-            object-fit: contain;
-            z-index: 2;
-            filter: drop-shadow(0 0 10px rgba(255,236,180,0.45));
-            pointer-events: none;
-        }
-
-        .ink-catch-mote {
-            position: absolute;
-            width: 11px;
-            height: 11px;
-            border-radius: 999px;
-            background: radial-gradient(circle, rgba(255,244,203,0.95), rgba(251,191,36,0.18) 58%, transparent 72%);
-            box-shadow: 0 0 14px rgba(251,191,36,0.58);
-            pointer-events: none;
-            z-index: 3;
-            animation: inkMoteFloat 1.4s infinite alternate ease-in-out;
-        }
-
-        .ink-catch-mote:nth-child(2) { left: 8px; top: 25px; animation-delay: -0.2s; }
-        .ink-catch-mote:nth-child(3) { right: 10px; top: 38px; animation-delay: -0.6s; background: radial-gradient(circle, rgba(210,222,255,0.96), rgba(129,140,248,0.18) 58%, transparent 72%); }
-        .ink-catch-mote:nth-child(4) { left: 50%; bottom: 4px; animation-delay: -0.9s; background: radial-gradient(circle, rgba(255,210,235,0.96), rgba(236,72,153,0.16) 58%, transparent 72%); }
-
-        .ink-catch-burst {
-            position: absolute;
-            width: 9px;
-            height: 9px;
-            border-radius: 999px;
-            background: radial-gradient(circle, rgba(255,245,211,0.95), rgba(251,191,36,0.2) 60%, transparent 72%);
-            box-shadow: 0 0 14px rgba(251,191,36,0.5);
-            z-index: 11;
-            pointer-events: none;
-            animation: inkBurst 620ms ease-out forwards;
-        }
-
-        .ink-catch-trail {
-            position: absolute;
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            border: 1px solid rgba(251,191,36,0.22);
-            background: radial-gradient(circle, rgba(251,191,36,0.12), transparent 68%);
-            box-shadow: 0 0 18px rgba(139,92,246,0.18);
-            pointer-events: none;
-            z-index: 4;
-            animation: inkTrailFade 700ms ease-out forwards;
-        }
-
-        @keyframes inkCatchPulse {
-            from { transform: scale(0.98) rotate(-1deg); }
-            to { transform: scale(1.04) rotate(1.5deg); }
-        }
-
-        @keyframes inkCatchOrbit {
-            to { transform: rotate(360deg); }
         }
 
         @keyframes inkMoteFloat {
@@ -2722,143 +1592,6 @@
         @keyframes inkTrailFade {
             from { transform: scale(0.4); opacity: 0.62; }
             to { transform: scale(1.7); opacity: 0; }
-        }
-
-        /* --- SCRIPTORIUM v18: FEED NIB POLISH --- */
-        .nib-feed-guide {
-            width: 170px !important;
-            height: 170px !important;
-            bottom: 72px !important;
-            padding: 10px;
-            border-radius: 999px;
-            background:
-                radial-gradient(circle at 50% 48%, rgba(255,245,210,0.16), transparent 42%),
-                radial-gradient(circle at 50% 55%, rgba(251,191,36,0.12), transparent 62%),
-                rgba(0,0,0,0.12);
-            border: 1px solid rgba(251,191,36,0.18);
-            filter: drop-shadow(0 0 24px rgba(251,191,36,0.42)) drop-shadow(0 0 34px rgba(139,92,246,0.24)) drop-shadow(0 0 34px rgba(0,0,0,0.5)) !important;
-        }
-
-        .nib-feed-guide::after {
-            content: '';
-        }
-
-        .nib-feed-item {
-            border-radius: 28px !important;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            overflow: visible;
-            transition: transform 0.12s ease, filter 0.12s ease;
-        }
-
-        .nib-feed-item:hover {
-            transform: scale(1.1) rotate(-3deg);
-            filter: brightness(1.14);
-        }
-
-        .nib-feed-item span {
-            font-size: 2.05rem;
-            line-height: 1;
-            filter: drop-shadow(0 0 8px rgba(255,255,255,0.25));
-        }
-
-        .nib-feed-item small {
-            margin-top: 3px;
-            font-size: 0.46rem !important;
-            letter-spacing: 1.8px !important;
-        }
-
-        .nib-feed-item.good {
-            border-color: rgba(251,191,36,0.56) !important;
-            background:
-                radial-gradient(circle at 34% 26%, rgba(255,255,255,0.26), transparent 34%),
-                linear-gradient(145deg, rgba(251,191,36,0.26), rgba(0,0,0,0.2)) !important;
-            box-shadow:
-                0 0 18px rgba(251,191,36,0.38),
-                0 0 32px rgba(139,92,246,0.12),
-                inset 0 0 20px rgba(255,255,255,0.055) !important;
-        }
-
-        .nib-feed-item.good.rare {
-            border-color: rgba(255,245,190,0.82) !important;
-            background:
-                radial-gradient(circle at 34% 24%, rgba(255,255,255,0.34), transparent 36%),
-                linear-gradient(145deg, rgba(255,214,110,0.36), rgba(87,53,8,0.34)) !important;
-            box-shadow:
-                0 0 26px rgba(255,220,120,0.58),
-                0 0 42px rgba(139,92,246,0.18),
-                inset 0 0 22px rgba(255,255,255,0.08) !important;
-            animation: nibFoodFall linear forwards, feedRarePulse 0.9s ease-in-out infinite alternate;
-        }
-
-        .nib-feed-item.bad {
-            border-color: rgba(251,113,133,0.52) !important;
-            background:
-                radial-gradient(circle at 34% 24%, rgba(255,255,255,0.12), transparent 34%),
-                linear-gradient(145deg, rgba(90,18,38,0.42), rgba(0,0,0,0.34)) !important;
-            box-shadow:
-                0 0 18px rgba(251,113,133,0.36),
-                inset 0 0 18px rgba(255,255,255,0.035) !important;
-        }
-
-        .nib-feed-item::before {
-            content: '';
-            position: absolute;
-            inset: -9px;
-            border-radius: inherit;
-            border: 1px solid rgba(255,255,255,0.12);
-            background:
-                conic-gradient(from 30deg,
-                    transparent 0 18%,
-                    rgba(251,191,36,0.22) 19% 21%,
-                    transparent 22% 52%,
-                    rgba(165,180,252,0.18) 53% 55%,
-                    transparent 56% 100%);
-            opacity: 0.82;
-            pointer-events: none;
-            animation: feedCharmSpin 4.8s linear infinite;
-        }
-
-        .nib-feed-item.bad::before {
-            border-color: rgba(251,113,133,0.18);
-            background:
-                conic-gradient(from 30deg,
-                    transparent 0 20%,
-                    rgba(251,113,133,0.22) 21% 24%,
-                    transparent 25% 58%,
-                    rgba(129,140,248,0.14) 59% 62%,
-                    transparent 63% 100%);
-        }
-
-        .feed-spark {
-            position: absolute;
-            width: 9px;
-            height: 9px;
-            border-radius: 999px;
-            background: radial-gradient(circle, rgba(255,245,211,0.95), rgba(251,191,36,0.18) 62%, transparent 74%);
-            box-shadow: 0 0 14px rgba(251,191,36,0.5);
-            z-index: 12;
-            pointer-events: none;
-            animation: feedSparkBurst 640ms ease-out forwards;
-        }
-
-        .feed-spark.bad {
-            background: radial-gradient(circle, rgba(255,210,220,0.94), rgba(251,113,133,0.2) 62%, transparent 74%);
-            box-shadow: 0 0 14px rgba(251,113,133,0.48);
-        }
-
-        @keyframes feedCharmSpin {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes feedRarePulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.06) rotate(2deg); }
-        }
-
-        @keyframes feedSparkBurst {
-            from { transform: translate(-50%, -50%) scale(0.28); opacity: 1; }
-            to { transform: translate(var(--spark-x), var(--spark-y)) scale(1.22); opacity: 0; }
         }
 
     </style>
@@ -2939,6 +1672,7 @@
                 <div class="ctrl-row"><label for="audio-sleep-timer">Sleep timer</label><select id="audio-sleep-timer" class="audio-sleep-select" onchange="setAudioSleep(this.value)"><option value="0">Off</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="480">8 hours</option></select></div>
                 <p id="audio-sleep-status" class="audio-status" aria-live="polite"></p>
                 <p id="audio-status" class="audio-status" role="status">Ambience paused</p>
+                <button type="button" id="resume-mix" class="toy-btn" onclick="resumeSavedMix()" hidden>Resume last sound mix</button>
                 <div id="mixer-container" style="display:flex; flex-direction:column; gap:10px; margin-top: 10px;"></div>
             </div>
 
@@ -3052,6 +1786,14 @@
                 <h4 class="section-title">Widgets</h4>
                 <label class="display-setting"><span>Clock and date</span><input type="checkbox" id="show-clock" checked onchange="setWidgetVisibility('clock',this.checked)"></label>
                 <label class="display-setting"><span>Local weather</span><input type="checkbox" id="show-weather" checked onchange="setWidgetVisibility('weather',this.checked)"></label>
+                <h4 class="section-title">Sanctuary backup</h4>
+                <button class="toy-btn" id="sanctuary-export" onclick="exportSanctuary()">Back up sanctuary</button>
+                <button class="toy-btn" id="sanctuary-restore" onclick="document.getElementById('sanctuary-restore-file').click()">Restore sanctuary</button>
+                <input id="sanctuary-restore-file" type="file" accept=".somnia,application/octet-stream" hidden onchange="restoreSanctuary(event)">
+                <p id="sanctuary-backup-status" class="display-note" role="status"></p>
+                <p class="display-note">One private file for saved journal pages, uploaded media, presets and settings. Backups are not encrypted. Restore adds items and applies the backup's settings.</p>
+                <h4 class="section-title">Privacy</h4>
+                <p class="display-note">Scribes stores your journal and uploads in this browser. No account, analytics or AI service. Weather requests share approximate coordinates with Open-Meteo only when you tap the weather card.</p>
                 <h4 class="section-title">Install &amp; offline</h4>
                 <div class="pwa-card">
                     <img src="icon1.0-192.png" alt="" class="pwa-app-icon" width="52" height="52">
@@ -3077,7 +1819,7 @@
                     <li><strong>Timer:</strong> Set a focus period in Timer. The countdown continues while the journal is open.</li>
                     <li><strong>Display:</strong> Display contains Full screen and Cloak controls. Cloak hides controls; click the scene or press Escape to restore them.</li>
                     <li><strong>TV:</strong> If your browser and TV support casting, use the browser menu to cast this tab. Keep the source device awake.</li>
-                    <li><strong>Weather:</strong> Tap the weather card to request local weather. Location is sent to Open-Meteo only when requested.</li>
+                    <li><strong>Weather:</strong> Tap the weather card to request local weather. Approximate coordinates are sent to Open-Meteo only when requested.</li>
                 </ul>
                 <p>The opening room and app shell are cached after offline setup. Save the offline library from Display to download the rest. Weather and TV casting may need an internet or network connection.</p>
             </div>
@@ -3086,6 +1828,7 @@
         </aside>
     </div>
 
+    <div id="sanctuary-progress" class="sanctuary-progress" hidden role="status" aria-live="polite"><div class="sanctuary-progress-card"><span aria-hidden="true">✧</span><p id="sanctuary-progress-text">Preparing sanctuary backup…</p><p>Keep Scribes open while this finishes.</p></div></div>
     <div id="scratchpad-modal" class="modal-overlay" onclick="toggleModal('scratchpad-modal')">
       <section class="scribe-journal" role="dialog" aria-modal="true" aria-labelledby="journal-heading" onclick="event.stopPropagation()" data-view="write">
         <header class="sj-header">
@@ -3150,35 +1893,27 @@
             req.onerror = e => reject(e);
         });
 
-        async function saveMedia(key, blob) {
-            const db = await dbPromise;
-            const tx = db.transaction('media', 'readwrite');
-            tx.objectStore('media').put(blob, key);
+        let mediaWriteBusy=false;
+        async function saveMedia(key,blob) {
+            const db=await dbPromise;
+            await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Storage write failed'));tx.objectStore('media').put(blob,key);});
         }
-
-        async function getMedia(key) {
-            const db = await dbPromise;
-            return new Promise(resolve => {
-                const req = db.transaction('media').objectStore('media').get(key);
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => resolve(null);
-            });
+        async function getMedia(key){
+            const db=await dbPromise;
+            return new Promise((resolve,reject)=>{const req=db.transaction('media').objectStore('media').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
         }
-        
-        async function getAllMediaKeys() {
-            const db = await dbPromise;
-            return new Promise(resolve => {
-                const req = db.transaction('media').objectStore('media').getAllKeys();
-                req.onsuccess = () => resolve(req.result);
-            });
+        async function getAllMediaKeys(){
+            const db=await dbPromise;
+            return new Promise((resolve,reject)=>{const req=db.transaction('media').objectStore('media').getAllKeys();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
         }
-
-        async function deleteMedia(key) {
-            const db = await dbPromise;
-            const tx = db.transaction('media', 'readwrite');
-            tx.objectStore('media').delete(key);
-            localStorage.removeItem('somnia_name_' + key);
+        async function deleteMedia(key){
+            const db=await dbPromise;
+            await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Storage delete failed'));tx.objectStore('media').delete(key);});
+            localStorage.removeItem('somnia_name_'+key);
         }
+        const mediaURLs=new Map();
+        function urlForMedia(key,blob){if(!mediaURLs.has(key))mediaURLs.set(key,URL.createObjectURL(blob));return mediaURLs.get(key);}
+        function revokeMediaURL(key){const url=mediaURLs.get(key);if(url){URL.revokeObjectURL(url);mediaURLs.delete(key);}}
 
         // === 0.5. CUSTOM NATIVE ALERTS & PROMPTS ===
         function somniaAlert(title, msg) {
@@ -3390,13 +2125,13 @@
             const grid = document.getElementById('custom-bgs');
             if(reload) grid.innerHTML = '';
             const keys = await getAllMediaKeys();
-            const bgKeys = keys.filter(k => k.startsWith('bg_'));
+            const bgKeys = keys.filter(k => mediaKeyValid(k,'bg_'));
             
             for(let key of bgKeys) {
                 const blob = await getMedia(key);
-                if(blob) {
+                if(blob instanceof Blob && mediaTypeAllowed(key,blob.type)) {
                     const savedName = localStorage.getItem('somnia_name_' + key) || "🖼️ Cozy Pic " + key.replace('bg_', '').substring(0, 3);
-                    addBgButton(URL.createObjectURL(blob), key, savedName);
+                    addBgButton(urlForMedia(key,blob), key, savedName);
                 }
             }
         }
@@ -3423,25 +2158,25 @@
 
             const editBtn = document.createElement('button');
             editBtn.className = 'toy-btn';
-            editBtn.innerHTML = '✏️';
+            editBtn.textContent = '✏️';
             editBtn.style.padding = '0 15px';
             editBtn.onclick = () => renameCustomItem(key, 'bg');
 
             const delBtn = document.createElement('button');
             delBtn.className = 'toy-btn';
-            delBtn.innerHTML = '✕';
+            delBtn.textContent = '✕';
             delBtn.style.padding = '0 15px';
             delBtn.style.color = '#fb7185';
             delBtn.style.borderColor = 'rgba(251,113,133,0.3)';
             delBtn.onclick = async () => {
                 const confirmed = await somniaConfirm("TRASH THIS CANVAS?", "Are you sure you want to delete this custom background? It will be gone forever.");
                 if(confirmed) {
-                    await deleteMedia(key);
+                    try{await deleteMedia(key);}catch(e){await somniaAlert('Canvas not deleted','The original image is unchanged.');return;}
                     if(localStorage.getItem('somnia_active_bg_key') === key) {
                         document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
                         localStorage.removeItem('somnia_active_bg_key');
                     }
-                    await loadCustomBackgrounds(true);
+                    revokeMediaURL(key);await loadCustomBackgrounds(true);
                 }
             };
 
@@ -3465,42 +2200,25 @@
             }
         }
 
-        function executeImageUpload(input) {
-            if (!input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const key = 'bg_' + Date.now();
-            
-            const reader = new FileReader();
-            reader.onload = async (e) => {
-                const img = new Image();
-                img.onload = async () => {
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    const MAX_WIDTH = 1920;
-                    let width = img.width; let height = img.height;
-                    
-                    if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                    canvas.width = width; canvas.height = height;
-                    ctx.drawImage(img, 0, 0, width, height);
-                    
-                    canvas.toBlob(async (blob) => {
-                        await saveMedia(key, blob);
-                        const customName = await somniaPrompt("NAME THIS VIBE", "What should we call this masterpiece?", "My Cozy Vibe");
-                        const finalName = customName || "🖼️ Custom Canvas";
-                        localStorage.setItem('somnia_name_' + key, finalName);
-
-                        const imgUrl = URL.createObjectURL(blob);
-                        addBgButton(imgUrl, key, finalName);
-                        
-                        document.getElementById('bg-anchor').style.backgroundImage = `url('${imgUrl}')`;
-                        localStorage.setItem('somnia_active_bg_key', key);
-                        saveCurrentState();
-                    }, 'image/jpeg', 0.85);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-            input.value = ""; 
+        async function executeImageUpload(input) {
+            const file=input.files?.[0];input.value='';if(!file||mediaWriteBusy||sanctuaryBusy)return;
+            if(!/^image\/(jpeg|png|gif|webp|avif)$/i.test(file.type))return somniaAlert('Image unavailable','Choose a JPEG, PNG, GIF, WebP or AVIF image.');
+            mediaWriteBusy=true;const source=URL.createObjectURL(file),key='bg_'+journalId();
+            try{
+                const img=new Image();await new Promise((yes,no)=>{img.onload=yes;img.onerror=no;img.src=source;});
+                const scale=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight));
+                const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');
+                ctx.fillStyle='#17141b';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+                const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.87));if(!blob)throw Error('Image conversion failed');
+                const name=(await somniaPrompt('Name this canvas','Give your background a name.','My Cozy Vibe'))||'Custom canvas';
+                await saveMedia(key,blob);
+                try{localStorage.setItem('somnia_name_'+key,name.slice(0,200));}catch(e){}
+                const url=urlForMedia(key,blob);addBgButton(url,key,name.slice(0,200));
+                document.getElementById('bg-anchor').style.backgroundImage=`url('${url}')`;
+                try{localStorage.setItem('somnia_active_bg_key',key);}catch(e){}
+                saveCurrentState();
+            }catch(e){await somniaAlert('Canvas not saved','This image could not be opened or saved. Your existing backgrounds are unchanged.');}
+            finally{URL.revokeObjectURL(source);mediaWriteBusy=false;}
         }
 
         function saveCurrentState() {
@@ -3521,14 +2239,14 @@
                     pOpacity: getComputedStyle(document.documentElement).getPropertyValue('--particle-opacity').trim()
                 }
             };
-            localStorage.setItem('somnia_active_state', JSON.stringify(state));
+            try{localStorage.setItem('somnia_active_state', JSON.stringify(state));}catch(e){console.warn('Atmosphere settings could not be saved.');}
             syncVisualControls();
         }
 
         async function restoreActiveState() {
             try {
                 const stateStr = localStorage.getItem('somnia_active_state');
-                const activeBgKey = localStorage.getItem('somnia_active_bg_key');
+                const activeBgKey = safeBackgroundKey(localStorage.getItem('somnia_active_bg_key'));
                 
                 if (activeBgKey) {
                     if (activeBgKey.startsWith('builtin:')) {
@@ -3536,8 +2254,8 @@
                         document.getElementById('bg-anchor').style.backgroundImage = `url('${builtInImage}')`;
                     } else {
                         const blob = await getMedia(activeBgKey);
-                        if(blob) {
-                            document.getElementById('bg-anchor').style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
+                        if(blob instanceof Blob && mediaTypeAllowed(activeBgKey,blob.type)) {
+                            document.getElementById('bg-anchor').style.backgroundImage = `url('${urlForMedia(activeBgKey,blob)}')`;
                         } else {
                             document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
                         }
@@ -3545,7 +2263,7 @@
                 }
 
                 if (stateStr) {
-                    const state = JSON.parse(stateStr);
+                    const state = sanitizeVisualState(JSON.parse(stateStr));
                     document.documentElement.className = state.bodyClass || 'lunar-mode';
                     document.getElementById('glow-layer').className = state.glowClass || 'glow-pulse';
                     window.particleType = state.particleType || 'dust';
@@ -3572,11 +2290,13 @@
         }
 
         // === 4. VAULT PRESETS ===
-        let savedVault = JSON.parse(localStorage.getItem('somniaVault')) || [];
+        let savedVault=[],vaultReadError=false,vaultBaseline=null;
+        try{vaultBaseline=localStorage.getItem('somniaVault');const value=JSON.parse(vaultBaseline||'[]');if(!Array.isArray(value)||value.some(p=>!p||typeof p.name!=='string'))throw Error('Invalid vault');savedVault=value;}catch(e){vaultReadError=true;}
+        function writeVault(next){if(vaultReadError||localStorage.getItem('somniaVault')!==vaultBaseline)throw Error('Vault changed or unavailable');const raw=JSON.stringify(next);localStorage.setItem('somniaVault',raw);vaultBaseline=raw;savedVault=next;}
 
         // Prepopulate Scribes 1.0 into vault if it's missing
         const hasDefaultPreset = savedVault.some(preset => preset.isPermanent || preset.name === "Scribes 1.0" || preset.name === "Library Scriptorium");
-        if (!hasDefaultPreset) {
+        if (!hasDefaultPreset && !vaultReadError) {
             const defaultPreset = {
                 name: "Library Scriptorium",
                 isPermanent: true, // Custom attribute to block vault deletions
@@ -3597,8 +2317,7 @@
                     { id: 'fire', vol: '0.5' }
                 ]
             };
-            savedVault.unshift(defaultPreset);
-            localStorage.setItem('somniaVault', JSON.stringify(savedVault));
+            try{writeVault([defaultPreset,...savedVault]);}catch(e){savedVault.unshift(defaultPreset);vaultReadError=true;}
         }
 
         async function savePreset() {
@@ -3606,9 +2325,6 @@
             if (!presetName) return; 
 
             const btn = document.getElementById('save-btn');
-            btn.innerText = "✓ SAVED!";
-            setTimeout(() => { btn.innerText = "Save current atmosphere"; }, 2000);
-
             const state = {
                 name: presetName,
                 bodyClass: document.documentElement.className.replace('cloaked', '').trim(),
@@ -3630,22 +2346,19 @@
                 audio: Object.keys(activeAudio).map(id => ({ id, vol: activeAudio[id].vol }))
             };
 
-            savedVault.push(state);
-            localStorage.setItem('somniaVault', JSON.stringify(savedVault));
-            renderVault();
+            try{writeVault([...savedVault,state]);btn.textContent='✓ SAVED!';setTimeout(()=>{btn.textContent='Save current atmosphere';},2000);renderVault();}
+            catch(e){await somniaAlert('Preset not saved','Storage is unavailable or another window changed your presets. Reload after saving any journal draft.');}
         }
 
-        function renderVault() {
-            const container = document.getElementById('vault-list');
-            container.innerHTML = savedVault.map((preset, index) => {
-                const deleteHtml = preset.isPermanent ? '' : `<button class="toy-btn" style="padding: 6px 12px; font-size: 0.6rem; border-color: #fb7185; color: #fb7185; background: rgba(251,113,133,0.05);" onclick="promptDeletePreset(${index})">✕</button>`;
-                return `
-                    <div class="mixer-card" style="padding: 8px 15px;">
-                        <button class="mixer-btn" style="color: var(--primary);" onclick="loadPreset(${index})">▶ ${preset.name}</button>
-                        ${deleteHtml}
-                    </div>
-                `;
-            }).join('');
+        function renderVault(){
+            const container=document.getElementById('vault-list');container.replaceChildren();
+            if(vaultReadError){const p=document.createElement('p');p.textContent='Saved presets could not be read safely. Existing storage was not overwritten.';container.appendChild(p);}
+            savedVault.forEach((preset,index)=>{
+                const card=document.createElement('div');card.className='mixer-card';card.style.padding='8px 15px';
+                const play=document.createElement('button');play.className='mixer-btn';play.style.color='var(--primary)';play.textContent='▶ '+preset.name;play.onclick=()=>loadPreset(index);card.appendChild(play);
+                if(!preset.isPermanent){const del=document.createElement('button');del.className='toy-btn';del.textContent='×';del.setAttribute('aria-label','Delete '+preset.name);del.onclick=()=>promptDeletePreset(index);card.appendChild(del);}
+                container.appendChild(card);
+            });
         }
 
         async function promptDeletePreset(index) {
@@ -3654,17 +2367,15 @@
             
             const confirmed = await somniaConfirm("TRASH THIS VIBE?", "Are you sure you want to delete this saved preset?");
             if(confirmed) {
-                savedVault.splice(index, 1);
-                localStorage.setItem('somniaVault', JSON.stringify(savedVault));
-                renderVault();
+                try{writeVault(savedVault.filter((_,i)=>i!==index));renderVault();}catch(e){await somniaAlert('Preset not deleted','Storage is unavailable or another window changed the presets.');}
             }
         }
 
         let presetRevision=0;
         async function loadPreset(index) {
             const rev=++presetRevision;
-            const state = savedVault[index];
-            if (!state) return;
+            if (!savedVault[index]) return;
+            const state=sanitizePreset(savedVault[index]);
 
             document.documentElement.className = state.bodyClass;
             document.getElementById('glow-layer').className = state.glowClass;
@@ -3681,12 +2392,12 @@
                 localStorage.setItem('somnia_active_bg_key', state.bgKey);
 
             } else if (state.bgKey) {
-                const blob = await getMedia(state.bgKey);
+                const blob = await getMedia(state.bgKey).catch(()=>null);
                 if(rev!==presetRevision)return;
-                if(blob) {
-                    document.getElementById('bg-anchor').style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
+                if(blob instanceof Blob&&mediaTypeAllowed(state.bgKey,blob.type)) {
+                    document.getElementById('bg-anchor').style.backgroundImage = `url('${urlForMedia(state.bgKey,blob)}')`;
                     localStorage.setItem('somnia_active_bg_key', state.bgKey);
-                }
+                }else{document.getElementById('bg-anchor').style.backgroundImage="url('scribes1.0.png')";localStorage.removeItem('somnia_active_bg_key');}
 
             } else {
                 document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
@@ -3809,7 +2520,7 @@
                 try{smoothGain(track.gain.gain,0,seconds);if(track.bufferSource)track.bufferSource.stop(audioCtx.currentTime+seconds+.03);}catch(e){}
                 track.stopTimer=setTimeout(()=>releaseTrack(track),seconds*1000+100);
             }
-            syncAudioStatus();
+            syncAudioStatus();rememberMix();
         }
         // Match the tail of a natural sound to its head with a short overlap, then loop
         // from the first untouched head sample. No JS timers are needed at the loop seam.
@@ -3836,7 +2547,7 @@
         function trackFailed(track){
             if(activeAudio[track.id]!==track){releaseTrack(track);return;}
             delete activeAudio[track.id];releaseTrack(track);audioCardState(track.id,'off');
-            audioStatus('Could not play a sound. Tap it again to retry.');
+            audioStatus('Could not play a sound. Tap it again to retry.');rememberMix();
         }
         async function prepareTrack(track){
             try{
@@ -3866,13 +2577,13 @@
             if(!initAudioContext())return;
             const gain=audioCtx.createGain();gain.gain.value=0;gain.connect(masterGainNode);
             const track={id,url,gain,vol:volume,state:'loading',released:false};activeAudio[id]=track;
-            audioCardState(id,'loading');syncAudioStatus();prepareTrack(track);
+            audioCardState(id,'loading');syncAudioStatus();rememberMix();prepareTrack(track);
         }
         function toggleStem(id,url){
             if(activeAudio[id])stopStem(id);
             else ensureStem(id,url,document.getElementById('vol-'+id)?.value??.5);
         }
-        function adjustVol(id,val){const t=activeAudio[id];if(t){t.vol=clampAudio(val);if(t.state==='playing')smoothGain(t.gain.gain,t.vol,.18);}}
+        function adjustVol(id,val){const t=activeAudio[id];if(t){t.vol=clampAudio(val);if(t.state==='playing')smoothGain(t.gain.gain,t.vol,.18);rememberMix();}}
         function applyAudioMix(tracks){
             const desired=new Map((Array.isArray(tracks)?tracks:[]).map(t=>[t.id,t]));
             for(const id of Object.keys(activeAudio))if(!desired.has(id))stopStem(id,1.15);
@@ -3881,8 +2592,9 @@
                 const volume=clampAudio(track.vol);const slider=document.getElementById('vol-'+id);if(slider)slider.value=volume;
                 ensureStem(id,sound.url,volume);
             }
+            rememberMix();
         }
-        function stopAllAudio(){for(const id of Object.keys(activeAudio))stopStem(id);clearAudioSleep();syncAudioStatus();}
+        function stopAllAudio(){for(const id of Object.keys(activeAudio))stopStem(id);clearAudioSleep();syncAudioStatus();rememberMix();}
         function clearAudioSleep(){
             audioSleepDeadline=null;clearInterval(audioSleepInterval);audioSleepInterval=null;
             const sel=document.getElementById('audio-sleep-timer');if(sel)sel.value='0';
@@ -3904,12 +2616,12 @@
         async function loadCustomAudio(reload = false) {
             if(reload) customAudioLibrary = [];
             const keys = await getAllMediaKeys();
-            const audioKeys = keys.filter(k => k.startsWith('aud_'));
+            const audioKeys = keys.filter(k => mediaKeyValid(k,'aud_'));
             for(let key of audioKeys) {
                 const blob = await getMedia(key);
-                if(blob) {
+                if(blob instanceof Blob && mediaTypeAllowed(key,blob.type)) {
                     const savedName = localStorage.getItem('somnia_name_' + key) || " " + key.replace('aud_','').substring(0,8);
-                    customAudioLibrary.push({ id: key, name: savedName, url: URL.createObjectURL(blob), isCustom: true });
+                    customAudioLibrary.push({ id: key, name: savedName, url: urlForMedia(key,blob), isCustom: true });
                 }
             }
             initMixer();
@@ -3930,33 +2642,36 @@
                 const slider=document.createElement('input');slider.type='range';slider.id='vol-'+track.id;slider.className='mixer-slider';slider.min='0';slider.max='1';slider.step='.05';slider.value=activeAudio[track.id]?.vol??oldVolumes.get(slider.id)??.5;slider.setAttribute('aria-label',track.name+' volume');slider.oninput=()=>adjustVol(track.id,slider.value);card.appendChild(slider);container.appendChild(card);
                 audioCardState(track.id,activeAudio[track.id]?.state||'off');
             }
-            syncAudioStatus();
+            syncAudioStatus();updateResumeMixButton();
         }
 
         async function promptDeleteAudio(id) {
             const confirmed = await somniaConfirm("TRASH THIS SOUND?", "Are you sure you want to delete this custom audio?");
             if(confirmed) {
                 stopStem(id,0);
-                await deleteMedia(id);
+                for(const old of retiringAudio)if(old.id===id)releaseTrack(old);
+                try{await deleteMedia(id);}catch(e){await somniaAlert('Sound not deleted','The original sound is unchanged.');return;}
+                revokeMediaURL(id);
                 customAudioLibrary = [];
                 await loadCustomAudio(true);
             }
         }
 
-        function handleAudioUpload(input) {
-            if (!input.files || input.files.length === 0) return;
-            const file = input.files[0];
-            const key = 'aud_' + Date.now();
-            
-            saveMedia(key, file).then(async () => {
-                const customName = await somniaPrompt("NAME THIS SOUNDSCAPE", "What should we call this magic noise?", "✨ Funky Sounds");
-                const finalName = customName || " " + file.name.substring(0,10);
-                localStorage.setItem('somnia_name_' + key, finalName);
-
-                customAudioLibrary.unshift({ id: key, name: finalName, url: URL.createObjectURL(file), isCustom: true });
-                initMixer();
-            });
-            input.value = ""; 
+        async function handleAudioUpload(input){
+            const file=input.files?.[0];input.value='';if(!file||mediaWriteBusy||sanctuaryBusy)return;
+            const key='aud_'+journalId();
+            const extensions={mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',opus:'audio/opus',m4a:'audio/mp4',aac:'audio/aac',flac:'audio/flac',webm:'audio/webm'};
+            const inferred=extensions[file.name.split('.').pop().toLowerCase()];
+            const type=mediaTypeAllowed(key,file.type)?file.type:inferred;
+            if(!type||!file.size)return somniaAlert('Sound unavailable','Choose a supported audio file.');
+            mediaWriteBusy=true;
+            try{
+                const blob=file.type===type?file:new Blob([file],{type});
+                const name=(await somniaPrompt('Name this sound','Give your sound a name.',file.name.slice(0,80)))||file.name.slice(0,80);
+                await saveMedia(key,blob);try{localStorage.setItem('somnia_name_'+key,name.slice(0,200));}catch(e){}
+                customAudioLibrary.unshift({id:key,name:name.slice(0,200),url:urlForMedia(key,blob),isCustom:true});initMixer();
+            }catch(e){await somniaAlert('Sound not saved','The sound could not be stored. Existing sounds are unchanged.');}
+            finally{mediaWriteBusy=false;}
         }
 
         // === 6. ATMOS & PARTICLES ===
@@ -4093,9 +2808,9 @@
         // === 7. NATIVE SOCIAL SHARE ===
         function parseUrlState() {
             const urlParams = new URLSearchParams(window.location.search);
-            if(urlParams.has('vibe')) document.documentElement.className = urlParams.get('vibe') + '-mode';
-            if(urlParams.has('p')) window.particleType = urlParams.get('p');
-            if(urlParams.has('g')) document.getElementById('glow-layer').className = 'glow-' + urlParams.get('g');
+            if(colors.includes(urlParams.get('vibe'))) document.documentElement.className = urlParams.get('vibe') + '-mode';
+            if(particlesList.includes(urlParams.get('p'))) window.particleType = urlParams.get('p');
+            if(glows.includes(urlParams.get('g'))) document.getElementById('glow-layer').className = 'glow-' + urlParams.get('g');
         }
 
         async function dropSomnia() {
@@ -4217,8 +2932,8 @@
         }
 
         // BLOCK 03 — journal data remains under the existing kore_archive key.
-        let archive = [], journalReadError = false;
-        try { const old = JSON.parse(localStorage.getItem('kore_archive') || '[]'); if (!Array.isArray(old) || old.some(e=>!e || typeof e.text!=='string')) throw Error('Invalid archive'); archive=old; } catch(e){journalReadError=true;}
+        let archive = [], journalReadError = false, journalBaseline = null;
+        try { journalBaseline=localStorage.getItem('kore_archive'); const old = JSON.parse(journalBaseline || '[]'); if (!Array.isArray(old) || old.some(e=>!e || typeof e.text!=='string')) throw Error('Invalid archive'); archive=old; } catch(e){journalReadError=true;}
         let journalSelected = null, pendingBlob = null, journalRemoved = false, journalDirty = false, journalBusy = false, journalLoading = 0, journalImageURL = '';
         const sj = id => document.getElementById(id);
         const journalNow = () => new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
@@ -4228,7 +2943,7 @@
         function journalStatus(text){sj('journal-status').textContent=text;}
         function journalChanged(){journalDirty=true;sj('journal-words').textContent=(sj('lore-editor').value.trim().match(/\S+/g)||[]).length+' words';journalStatus('Unsaved changes');}
         function journalLock(busy){journalBusy=busy;sj('journal-save').disabled=busy;sj('journal-delete').disabled=busy;sj('journal-title').readOnly=busy;sj('lore-editor').readOnly=busy;}
-        function journalWriteArchive(next){if(journalReadError)throw Error('Original journal could not be read. Do not overwrite it.');localStorage.setItem('kore_archive',JSON.stringify(next));archive=next;}
+        function journalWriteArchive(next){if(journalReadError)throw Error('Original journal could not be read. Do not overwrite it.');if(localStorage.getItem('kore_archive')!==journalBaseline)throw Error('Another window changed the archive');const raw=JSON.stringify(next);localStorage.setItem('kore_archive',raw);journalBaseline=raw;archive=next;}
         async function journalStoreMedia(key,blob){const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Image storage failed'));tx.objectStore('media').put(blob,key);});}
         async function journalDeleteMedia(key){try{if(!key||archive.some(e=>e.mediaKey===key))return;const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);tx.objectStore('media').delete(key);});}catch(e){}}
         function journalClearPreview(){if(journalImageURL.startsWith('blob:'))URL.revokeObjectURL(journalImageURL);journalImageURL='';sj('journal-preview').removeAttribute('src');sj('journal-attachment').hidden=true;}
@@ -4239,8 +2954,8 @@
         const stickers = ['✧','☾','✦','❦','✨','🌙','🔮','🦋','🌿','☕','🔥','🪐','🗝️','🤍'];
         function initStickers(){const bar=sj('sticker-bar');stickers.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label','Insert '+s);b.onclick=()=>{if(journalBusy)return;const editor=sj('lore-editor');editor.setRangeText(s,editor.selectionStart,editor.selectionEnd,'end');bar.closest('details').open=false;editor.focus();journalChanged();};bar.appendChild(b);});}
         async function handleJournalMedia(input){
-            const file=input.files?.[0];input.value='';if(!file||journalBusy)return;
-            if(!file.type.startsWith('image/'))return somniaAlert('Image unavailable','Choose an image file.');
+            const file=input.files?.[0];input.value='';if(!file||journalBusy||sanctuaryBusy)return;
+            if(!/^image\/(jpeg|png|gif|webp|avif)$/i.test(file.type))return somniaAlert('Image unavailable','Choose an image file.');
             const seq=++journalLoading;const url=URL.createObjectURL(file);
             journalLock(true);
             try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url;});const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.88));if(!blob)throw Error('Image processing failed');if(seq!==journalLoading)return;pendingBlob=blob;journalRemoved=false;journalSetPreview(URL.createObjectURL(blob),file.name);journalChanged();}catch(e){await somniaAlert('Image unavailable','That image could not be opened. Your page is unchanged.');}finally{URL.revokeObjectURL(url);journalLock(false);}
@@ -4277,7 +2992,7 @@
                 const next=previous?archive.map(e=>e===previous?entry:e):[entry,...archive];journalWriteArchive(next);
                 resetJournalPage(entry);
                 if(previous?.mediaKey&&previous.mediaKey!==entry.mediaKey)await journalDeleteMedia(previous.mediaKey);
-            }catch(e){if(createdKey)await journalDeleteMedia(createdKey);journalStatus('Not saved — your draft is still here');await somniaAlert('Page not saved',journalReadError?'The old journal could not be read. It has not been overwritten.':'Your device could not save this page. Your draft is still here; try again or free up storage.');}
+            }catch(e){if(createdKey)await journalDeleteMedia(createdKey);journalStatus('Not saved — your draft is still here');await somniaAlert('Page not saved',journalReadError?'The old journal could not be read. It has not been overwritten.':'Your device could not save this page, or another Scribes window changed the archive. Your draft is still here. Copy it somewhere safe before reloading.');}
             finally{journalLock(false);}
         }
         async function shredEntry(){
@@ -4294,14 +3009,16 @@
             journalLock(true);
             try{
                 const entries=[];let missing=0;
-                for(const original of archive){const e={...original};if(e.mediaKey){try{const blob=await getMedia(e.mediaKey);if(blob){const data=await journalBlobToData(blob);if(journalImageData(data)){e.media={data};delete e.mediaKey;}else missing++;}else missing++;}catch(err){missing++;}}entries.push(e);}
+                const currentArchive=JSON.parse(localStorage.getItem('kore_archive')||'[]');if(!Array.isArray(currentArchive))throw Error('Archive unavailable');
+                for(const original of currentArchive){const e={...original};if(e.mediaKey){try{const blob=await getMedia(e.mediaKey);if(blob){const data=await journalBlobToData(blob);if(journalImageData(data)){e.media={data};delete e.mediaKey;}else missing++;}else missing++;}catch(err){missing++;}}entries.push(e);}
                 const url=URL.createObjectURL(new Blob([JSON.stringify({format:'SomniaScribes',version:2,entries},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='SomniaScribes-Journal-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
                 if(missing)await somniaAlert('Backup saved with missing images',missing+' image(s) could not be retrieved. All saved text is included.');
                 else journalStatus('Backup exported');
             }catch(e){await somniaAlert('Export failed','No saved pages were changed.');}finally{journalLock(false);}
         }
         async function importScribes(event){
-            const file=event.target.files?.[0];event.target.value='';if(!file||journalBusy)return;
+            const file=event.target.files?.[0];event.target.value='';if(!file||journalBusy||sanctuaryBusy)return;
+            if(file.size>128*1024*1024)return somniaAlert('Backup too large','Use a sanctuary backup for larger collections.');
             if(journalReadError)return somniaAlert('Import unavailable','The existing archive could not be read. It has not been changed.');
             if(!await somniaConfirm('Import saved pages?','Imported pages will be added to your current archive. Existing pages and your draft will not be replaced.'))return;
             journalLock(true);const newKeys=[];
@@ -4454,6 +3171,230 @@
 
             // The highlighted card confirms the active preset.
         }
+
+/* BLOCK 06 — local-only sanctuary backup. Binary media is stored without base64 expansion. */
+let sanctuaryBusy=false;
+const BACKUP_MAGIC='SOMNIASCRIBES-BACKUP-1\n';
+const BACKUP_HEADER_LIMIT=16*1024*1024, BACKUP_MEDIA_LIMIT=5000;
+const BACKUP_PREFS=['somnia_active_state','somnia_active_bg_key','somnia_active_preset_label','somnia_master_volume','somnia_low_gpu','somnia_show_clock','somnia_show_weather','somnia_resume_mix'];
+function mediaKeyValid(key,prefix=''){return typeof key==='string'&&/^(bg_|aud_|jimg_)[a-zA-Z0-9_-]{1,160}$/.test(key)&&(!prefix||key.startsWith(prefix));}
+function mediaTypeAllowed(key,type){
+    return mediaKeyValid(key)&&typeof type==='string'&&(key.startsWith('aud_')?/^audio\/[a-z0-9.+-]+$/i.test(type):/^image\/(jpeg|png|gif|webp|avif)$/i.test(type));
+}
+function safeBackgroundKey(key){
+    if(key==='default_library'||key==='default_scribes_1_0')return key;
+    if(mediaKeyValid(key,'bg_'))return key;
+    if(typeof key==='string'&&key.startsWith('builtin:')&&['scribes1.0.png',...Object.values(BUILTIN_SCRIPTORIUM_BACKGROUNDS)].includes(key.slice(8)))return key;
+    return null;
+}
+function safeColor(value,fallback){
+    if(typeof value!=='string'||value.length>100)return fallback;
+    const s=value.trim();
+    if(['var(--primary)','var(--primary-glow)'].includes(s))return s;
+    if(/^(#[0-9a-f]{3,8}|rgba?\([0-9.,%\s]+\)|hsla?\([0-9.,%\s]+\))$/i.test(s))return s;
+    return fallback;
+}
+function bounded(value,min,max,fallback){const n=parseFloat(value);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;}
+function sanitizeVisualState(state){
+    const s=state&&typeof state==='object'?state:{},v=s.vars||{};
+    const palette=String(s.bodyClass||'').split(/\s+/).find(x=>x.endsWith('-mode')&&colors.includes(x.slice(0,-5)))||'lunar-mode';
+    const glow=String(s.glowClass||'').split(/\s+/).find(x=>x.startsWith('glow-')&&glows.includes(x.slice(5)))||'glow-pulse';
+    return {bodyClass:palette,glowClass:glow,particleType:particlesList.includes(s.particleType)?s.particleType:'dust',particleCount:Math.round(bounded(s.particleCount,0,200,50)),vars:{
+        speed:bounded(v.speed,1,20,10)+'s',opac:String(bounded(v.opac,0,1,.3)),bright:String(bounded(v.bright,.2,2,.85)),zoom:String(bounded(v.zoom,1,2,1)),
+        pColor:safeColor(v.pColor,'var(--primary)'),gColor:safeColor(v.gColor,'var(--primary-glow)'),glowSize:String(bounded(v.glowSize,.25,2,1)),particleSize:String(bounded(v.particleSize,.25,4,1)),pOpacity:String(bounded(v.pOpacity,0,1,.65))
+    }};
+}
+function sanitizeMix(list){
+    if(!Array.isArray(list))return [];
+    const map=new Map();
+    for(const t of list){if(!t||typeof t.id!=='string'||!(soundLibrary.some(s=>s.id===t.id)||mediaKeyValid(t.id,'aud_')))continue;map.set(t.id,{id:t.id,vol:bounded(t.vol,0,1,.5)});}
+    return [...map.values()];
+}
+function sanitizePreset(p){
+    return {...sanitizeVisualState(p),name:typeof p?.name==='string'?p.name.slice(0,200):'Restored atmosphere',isPermanent:p?.isPermanent===true,bgKey:safeBackgroundKey(p?.bgKey),audio:sanitizeMix(p?.audio)};
+}
+function cleanJournalRecord(row){
+    if(!row||typeof row.text!=='string'||(row.title!=null&&typeof row.title!=='string')||(row.timestamp!=null&&typeof row.timestamp!=='string'))throw Error('Invalid journal page');
+    const e={text:row.text,title:row.title||'',timestamp:row.timestamp||'Undated'};
+    if(typeof row.id==='string'&&row.id.length<=200)e.id=row.id;
+    if(typeof row.createdAt==='string')e.createdAt=row.createdAt;
+    if(typeof row.updatedAt==='string')e.updatedAt=row.updatedAt;
+    if(mediaKeyValid(row.mediaKey,'jimg_'))e.mediaKey=row.mediaKey;
+    if(journalImageData(row.media?.data))e.media={data:row.media.data};
+    return e;
+}
+function sanitizePrefs(prefs){
+    const p=prefs&&typeof prefs==='object'?prefs:{},out={};
+    const readJSON=(k)=>{try{return JSON.parse(p[k]);}catch(e){return null;}};
+    if(typeof p.somnia_active_state==='string')out.somnia_active_state=JSON.stringify(sanitizeVisualState(readJSON('somnia_active_state')));
+    const bg=safeBackgroundKey(p.somnia_active_bg_key);if(bg)out.somnia_active_bg_key=bg;
+    if(typeof p.somnia_active_preset_label==='string')out.somnia_active_preset_label=p.somnia_active_preset_label.slice(0,200);
+    if(typeof p.somnia_master_volume==='string')out.somnia_master_volume=String(bounded(p.somnia_master_volume,0,1,.7));
+    for(const k of ['somnia_low_gpu','somnia_show_clock','somnia_show_weather'])if(p[k]==='0'||p[k]==='1')out[k]=p[k];
+    if(typeof p.somnia_resume_mix==='string')out.somnia_resume_mix=JSON.stringify(sanitizeMix(readJSON('somnia_resume_mix')));
+    return out;
+}
+const backupEncoder=new TextEncoder(),backupDecoder=new TextDecoder('utf-8',{fatal:true});
+function buildBackupBlob(header,blobs){
+    const headerBytes=backupEncoder.encode(JSON.stringify(header));if(headerBytes.length>BACKUP_HEADER_LIMIT)throw Error('Backup text is too large');
+    const length=new Uint8Array(4);new DataView(length.buffer).setUint32(0,headerBytes.length,false);
+    return new Blob([backupEncoder.encode(BACKUP_MAGIC),length,headerBytes,...blobs],{type:'application/octet-stream'});
+}
+async function parseBackupFile(file){
+    const magicBytes=backupEncoder.encode(BACKUP_MAGIC),prefixSize=magicBytes.length+4;
+    if(!file||file.size<prefixSize)throw Error('Not a sanctuary backup');
+    const prefix=new Uint8Array(await file.slice(0,prefixSize).arrayBuffer());
+    if(backupDecoder.decode(prefix.slice(0,magicBytes.length))!==BACKUP_MAGIC)throw Error('Wrong file format');
+    const size=new DataView(prefix.buffer).getUint32(magicBytes.length,false);
+    if(!size||size>BACKUP_HEADER_LIMIT||prefixSize+size>file.size)throw Error('Invalid backup header');
+    const h=JSON.parse(backupDecoder.decode(await file.slice(prefixSize,prefixSize+size).arrayBuffer()));
+    if(!h||h.format!=='SomniaScribes Sanctuary'||h.version!==1||!Array.isArray(h.journal)||!Array.isArray(h.presets)||!Array.isArray(h.media)||h.media.length>BACKUP_MEDIA_LIMIT||h.presets.some(p=>!p||typeof p.name!=='string'))throw Error('Unsupported sanctuary backup');
+    const journal=h.journal.map(cleanJournalRecord),presets=h.presets.map(sanitizePreset),settings=sanitizePrefs(h.settings);
+    let offset=prefixSize+size;const seen=new Set(),media=[];
+    for(const item of h.media){
+        if(!item||!mediaTypeAllowed(item.key,item.type)||seen.has(item.key)||!Number.isSafeInteger(item.size)||item.size<=0||offset+item.size>file.size||typeof item.name!=='string')throw Error('Invalid media record');
+        seen.add(item.key);media.push({key:item.key,name:item.name.slice(0,200),blob:file.slice(offset,offset+item.size,item.type)});offset+=item.size;
+    }
+    if(offset!==file.size)throw Error('Backup size mismatch');
+    return {journal,presets,settings,media,missingMedia:Math.round(bounded(h.missingMedia,0,BACKUP_MEDIA_LIMIT,0))};
+}
+function backupStatus(text){const e=document.getElementById('sanctuary-backup-status');if(e)e.textContent=text;const p=document.getElementById('sanctuary-progress-text');if(p)p.textContent=text;}
+function setSanctuaryBusy(busy){sanctuaryBusy=busy;document.getElementById('sanctuary-progress').hidden=!busy;document.getElementById('sanctuary-export').disabled=busy;document.getElementById('sanctuary-restore').disabled=busy;}
+async function backupAllowed(){
+    if(sanctuaryBusy||journalBusy||mediaWriteBusy)return false;
+    if(journalDirty){await somniaAlert('Save your journal first','Your current page has unsaved changes. Save it or discard the draft before creating or restoring a sanctuary backup.');return false;}
+    if(journalReadError||vaultReadError){await somniaAlert('Storage needs attention','A saved archive could not be read. Scribes has not overwritten it. Do not clear browser data; keep your existing backups.');return false;}
+    return true;
+}
+async function exportSanctuary(){
+    if(!await backupAllowed())return;
+    setSanctuaryBusy(true);backupStatus('Collecting your saved sanctuary…');
+    let message='';
+    try{
+        // Read current stored values rather than stale data from another open tab.
+        const journalSnapshot=localStorage.getItem('kore_archive'),presetSnapshot=localStorage.getItem('somniaVault');
+        const journalRaw=JSON.parse(journalSnapshot||'[]'),presetsRaw=JSON.parse(presetSnapshot||'[]');
+        if(!Array.isArray(journalRaw)||!Array.isArray(presetsRaw))throw Error('Invalid stored data');
+        const journal=journalRaw.map(cleanJournalRecord),presets=presetsRaw.map(sanitizePreset),prefs={};
+        for(const k of BACKUP_PREFS){const v=localStorage.getItem(k);if(v!==null)prefs[k]=v;}
+        const settings=sanitizePrefs(prefs),journalRefs=new Set(journal.map(e=>e.mediaKey)),keys=(await getAllMediaKeys()).filter(k=>mediaKeyValid(k)&&(!k.startsWith('jimg_')||journalRefs.has(k))),media=[],blobs=[],missing=[];
+        if(keys.length>BACKUP_MEDIA_LIMIT)throw Error('Too many uploaded files for one backup');
+        for(let i=0;i<keys.length;i++){
+            const key=keys[i];backupStatus('Collecting files '+(i+1)+' / '+keys.length);
+            const blob=await getMedia(key);
+            if(!(blob instanceof Blob)||!blob.size||!mediaTypeAllowed(key,blob.type)){missing.push(key);continue;}
+            media.push({key,type:blob.type,size:blob.size,name:(localStorage.getItem('somnia_name_'+key)||'').slice(0,200)});blobs.push(blob);
+        }
+        const have=new Set(media.map(m=>m.key));
+        const refs=[...journal.map(e=>e.mediaKey),...presets.flatMap(p=>[p.bgKey,...p.audio.map(t=>t.id)]),settings.somnia_active_bg_key,...sanitizeMix(JSON.parse(settings.somnia_resume_mix||'[]')).map(t=>t.id)];
+        for(const ref of refs)if(mediaKeyValid(ref)&&!have.has(ref)&&!missing.includes(ref))missing.push(ref);
+        if(localStorage.getItem('kore_archive')!==journalSnapshot||localStorage.getItem('somniaVault')!==presetSnapshot)throw Error('Another window changed saved data');
+        const header={format:'SomniaScribes Sanctuary',version:1,createdAt:new Date().toISOString(),missingMedia:missing.length,journal,presets,settings,media};
+        const file=buildBackupBlob(header,blobs),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='SomniaScribes-Sanctuary-'+new Date().toISOString().slice(0,10)+'.somnia';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+        backupStatus('Backup created — '+journal.length+' pages, '+presets.length+' presets, '+media.length+' files.');
+        message=missing.length?'Some referenced files ('+missing.length+') were unavailable or unsupported. Saved text and available files are included. Keep your existing backup too.':'Your backup contains saved journal pages, settings, presets and available uploaded media. It is not encrypted; keep it somewhere private.';
+    }catch(e){backupStatus('Backup failed. Existing data was not modified.');message='Scribes could not create that backup. Check available storage and try again.';}
+    finally{setSanctuaryBusy(false);}
+    await somniaAlert('Sanctuary backup',message);
+}
+async function blobsMatch(a,b){
+    if(!(a instanceof Blob)||a.size!==b.size||a.type!==b.type)return false;
+    const step=1024*1024;
+    for(let at=0;at<a.size;at+=step){
+        const x=new Uint8Array(await a.slice(at,at+step).arrayBuffer()),y=new Uint8Array(await b.slice(at,at+step).arrayBuffer());
+        if(x.some((v,i)=>v!==y[i]))return false;
+    }return true;
+}
+function remapRestoredData(pack,mapping){
+    function remap(key){return mediaKeyValid(key)?mapping.get(key)||null:key;}
+    function mix(list){return list.map(t=>({id:remap(t.id),vol:t.vol})).filter(t=>t.id);}
+    const journal=pack.journal.map(e=>{const x={...e};if(e.mediaKey){const key=remap(e.mediaKey);if(key)x.mediaKey=key;else delete x.mediaKey;}return x;});
+    const presets=pack.presets.map(p=>({...p,bgKey:remap(p.bgKey),audio:mix(p.audio)}));
+    const settings={...pack.settings};
+    if(settings.somnia_active_bg_key){const key=remap(settings.somnia_active_bg_key);if(key)settings.somnia_active_bg_key=key;else delete settings.somnia_active_bg_key;}
+    if(settings.somnia_resume_mix)settings.somnia_resume_mix=JSON.stringify(mix(JSON.parse(settings.somnia_resume_mix)));
+    return {journal,presets,settings};
+}
+function mergeRestoredPages(existing,incoming){
+    const result=[...existing],ids=new Set(existing.map(e=>e.id).filter(Boolean));
+    for(const row of incoming){
+        const equal=result.some(e=>(e.id&&row.id?e.id===row.id:e.timestamp===row.timestamp)&&e.text===row.text&&(e.title||'')===(row.title||'')&&(e.mediaKey||'')===(row.mediaKey||'')&&(e.media?.data||'')===(row.media?.data||''));
+        if(equal)continue;
+        const copy={...row};if(!copy.id||ids.has(copy.id))copy.id=journalId();ids.add(copy.id);result.unshift(copy);
+    }return result;
+}
+function mergeRestoredPresets(existing,incoming){
+    const result=[...existing];
+    for(const p of incoming){if(p.isPermanent&&result.some(x=>x.isPermanent))continue;if(result.some(x=>JSON.stringify(sanitizePreset(x))===JSON.stringify(p)))continue;result.push(p);}
+    return result;
+}
+async function addBackupMedia(items){
+    if(!items.length)return;
+    const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Media restore failed'));const store=tx.objectStore('media');for(const item of items)store.add(item.blob,item.key);});
+}
+async function removeBackupMedia(items){
+    if(!items.length)return;
+    const db=await dbPromise;await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Media rollback failed'));const store=tx.objectStore('media');for(const item of items)store.delete(item.key);});
+}
+function writeBackupPreferences(updates,before){
+    const touched=[];
+    try{
+        for(const [key,old] of before)if(localStorage.getItem(key)!==old)throw Error('Another window changed saved data');
+        for(const [key,value] of updates){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);touched.push(key);}
+    }catch(e){
+        // Restore only writes actually made. Remove newly introduced keys first to free space.
+        for(const key of touched)if(before.get(key)===null)localStorage.removeItem(key);
+        for(const key of touched.sort((a,b)=>(before.get(a)?.length||0)-(localStorage.getItem(a)?.length||0)-((before.get(b)?.length||0)-(localStorage.getItem(b)?.length||0)))){const old=before.get(key);if(old!==null){try{localStorage.setItem(key,old);}catch(err){e.rollbackFailed=true;}}}
+        throw e;
+    }
+}
+async function restoreSanctuary(event){
+    const file=event.target.files?.[0];event.target.value='';if(!file||!await backupAllowed())return;
+    if(!await somniaConfirm('Restore sanctuary?','This adds saved pages, presets and uploaded files without deleting existing ones. It applies the backup\'s atmosphere and display preferences. Keep a backup of this device first; use only your own trusted backup file.'))return;
+    if(!await backupAllowed())return;
+    setSanctuaryBusy(true);backupStatus('Validating backup…');
+    let added=[],mediaWritten=false,committed=false,message='';
+    try{
+        const pack=await parseBackupFile(file);
+        const keys=['kore_archive','somniaVault',...BACKUP_PREFS];
+        const before=new Map(keys.map(k=>[k,localStorage.getItem(k)])),existingJournal=JSON.parse(before.get('kore_archive')||'[]'),existingPresets=JSON.parse(before.get('somniaVault')||'[]');
+        if(!Array.isArray(existingJournal)||!Array.isArray(existingPresets)||existingJournal.some(e=>!e||typeof e.text!=='string')||existingPresets.some(e=>!e||typeof e.name!=='string'))throw Error('Existing data is invalid');
+        const used=new Set(await getAllMediaKeys()),mapping=new Map();
+        for(let i=0;i<pack.media.length;i++){
+            const item=pack.media[i];backupStatus('Checking files '+(i+1)+' / '+pack.media.length);
+            let key=item.key;
+            if(used.has(key)){
+                const old=await getMedia(key);
+                if(await blobsMatch(old,item.blob)){mapping.set(item.key,key);continue;}
+                do{key=item.key.slice(0,item.key.indexOf('_')+1)+journalId();}while(used.has(key));
+            }
+            used.add(key);mapping.set(item.key,key);added.push({...item,key});
+            if(item.name)before.set('somnia_name_'+key,localStorage.getItem('somnia_name_'+key));
+        }
+        const restored=remapRestoredData(pack,mapping),nextJournal=mergeRestoredPages(existingJournal,restored.journal),nextPresets=mergeRestoredPresets(existingPresets,restored.presets);
+        const updates=new Map([['kore_archive',JSON.stringify(nextJournal)],['somniaVault',JSON.stringify(nextPresets)]]);
+        for(const [k,v] of Object.entries(restored.settings))updates.set(k,v);
+        if(restored.settings.somnia_active_state&&!restored.settings.somnia_active_bg_key)updates.set('somnia_active_bg_key',null);
+        for(const item of added)if(item.name)updates.set('somnia_name_'+item.key,item.name);
+        backupStatus('Saving uploaded files…');await addBackupMedia(added);mediaWritten=true;
+        // Only publish references after the media transaction completes.
+        writeBackupPreferences(updates,before);committed=true;archive=nextJournal;savedVault=nextPresets;journalBaseline=localStorage.getItem('kore_archive');vaultBaseline=localStorage.getItem('somniaVault');
+        backupStatus('Sanctuary restored. Reload to apply your settings.');
+        message='Added '+(nextJournal.length-existingJournal.length)+' pages, '+(nextPresets.length-existingPresets.length)+' presets and '+added.length+' uploaded files. Existing items were retained. '+(pack.missingMedia?pack.missingMedia+' source media file(s) were unavailable when this backup was made. ':'')+'Reload Scribes to apply the restored settings and media.';
+    }catch(e){
+        if(mediaWritten&&!committed&&!e.rollbackFailed){try{await removeBackupMedia(added);}catch(err){/* orphaned new files are safe; never delete existing data */}}
+        backupStatus('Restore did not finish.');
+        message=e.rollbackFailed?'Some restored settings may remain because the storage rollback failed. Keep both backups. Do not clear browser data.':'The backup was invalid, storage was unavailable, or another Scribes window changed the data. Existing saved items were not intentionally removed. Keep both backups and try again with other Scribes windows closed.';
+    }finally{setSanctuaryBusy(false);}
+    await somniaAlert(committed?'Sanctuary restored':'Restore not completed',message);
+    if(committed)location.reload();
+}
+// Explicit playback after launch instead of attempting browser-blocked autoplay.
+function rememberMix(){
+    try{const list=Object.values(activeAudio).map(t=>({id:t.id,vol:t.vol}));localStorage.setItem('somnia_resume_mix',JSON.stringify(list));updateResumeMixButton();}catch(e){}
+}
+function updateResumeMixButton(){const btn=document.getElementById('resume-mix');if(!btn)return;try{btn.hidden=!sanitizeMix(JSON.parse(localStorage.getItem('somnia_resume_mix')||'[]')).length||Object.keys(activeAudio).length>0;}catch(e){btn.hidden=true;}}
+function resumeSavedMix(){try{applyAudioMix(sanitizeMix(JSON.parse(localStorage.getItem('somnia_resume_mix')||'[]')));updateResumeMixButton();}catch(e){audioStatus('Saved mix unavailable.');}}
 
         // === BOOT ===
         document.addEventListener('DOMContentLoaded', async () => {
@@ -4610,8 +3551,8 @@ const editor = document.getElementById('lore-editor');
     async function fetchWeatherForCoords(lat, lon) {
         const unitInfo = weatherUnit();
         const url = new URL('https://api.open-meteo.com/v1/forecast');
-        url.searchParams.set('latitude', String(lat));
-        url.searchParams.set('longitude', String(lon));
+        url.searchParams.set('latitude', Number(lat).toFixed(2));
+        url.searchParams.set('longitude', Number(lon).toFixed(2));
         url.searchParams.set('current', 'temperature_2m,weather_code');
         url.searchParams.set('temperature_unit', unitInfo.unit);
         url.searchParams.set('timezone', 'auto');
@@ -5058,6 +3999,7 @@ body.low-gpu #glow-layer {filter:none!important}
     if(!registration?.waiting||applyRequested)return;
     if(typeof journalBusy!=='undefined'&&journalBusy){await somniaAlert('Wait a moment','Finish saving or importing your journal before updating.');return;}
     if(typeof journalDirty!=='undefined'&&journalDirty){await somniaAlert('Save your page first','Your journal has unsaved changes. Save or discard them before applying an update.');return;}
+    if(typeof sanctuaryBusy!=='undefined'&&(sanctuaryBusy||mediaWriteBusy)){await somniaAlert('Storage in progress','Wait until the backup or upload finishes.');return;}
     if(packBusy){await somniaAlert('Download in progress','Wait for the offline download to finish before updating.');return;}
     const confirmed=await somniaConfirm('Apply update?','Scribes will reload. Current sounds, casting and running timers may stop; saved journal entries and personalization stay on this device.');
     if(!confirmed)return;
@@ -5086,5 +4028,12 @@ body.low-gpu #glow-layer {filter:none!important}
 })();
 
 </script>
+<style>
+#sanctuary-progress[hidden]{display:none!important}
+.sanctuary-progress{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:18px;background:#05050bbd;backdrop-filter:blur(7px)}
+.sanctuary-progress-card{width:min(390px,100%);padding:25px;text-align:center;border:1px solid var(--frame-line);border-radius:16px;background:#15131fe8;color:var(--frame-text);font:15px/1.55 Georgia,serif;box-shadow:0 20px 50px #0008}
+.sanctuary-progress-card span{font:30px Georgia,serif;color:var(--frame-gold)}
+#sanctuary-backup-status:empty{display:none}
+</style>
 </body>
 </html>
