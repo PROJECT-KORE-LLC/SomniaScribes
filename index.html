@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="scriptorium-build" content="standalone-cleanup-block-1">
+    <meta name="scriptorium-build" content="standalone-interface-block-2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A personal writing sanctuary with customizable ambience and a local journal.">
     <meta name="theme-color" content="#020204">
-    <meta name="somniascribes-build" content="standalone-cleanup-block-1">
+    <meta name="somniascribes-build" content="standalone-interface-block-2">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>SomniaScribes | The Scriptorium</title>
@@ -2879,69 +2879,63 @@
     <canvas id="particleCanvas"></canvas>
 
     <div id="ui-wrapper">
-        <div class="nav-logo">THE SCRIPTORIUM</div>
-        
-        <div id="top-nav" onclick="event.stopPropagation()">
-            <div class="scribe-signal-row" aria-label="Time and weather">
-                <div class="chronicle-container" title="Local time">
-                    <span class="chronicle-time" id="time-display">00:00</span>
-                    <span class="chronicle-date" id="date-display">Loading...</span>
-                </div>
-                <div class="weather-container" title="Local weather">
-                    <span class="weather-icon" id="weather-icon-pill">🌙</span>
-                    <span class="weather-temp" id="weather-temp-pill">--°F</span>
-                    <span class="weather-label" id="weather-label-pill">Sanctuary Sky</span>
-                </div>
+        <header id="top-nav" onclick="event.stopPropagation()" aria-label="SomniaScribes controls">
+            <div class="brand-row">
+                <div class="nav-logo">SomniaScribes</div>
+                <button class="artifact-btn ambience-button" id="ambience-toggle" onclick="toggleDefaultAmbience()" aria-pressed="false">Play ambience</button>
             </div>
-            <button class="artifact-btn" onclick="toggleFullscreen()">Full Screen</button>
-            <button class="artifact-btn" onclick="toggleCloak()">Cloak UI</button>
-            <button class="artifact-btn" onclick="toggleModal('scratchpad-modal')">Journal</button>
-            <button class="artifact-btn" id="ambience-toggle" onclick="toggleDefaultAmbience()" aria-pressed="false">Play ambience</button>
-        </div>
+            <nav class="primary-nav" aria-label="Main tools">
+                <button class="artifact-btn" id="nav-journal" onclick="openJournal()" aria-controls="scratchpad-modal">Journal</button>
+                <button class="artifact-btn" id="nav-atmos" onclick="openDrawerSection('atmosphere')" aria-controls="maker-panel" aria-expanded="false">Atmosphere</button>
+                <button class="artifact-btn" id="nav-timer" onclick="openDrawerSection('tab-pomodoro')" aria-controls="maker-panel" aria-expanded="false"><span>Timer</span><span id="timer-chip" hidden></span></button>
+                <button class="artifact-btn" id="nav-display" onclick="openDrawerSection('tab-display')" aria-controls="maker-panel" aria-expanded="false">Display</button>
+            </nav>
+            <div id="timer-banner" role="status" hidden></div>
+        </header>
 
         <div class="widget-dock" onclick="event.stopPropagation()" aria-label="The Scriptorium time and weather widgets">
-            <div class="gorgeous-widget">
+            <div class="gorgeous-widget" id="clock-card">
                 <div class="time-display" id="clock-widget">00:00</div>
                 <div class="date-display" id="date-widget">Loading...</div>
             </div>
-            <div class="gorgeous-widget weather-card-clickable" id="weather-card" onclick="refreshSomniaWeather()" title="Tap for local weather">
-                <div class="weather-display" id="weather-icon">🌙 --°F</div>
-                <div class="weather-desc" id="weather-text">Sanctuary Sky</div>
-                <div class="weather-subnote" id="weather-subnote">TAP CARD FOR LOCAL SKY</div>
-            </div>
+            <button type="button" class="gorgeous-widget weather-card-clickable" id="weather-card" onclick="refreshSomniaWeather()" title="Tap for local weather">
+                <span class="weather-display" id="weather-icon">🌙 --°F</span>
+                <span class="weather-desc" id="weather-text">Sanctuary Sky</span>
+                <span class="weather-subnote" id="weather-subnote">Tap for local weather</span>
+            </button>
         </div>
 
-        <main id="maker-panel" class="editor-collapsed" onclick="event.stopPropagation()">
-            <div class="tab-bar">
-                <button class="tab-btn active" onclick="switchTab('tab-audio', this)">Audio</button>
-                <button class="tab-btn" onclick="switchTab('tab-canvas', this)">Canvas</button>
-                <button class="tab-btn" onclick="switchTab('tab-atmos', this)">Atmos</button>
-                <button class="tab-btn" onclick="switchTab('tab-pomodoro', this)">Timer</button>
-                <button class="tab-btn" onclick="switchTab('tab-vault', this)">Vault</button>
-                <button class="tab-btn" onclick="switchTab('tab-protips', this)">Help</button>
+        <aside id="maker-panel" class="drawer-closed" onclick="event.stopPropagation()" aria-label="Personalization drawer" aria-hidden="true" inert>
+            <div class="drawer-header">
+                <h2 id="drawer-title">Atmosphere</h2>
+                <button type="button" class="drawer-close" aria-label="Close controls" onclick="toggleEditorCollapse(true)">×</button>
             </div>
-                <button id="editor-collapse-toggle" class="editor-collapse-toggle" type="button" aria-expanded="false" onclick="toggleEditorCollapse()">Open Editor ▾</button>
+            <div class="tab-bar" id="atmos-tabs" role="group" aria-label="Atmosphere categories">
+                <button class="tab-btn active" data-tab="tab-vault" onclick="switchTab('tab-vault', this)" aria-pressed="true">Presets</button>
+                <button class="tab-btn" data-tab="tab-canvas" onclick="switchTab('tab-canvas', this)" aria-pressed="false">Canvas</button>
+                <button class="tab-btn" data-tab="tab-audio" onclick="switchTab('tab-audio', this)" aria-pressed="false">Audio</button>
+                <button class="tab-btn" data-tab="tab-atmos" onclick="switchTab('tab-atmos', this)" aria-pressed="false">Effects</button>
+            </div>
 
-            <div id="tab-audio" class="tab-content active">
+            <div id="tab-audio" class="tab-content">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
                     <label class="toy-btn" style="flex:1; text-align:center; border-color: var(--accent);">
-                        ✨ Add Custom Sound
+                        Add audio
                         <input type="file" style="display:none;" accept="audio/*" onchange="handleAudioUpload(this)">
                     </label>
-                    <button class="toy-btn" onclick="stopAllAudio()" style="border-color:#fb7185; color:#fb7185; background: rgba(251,113,133,0.05);">Shh!</button>
+                    <button class="toy-btn" onclick="stopAllAudio()" style="border-color:#fb7185; color:#fb7185; background: rgba(251,113,133,0.05);">Stop all</button>
                 </div>
                 <div class="ctrl-row" style="margin-top: 10px;">
-                    <label style="color: var(--primary);">Master Gain</label>
+                    <label style="color: var(--primary);">Master volume</label>
                     <input type="range" class="ctrl-slider" id="master-gain-slider" min="0" max="2" step="0.1" value="1" oninput="setMasterGain(this.value)">
                 </div>
                 <div id="mixer-container" style="display:flex; flex-direction:column; gap:10px; margin-top: 10px;"></div>
             </div>
 
             <div id="tab-canvas" class="tab-content">
-                <h4 class="section-title">Your Masterpieces</h4>
+                <h4 class="section-title">Your backgrounds</h4>
                 <label class="upload-zone" style="margin-bottom: 15px;">
-                    <span style="display:block; margin-bottom: 5px;">🖼️ Upload Local Background</span>
-                    <span style="font-size: 0.6rem; opacity: 0.6; font-style: italic;">(It's safe, we promise!)</span>
+                    <span style="display:block; margin-bottom: 5px;">Upload background</span>
                     <input type="file" accept="image/*" onchange="executeImageUpload(this)">
                 </label>
                 <div id="custom-bgs" style="display:flex; flex-direction:column; gap: 10px;">
@@ -2952,19 +2946,19 @@
                 <h4 class="section-title">Color Palettes</h4>
                 <div class="btn-grid" id="color-grid"></div>
 
-                <h4 class="section-title" style="margin-top:20px;">Sprinkles (Particles)</h4>
+                <h4 class="section-title" style="margin-top:20px;">Particles</h4>
                 <div class="btn-grid" id="particle-grid"></div>
 
                 <h4 class="section-title" style="margin-top:20px;">Glow Styles</h4>
                 <div class="btn-grid" id="glow-grid"></div>
 
-                <h4 class="section-title" style="margin-top:20px;">Sprinkle Colors</h4>
+                <h4 class="section-title" style="margin-top:20px;">Particle colors</h4>
                 <div class="btn-grid" id="particle-color-grid"></div>
 
                 <h4 class="section-title" style="margin-top:20px;">Glow Colors</h4>
                 <div class="btn-grid" id="glow-color-grid"></div>
 
-                <h4 class="section-title" style="margin-top:25px;">Engine Tweaks</h4>
+                <h4 class="section-title" style="margin-top:25px;">Adjustments</h4>
                 <div class="ctrl-row"><label>Speed</label><input type="range" class="ctrl-slider" id="speed-slider" min="1" max="20" value="10" oninput="updateVar('--anim-speed', (21-this.value)+'s'); saveCurrentState();"></div>
                 <div class="ctrl-row"><label>Opacity</label><input type="range" class="ctrl-slider" id="opac-slider" min="0" max="1" step="0.1" value="0.3" oninput="updateVar('--glow-opac', this.value); saveCurrentState();"></div>
                 <div class="ctrl-row"><label>Brightness</label><input type="range" class="ctrl-slider" id="bright-slider" min="0.2" max="2" step="0.1" value="0.85" oninput="updateVar('--bg-bright', this.value); saveCurrentState();"></div>
@@ -2991,63 +2985,78 @@
                 </div>
             </div>
 
-            <div id="tab-vault" class="tab-content">
-                <button class="toy-btn" id="save-btn" style="border-color: var(--primary); padding: 18px; font-size: 0.75rem; border-radius: 50px;" onclick="savePreset()">💖 Save This Vibe to Vault</button>
+            <div id="tab-vault" class="tab-content active">
+                <button class="toy-btn" id="save-btn" style="border-color: var(--primary); padding: 18px; font-size: 0.75rem; border-radius: 50px;" onclick="savePreset()">Save current atmosphere</button>
 
 
-                <h4 class="section-title" style="margin-top: 12px;">Scriptorium Presets</h4>
+                <h4 class="section-title" style="margin-top: 12px;">Built-in presets</h4>
                 <div class="scriptorium-preset-gallery" id="scriptorium-preset-gallery">
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="rainyWindow" onclick="applyScriptoriumPreset('rainyWindow')">
                         <img loading="lazy" src="rainywindow.png" alt="Rainy Window preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Rain + Tea</span>Rainy Window</span>
+                        <span class="preset-card-label">Rainy Window</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="candleDesk" onclick="applyScriptoriumPreset('candleDesk')">
                         <img loading="lazy" src="candledesk.png" alt="Candle Desk preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Warm Study</span>Candle Desk</span>
+                        <span class="preset-card-label">Candle Desk</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="midnightPages" onclick="applyScriptoriumPreset('midnightPages')">
                         <img loading="lazy" src="midnightpages.png" alt="Midnight Pages preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Quiet Night</span>Midnight Pages</span>
+                        <span class="preset-card-label">Midnight Pages</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="forestMargins" onclick="applyScriptoriumPreset('forestMargins')">
                         <img loading="lazy" src="forestmargins.png" alt="Forest Margins preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Green Hush</span>Forest Margins</span>
+                        <span class="preset-card-label">Forest Margins</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="blanketFort" onclick="applyScriptoriumPreset('blanketFort')">
                         <img loading="lazy" src="blanketfort.png" alt="Blanket Fort preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Safe Nest</span>Blanket Fort</span>
+                        <span class="preset-card-label">Blanket Fort</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="inkAndThunder" onclick="applyScriptoriumPreset('inkAndThunder')">
                         <img loading="lazy" src="inkandthunder.png" alt="Ink and Thunder preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Storm Work</span>Ink and Thunder</span>
+                        <span class="preset-card-label">Ink and Thunder</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="gentleStatic" onclick="applyScriptoriumPreset('gentleStatic')">
                         <img loading="lazy" src="gentlestatic.png" alt="Gentle Static preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Soft Signal</span>Gentle Static</span>
+                        <span class="preset-card-label">Gentle Static</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="moonlitArchive" onclick="applyScriptoriumPreset('moonlitArchive')">
                         <img loading="lazy" src="moonlitarchive.png" alt="Moonlit Archive preset">
-                        <span class="preset-card-label"><span class="preset-card-kicker">Silver Stacks</span>Moonlit Archive</span>
+                        <span class="preset-card-label">Moonlit Archive</span>
                     </button>
                 </div>
 
-                <h4 class="section-title" style="margin-top: 18px;">Saved Vibes</h4>
+                <h4 class="section-title" style="margin-top: 18px;">Your saved presets</h4>
                 <div id="vault-list" style="display:flex; flex-direction:column; gap:12px; margin-top:15px;"></div>
             </div>
 
+            <div id="tab-display" class="tab-content">
+                <h4 class="section-title">Screen</h4>
+                <div class="display-actions">
+                    <button class="toy-btn" id="fullscreen-control" onclick="toggleFullscreen()">Full screen</button>
+                    <button class="toy-btn" onclick="toggleCloak()">Cloak controls</button>
+                </div>
+                <p class="display-note">Click the room or press Escape to restore cloaked controls.</p>
+                <h4 class="section-title">Widgets</h4>
+                <label class="display-setting"><span>Clock and date</span><input type="checkbox" id="show-clock" checked onchange="setWidgetVisibility('clock',this.checked)"></label>
+                <label class="display-setting"><span>Local weather</span><input type="checkbox" id="show-weather" checked onchange="setWidgetVisibility('weather',this.checked)"></label>
+                <h4 class="section-title">Cast to a TV</h4>
+                <p class="display-note">In a compatible desktop browser, open its menu and choose Cast. Select your TV or streaming device and cast this tab. Then cloak the controls for a clean scene. Keep the source device awake.</p>
+                <button class="toy-btn" onclick="switchTab('tab-protips')">Help</button>
+            </div>
+
             <div id="tab-protips" class="tab-content">
-                <h4 class="section-title">Help</h4>
+                <button class="toy-btn" onclick="switchTab('tab-display')">Back to display</button>
                 <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.65;padding-left:20px">
                     <li><strong>Journal:</strong> Open Journal to write and attach images. Export regularly; clearing browser data can erase entries. The current export contains text and attachment references, not a complete image backup.</li>
-                    <li><strong>Ambience:</strong> Press Play ambience for fire, or use the Audio tab to mix sounds. Canvas and Atmos change the view.</li>
+                    <li><strong>Ambience:</strong> Press Play ambience for fire, or open Atmosphere to mix sounds, upload backgrounds and adjust effects.</li>
                     <li><strong>Timer:</strong> Set a focus period in Timer. The countdown continues while the journal is open.</li>
-                    <li><strong>Display:</strong> Full Screen expands the room. Cloak UI hides controls; click the scene or press Escape to restore them.</li>
+                    <li><strong>Display:</strong> Display contains Full screen and Cloak controls. Cloak hides controls; click the scene or press Escape to restore them.</li>
                     <li><strong>TV:</strong> If your browser and TV support casting, use the browser menu to cast this tab. Keep the source device awake.</li>
                     <li><strong>Weather:</strong> Tap the weather card to request local weather. Location is sent to Open-Meteo only when requested.</li>
                 </ul>
                 <p>Offline installation and complete backups are not yet verified.</p>
             </div>
-        </main>
+        </aside>
     </div>
 
     <div id="scratchpad-modal" class="modal-overlay" onclick="toggleModal('scratchpad-modal')">
@@ -3056,9 +3065,9 @@
                 <div class="vault-header">
                     <div>
                         <h2>The Scriptorium</h2>
-                        <div style="font-size: 0.65rem; opacity: 0.6; letter-spacing: 4px; font-family: monospace;">PRIVATE PAGES // SAFE FRAGMENTS</div>
+                        <div id="journal-timer" class="journal-timer" hidden></div>
                     </div>
-                    <input type="text" id="search-annals" placeholder="Find a page..." oninput="renderAnnals()">
+                    <div class="journal-top-actions"><input type="search" id="search-annals" aria-label="Search journal" placeholder="Find a page..." oninput="renderAnnals()"><button type="button" class="drawer-close" aria-label="Close journal" onclick="toggleModal('scratchpad-modal')">×</button></div>
                 </div>
 
                 <div id="annals" class="annals-body"></div></div>
@@ -3228,34 +3237,85 @@
         }
 
         // === 2. GLOBAL UI ===
+        const atmosphereTabs = ['tab-vault','tab-canvas','tab-audio','tab-atmos'];
+        let lastAtmosTab = 'tab-vault';
+        let currentDrawerTab = 'tab-vault';
+        let drawerTrigger = null;
         function switchTab(tabId, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            toggleEditorCollapse(false);
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
+            const section = document.getElementById(tabId);
+            if (!section || !section.classList.contains('tab-content')) return;
+            currentDrawerTab = tabId;
+            const isAtmos = atmosphereTabs.includes(tabId);
+            if (isAtmos) lastAtmosTab = tabId;
+            document.querySelectorAll('#maker-panel .tab-btn').forEach(b=>{
+                const active = b.dataset.tab === tabId;
+                b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active));
+            });
+            document.querySelectorAll('#maker-panel .tab-content').forEach(c=>c.classList.toggle('active', c.id===tabId));
+            section.scrollTop=0;
+            document.getElementById('atmos-tabs').hidden = !isAtmos;
+            document.getElementById('drawer-title').textContent = isAtmos ? 'Atmosphere' : tabId==='tab-pomodoro' ? 'Focus timer' : tabId==='tab-protips' ? 'Help' : 'Display';
+            updateDrawerNav();
         }
-
-        function toggleCloak() { document.body.classList.toggle('cloaked'); }
-        function restoreUI() { document.body.classList.remove('cloaked'); }
-        
-        function toggleModal(modalId) { 
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                modal.classList.toggle('active');
-
+        function updateDrawerNav(){
+            const open=!document.getElementById('maker-panel').classList.contains('drawer-closed');
+            [['nav-atmos', atmosphereTabs.includes(currentDrawerTab)],['nav-timer',currentDrawerTab==='tab-pomodoro'],['nav-display',['tab-display','tab-protips'].includes(currentDrawerTab)]].forEach(([id,match])=>{
+                const b=document.getElementById(id);b.setAttribute('aria-expanded',String(open&&match));b.classList.toggle('selected',open&&match);
+            });
+        }
+        function openDrawerSection(tab){
+            const target=tab==='atmosphere'?lastAtmosTab:tab;
+            const panel=document.getElementById('maker-panel');
+            const same=target===currentDrawerTab || (tab==='tab-display'&&currentDrawerTab==='tab-protips');
+            if(!panel.classList.contains('drawer-closed')&&same){toggleEditorCollapse(true);return;}
+            drawerTrigger=document.getElementById(tab==='atmosphere'?'nav-atmos':tab==='tab-pomodoro'?'nav-timer':'nav-display');
+            switchTab(target);toggleEditorCollapse(false);
+        }
+        function toggleCloak(){
+            if(document.body.classList.contains('cloaked')){restoreUI();return;}
+            toggleEditorCollapse(true,false);
+            document.body.classList.add('cloaked');
+            document.getElementById('ui-wrapper').inert=true;
+        }
+        function restoreUI(){
+            if(document.body.classList.contains('cloaked')){
+                document.body.classList.remove('cloaked');
+                document.getElementById('ui-wrapper').inert=false;
+            } else if(!document.getElementById('maker-panel').classList.contains('drawer-closed')){
+                toggleEditorCollapse(true,false);
             }
         }
-        
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(e => console.log(e));
-            } else {
-                document.exitFullscreen().catch(e => console.log(e));
-            }
-            const castModal = document.getElementById('cast-modal');
-            if (castModal) castModal.classList.remove('active');
+        function openJournal(){
+            toggleEditorCollapse(true,false);
+            toggleModal('scratchpad-modal');
         }
+        function toggleModal(modalId){
+            const modal=document.getElementById(modalId); if(!modal)return;
+            const active=modal.classList.toggle('active');
+            if(modalId==='scratchpad-modal'){
+                document.getElementById('nav-journal').classList.toggle('selected',active);
+                document.getElementById('nav-journal').setAttribute('aria-expanded',String(active));
+                if(!active)document.getElementById('nav-journal').focus();
+            }
+        }
+        function toggleFullscreen(){
+            if(document.fullscreenElement){
+                document.exitFullscreen?.().catch(()=>somniaAlert('Full screen','Use your browser to exit full screen.'));
+            }else if(document.documentElement.requestFullscreen){
+                document.documentElement.requestFullscreen().catch(()=>somniaAlert('Full screen unavailable','Try your browser’s full screen option.'));
+            }else somniaAlert('Full screen unavailable','Try your browser’s full screen option.');
+        }
+        function setWidgetVisibility(which,visible){
+            const card=document.getElementById(which+'-card');
+            const control=document.getElementById('show-'+which);
+            if(card)card.hidden=!visible;
+            if(control)control.checked=visible;
+            try{localStorage.setItem('somnia_show_'+which,visible?'1':'0');}catch(e){}
+        }
+        document.addEventListener('fullscreenchange',()=>{
+            const button=document.getElementById('fullscreen-control');
+            if(button)button.textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+        });
 
         function updateVar(name, val) { document.documentElement.style.setProperty(name, val); }
 
@@ -3480,7 +3540,7 @@
 
             const btn = document.getElementById('save-btn');
             btn.innerText = "✓ SAVED!";
-            setTimeout(() => { btn.innerText = "💖 Save This Vibe to Vault"; }, 2000);
+            setTimeout(() => { btn.innerText = "Save current atmosphere"; }, 2000);
 
             const state = {
                 name: presetName,
@@ -3842,6 +3902,7 @@
         // === 7.5 POMODORO TIMER ===
         let pomoSeconds = 25 * 60;
         let pomoInterval = null;
+        let pomoDeadline = null;
 
         function formatPomoTime(s) {
             let m = Math.floor(s / 60);
@@ -3852,7 +3913,14 @@
         function updatePomoDisplay() {
             const display = document.getElementById('pomo-display');
             if(!display) return;
-            display.innerText = formatPomoTime(pomoSeconds);
+            const value = formatPomoTime(pomoSeconds);
+            display.innerText = value;
+            const active = pomoDeadline !== null;
+            const chip = document.getElementById('timer-chip');
+            const journal = document.getElementById('journal-timer');
+            if(chip){chip.hidden=!active;chip.textContent=value;}
+            if(journal){journal.hidden=!active&&pomoSeconds!==0;journal.textContent=pomoSeconds===0?'Focus period complete':'Focus · '+value;}
+
             if (pomoSeconds === 0) {
                 display.classList.add('pomo-flash');
             } else {
@@ -3885,31 +3953,36 @@
                 } catch(e) {}
             });
 
-            if (typeof somniaAlert === 'function') {
-                somniaAlert('The Tower Chimes', 'The candle-round is complete. Step back through the margin when you are ready.');
-            }
+            const banner=document.getElementById('timer-banner');
+            if(banner){banner.textContent='Focus period complete';banner.hidden=false;}
         }
 
-        function startPomodoro() {
-            if (pomoInterval) return;
-            pomoInterval = setInterval(() => {
-                if (pomoSeconds > 0) {
-                    pomoSeconds--;
-                    updatePomoDisplay();
-                    if(pomoSeconds === 0) {
-                        playTimerChime();
-                    }
-                } else {
-                    clearInterval(pomoInterval);
-                    pomoInterval = null;
-                }
-            }, 1000);
+        function tickFocusTimer(){
+            if(pomoDeadline===null)return;
+            pomoSeconds=Math.max(0,Math.ceil((pomoDeadline-Date.now())/1000));
+            if(pomoSeconds===0){
+                clearInterval(pomoInterval);pomoInterval=null;pomoDeadline=null;
+                updatePomoDisplay();
+                try{playTimerChime();}catch(e){}
+                const banner=document.getElementById('timer-banner');
+                if(banner){banner.textContent='Focus period complete';banner.hidden=false;}
+            }else updatePomoDisplay();
         }
-
-        function pausePomodoro() {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
+        function startPomodoro(){
+            if(pomoDeadline!==null || pomoSeconds<=0)return;
+            document.getElementById('timer-banner').hidden=true;
+            try{initAudioContext();}catch(e){}
+            pomoDeadline=Date.now()+pomoSeconds*1000;
+            pomoInterval=setInterval(tickFocusTimer,250);
+            updatePomoDisplay();
         }
+        function pausePomodoro(){
+            if(pomoDeadline!==null)pomoSeconds=Math.max(0,Math.ceil((pomoDeadline-Date.now())/1000));
+            clearInterval(pomoInterval);pomoInterval=null;pomoDeadline=null;
+            document.getElementById('timer-banner').hidden=true;
+            updatePomoDisplay();
+        }
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickFocusTimer();});
 
         function resetPomodoro() {
             pausePomodoro();
@@ -4503,41 +4576,103 @@ window.addEventListener('DOMContentLoaded', function () {
     
     <script>
 
-        // --- SCRIPTORIUM ALIGNMENT V2: REAL COLLAPSIBLE EDITOR ---
-        function toggleEditorCollapse(forceState) {
-            const panel = document.getElementById('maker-panel');
-            const toggle = document.getElementById('editor-collapse-toggle');
-            if (!panel || !toggle) return;
-
-            const shouldCollapse = typeof forceState === 'boolean'
-                ? forceState
-                : !panel.classList.contains('editor-collapsed');
-
-            panel.classList.toggle('editor-collapsed', shouldCollapse);
-            toggle.setAttribute('aria-expanded', String(!shouldCollapse));
-            toggle.textContent = shouldCollapse ? 'Open Editor ▾' : 'Fold Editor ▴';
-
-            try {
-                localStorage.setItem('somniascribes_editor_collapsed', shouldCollapse ? '1' : '0');
-            } catch (e) {}
+        function toggleEditorCollapse(forceState, returnFocus=true) {
+            const panel=document.getElementById('maker-panel');
+            const closed=typeof forceState==='boolean'?forceState:!panel.classList.contains('drawer-closed');
+            panel.classList.toggle('drawer-closed',closed);
+            panel.setAttribute('aria-hidden',String(closed));
+            panel.inert=closed;
+            document.body.classList.toggle('drawer-open',!closed);
+            updateDrawerNav();
+            if(closed && returnFocus && drawerTrigger && !document.body.classList.contains('cloaked'))drawerTrigger.focus();
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                toggleEditorCollapse(true);
-            } catch (e) {}
+        document.addEventListener('DOMContentLoaded',()=>{
+            toggleEditorCollapse(true,false);
+            for(const name of ['clock','weather']){
+                let visible=true;try{visible=localStorage.getItem('somnia_show_'+name)!=='0';}catch(e){}
+                setWidgetVisibility(name,visible);
+            }
         });
-
+        document.addEventListener('keydown',event=>{
+            if(event.key!=='Escape')return;
+            if(document.body.classList.contains('cloaked')){restoreUI();return;}
+            if(document.getElementById('somnia-dialog').classList.contains('active'))return;
+            if(document.getElementById('lightbox-modal').classList.contains('active')){toggleModal('lightbox-modal');return;}
+            if(document.getElementById('scratchpad-modal').classList.contains('active')){toggleModal('scratchpad-modal');return;}
+            toggleEditorCollapse(true);
+        });
     </script>
-
-<script>
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && document.body.classList.contains('cloaked')) restoreUI();
-});
-</script>
-<style>
-#maker-panel.editor-collapsed .tab-bar { display:none !important; }
-#maker-panel.editor-collapsed { min-height:0 !important; }
-</style>
+    <style>
+/* BLOCK 02 — independent responsive interface layer */
+:root { --drawer-top: 109px; --nav-gap: 14px; }
+#ui-wrapper { position:fixed; inset:0; height:100dvh; width:100%; display:block; overflow:hidden; padding:0; pointer-events:none; }
+#ui-wrapper [hidden] { display:none !important; }
+body.cloaked #ui-wrapper { opacity:0; visibility:hidden; pointer-events:none!important; }
+#top-nav { position:fixed!important; inset:16px auto auto 16px!important; width:min(510px,calc(100vw - 32px))!important; height:auto; padding:0!important; display:flex!important; flex-direction:column; align-items:stretch!important; gap:8px!important; justify-content:flex-start!important; pointer-events:auto; }
+.brand-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 2px; }
+#top-nav .nav-logo { position:static!important; font:500 24px/1.1 Georgia,serif!important; color:#f8f1e6; letter-spacing:.02em; text-transform:none; margin:0!important; text-shadow:0 2px 12px #000; }
+.primary-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; background:rgba(14,15,17,.87); border:1px solid rgba(229,215,193,.17); border-radius:12px; padding:4px; box-shadow:0 8px 30px #0004; }
+#top-nav .artifact-btn { font:500 13px/1.2 system-ui,sans-serif!important; letter-spacing:0; text-transform:none; border:1px solid transparent; border-radius:8px; min-height:40px; padding:8px 7px!important; color:#efe8dd; background:transparent; box-shadow:none; backdrop-filter:none; transform:none; white-space:normal; }
+#top-nav .artifact-btn:hover,#top-nav .artifact-btn.selected { background:#ffffff14; border-color:#ffffff1f; color:#fff; box-shadow:none; transform:none; }
+#top-nav .ambience-button { background:rgba(14,15,17,.84); border-color:#ffffff2b; padding:8px 12px!important; min-height:34px; }
+#nav-timer { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:3px; }
+#timer-chip {font-size:11px;color:#e6c795;font-variant-numeric:tabular-nums;}
+#timer-banner {background:#191918dd;border:1px solid #ffffff30;padding:6px 10px;border-radius:8px;font:13px system-ui;color:#efe8dd;align-self:flex-start;}
+#maker-panel { position:fixed!important; inset:var(--drawer-top) auto 16px 16px!important; margin:0!important; width:min(386px,calc(100vw - 32px))!important; max-width:none!important; height:auto!important; max-height:none!important; min-height:0!important; display:flex!important; flex-direction:column; overflow:hidden!important; pointer-events:auto; color:#efe8dd; background:#15171aee!important; border:1px solid #ffffff24!important; border-radius:14px!important; box-shadow:0 16px 46px #0005!important; backdrop-filter:blur(8px); transform:translateX(0); opacity:1; visibility:visible; transition:transform 240ms ease,opacity 200ms ease,visibility 240ms; }
+#maker-panel.drawer-closed { transform:translateX(calc(-100% - 24px)); opacity:0; visibility:hidden; pointer-events:none; }
+.drawer-header { flex:none; display:flex; align-items:center; justify-content:space-between; padding:12px 16px 8px; gap:12px; }
+.drawer-header h2 { font:normal 22px Georgia,serif; color:#f8f1e6; margin:0; }
+.drawer-close {border:1px solid #ffffff25; border-radius:8px; background:#ffffff0a; color:#f4eee4; font:24px/1 system-ui; width:36px;height:36px; flex:none; cursor:pointer;}
+.drawer-close:hover {background:#ffffff1c;}
+#maker-panel #atmos-tabs { flex:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; background:transparent; border:0; border-bottom:1px solid #ffffff17; padding:4px 12px 10px; }
+#maker-panel .tab-btn { min-width:0; padding:9px 4px; border:1px solid transparent; border-radius:7px; font:500 12px system-ui,sans-serif; letter-spacing:0; text-transform:none; color:#c8c3bb; }
+#maker-panel .tab-btn.active { color:#f9e5c5; background:#ffffff10; border-color:#ffffff22; }
+#maker-panel .tab-content { flex:1; min-height:0; padding:16px; gap:13px; overflow:auto; overscroll-behavior:contain; }
+#maker-panel .section-title { color:#e9decf; font:500 13px system-ui,sans-serif; letter-spacing:0; text-transform:none; margin:0 0 4px; }
+#maker-panel .toy-btn,#maker-panel .upload-zone { border-radius:8px!important; letter-spacing:0!important; text-transform:none!important; font:500 12px system-ui,sans-serif!important; padding:10px!important; min-height:35px; box-shadow:none!important; }
+#maker-panel .toy-btn:hover { transform:none; }
+#maker-panel .btn-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#maker-panel .ctrl-row { padding:9px 10px; border-radius:8px; background:#ffffff07; }
+#maker-panel .ctrl-row label { font:12px system-ui,sans-serif; letter-spacing:0; text-transform:none; flex:0 0 92px; }
+#maker-panel .mixer-card {border-radius:8px; padding:9px 10px;}
+#maker-panel .mixer-btn {font:13px system-ui,sans-serif; min-width:0; overflow:hidden; text-overflow:ellipsis;}
+#maker-panel .mixer-slider {flex:0 1 85px; min-width:35px;}
+#maker-panel .scriptorium-preset-gallery {display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+#maker-panel .scriptorium-preset-card {padding:0!important; min-height:0!important; overflow:hidden; background:#101113; text-align:left;}
+#maker-panel .scriptorium-preset-card img {width:100%;height:95px;object-fit:cover;display:block;}
+#maker-panel .preset-card-label {display:block; padding:8px; font:12px system-ui,sans-serif; letter-spacing:0;}
+#maker-panel .pomo-display {font:400 54px/1.2 Georgia,serif!important; text-shadow:none; color:#f2dfbb; font-variant-numeric:tabular-nums;}
+.display-actions {display:grid; grid-template-columns:1fr 1fr;gap:8px;}
+.display-setting {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:7px 10px;background:#ffffff08;border-radius:8px;font:13px system-ui;color:#eee8dd;}
+.display-setting input {accent-color:#ceb78e;width:18px;height:18px;}
+.display-note {font:13px/1.55 system-ui,sans-serif; color:#c9c4bc; margin:0;}
+#ui-wrapper .widget-dock {position:fixed!important; inset:16px 16px auto auto!important; display:flex!important; flex-direction:column!important; align-items:stretch; width:146px!important; gap:6px!important; margin:0!important; padding:0!important; pointer-events:auto; transform:none!important; }
+#ui-wrapper .gorgeous-widget { min-height:0!important; width:100%!important; padding:9px 11px!important; background:#111216dc!important; border:1px solid #ffffff20!important; color:#ede7db!important; border-radius:10px!important; text-align:left!important; box-shadow:none!important; backdrop-filter:none!important; }
+#ui-wrapper .gorgeous-widget::before {display:none!important;}
+#ui-wrapper .gorgeous-widget .time-display,#ui-wrapper .gorgeous-widget .weather-display {font:500 18px/1.1 Georgia,serif!important; text-shadow:none!important; margin:0!important; color:#f7e9d0!important;}
+#ui-wrapper .gorgeous-widget .date-display,#ui-wrapper .gorgeous-widget .weather-desc,#ui-wrapper .gorgeous-widget .weather-subnote {font:11px/1.2 system-ui,sans-serif!important; letter-spacing:0!important; color:#e0d9cd!important; margin:5px 0 0!important; text-transform:none!important;}
+#ui-wrapper #weather-card {cursor:pointer;}
+#weather-card span {display:block;}
+.journal-top-actions {display:flex;align-items:center;gap:8px;min-width:0;}
+.journal-top-actions #search-annals {min-width:0;}
+.journal-timer {font:12px system-ui,sans-serif;color:var(--accent);margin:6px 0 0;}
+.journal-timer[hidden] {display:none!important;}
+#scratchpad-modal .vault-header {flex-wrap:wrap;gap:10px;}
+#scratchpad-modal .journal-bubble {max-width:calc(100vw - 24px);}
+#ui-wrapper :focus-visible,.drawer-close:focus-visible {outline:2px solid #e9c68c;outline-offset:2px;}
+@media(max-width:720px){
+ :root {--drawer-top:112px;}
+ #top-nav {inset:10px 10px auto 10px!important;width:auto!important;}
+ #top-nav .nav-logo {font-size:21px!important;}
+ #top-nav .primary-nav .artifact-btn {font-size:12px!important;padding:6px 3px!important;overflow-wrap:anywhere;}
+ #ui-wrapper .widget-dock {inset:auto 10px 10px auto!important; width:132px!important;}
+ #maker-panel {inset:var(--drawer-top) auto 10px 10px!important; width:min(386px,calc(100vw - 20px))!important;}
+ body.drawer-open #ui-wrapper .widget-dock {visibility:hidden;pointer-events:none;}
+ #scratchpad-modal {padding:8px!important;}
+ #scratchpad-modal .journal-bubble {max-height:calc(100dvh - 16px);overflow-y:auto;}
+}
+@media(max-height:500px){:root{--drawer-top:100px;}#maker-panel{bottom:6px!important;}}
+@media(prefers-reduced-motion:reduce){#maker-panel,#ui-wrapper{transition:none!important;}}
+    </style>
 </body>
 </html>
