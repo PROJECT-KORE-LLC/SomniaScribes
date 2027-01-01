@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="scriptorium-build" content="standalone-interface-block-2-glass">
+    <meta name="scriptorium-build" content="standalone-pwa-block-05">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A personal writing sanctuary with customizable ambience and a local journal.">
-    <meta name="theme-color" content="#020204">
-    <meta name="somniascribes-build" content="standalone-interface-block-2-glass">
+    <meta name="theme-color" content="#08060b">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icon1.0-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon1.0-180.png">
+    <meta name="apple-mobile-web-app-title" content="Scribes">
+    <meta name="somniascribes-build" content="standalone-pwa-block-05">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>SomniaScribes | The Scriptorium</title>
@@ -3048,22 +3052,34 @@
                 <h4 class="section-title">Widgets</h4>
                 <label class="display-setting"><span>Clock and date</span><input type="checkbox" id="show-clock" checked onchange="setWidgetVisibility('clock',this.checked)"></label>
                 <label class="display-setting"><span>Local weather</span><input type="checkbox" id="show-weather" checked onchange="setWidgetVisibility('weather',this.checked)"></label>
+                <h4 class="section-title">Install &amp; offline</h4>
+                <div class="pwa-card">
+                    <img src="icon1.0-192.png" alt="" class="pwa-app-icon" width="52" height="52">
+                    <div class="pwa-app-info"><strong>SomniaScribes</strong><p id="pwa-install-status" class="display-note">Checking installation…</p></div>
+                </div>
+                <button type="button" id="pwa-install" class="toy-btn" onclick="installScribes()">Install app</button>
+                <button type="button" id="pwa-offline" class="toy-btn" onclick="saveScribesOffline()" disabled>Save offline library</button>
+                <p id="pwa-offline-status" class="display-note" role="status">Preparing offline service…</p>
+                <p class="display-note">Optional download: about 38 MB. Export your journal regularly; offline storage is not a backup.</p>
+                <button type="button" class="toy-btn" onclick="checkScribesUpdate()">Check for updates</button>
+                <button type="button" id="pwa-apply-update" class="toy-btn" onclick="applyScribesUpdate()" hidden>Apply update</button>
+                <p id="pwa-update-status" class="display-note" role="status"></p>
                 <h4 class="section-title">Cast to a TV</h4>
-                <p class="display-note">In a compatible desktop browser, open its menu and choose Cast. Select your TV or streaming device and cast this tab. Then cloak the controls for a clean scene. Keep the source device awake.</p>
+                <p class="display-note">For TV casting, open Scribes in a regular Chrome browser tab, choose Cast from its menu and select your TV. Cloak the controls for a clean scene. Keep the source device awake.</p>
                 <button class="toy-btn" onclick="switchTab('tab-protips')">Help</button>
             </div>
 
             <div id="tab-protips" class="tab-content">
                 <button class="toy-btn" onclick="switchTab('tab-display')">Back to display</button>
                 <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.65;padding-left:20px">
-                    <li><strong>Journal:</strong> Open Journal to write and attach images. Export regularly; clearing browser data can erase entries. The current export contains text and attachment references, not a complete image backup.</li>
+                    <li><strong>Journal:</strong> Open Journal to write and attach images. Export regularly; clearing browser data can erase entries. The current export includes saved text and retrievable image attachments. Keep a copy outside the browser.</li>
                     <li><strong>Ambience:</strong> Open Audio to mix sounds and stop playback. Select a preset, upload a Canvas or adjust Effects to personalize the room.</li>
                     <li><strong>Timer:</strong> Set a focus period in Timer. The countdown continues while the journal is open.</li>
                     <li><strong>Display:</strong> Display contains Full screen and Cloak controls. Cloak hides controls; click the scene or press Escape to restore them.</li>
                     <li><strong>TV:</strong> If your browser and TV support casting, use the browser menu to cast this tab. Keep the source device awake.</li>
                     <li><strong>Weather:</strong> Tap the weather card to request local weather. Location is sent to Open-Meteo only when requested.</li>
                 </ul>
-                <p>Offline installation and complete backups are not yet verified.</p>
+                <p>The opening room and app shell are cached after offline setup. Save the offline library from Display to download the rest. Weather and TV casting may need an internet or network connection.</p>
             </div>
                 </div>
             </div>
@@ -4938,5 +4954,137 @@ body.low-gpu #glow-layer {filter:none!important}
 @media(prefers-reduced-motion:reduce){#glow-layer{animation:none!important;transition:none!important}#particleCanvas{visibility:hidden!important}#bg-anchor{transition:none!important}}
 
 </style>
+<style>
+/* Block 05 — install card in the existing Display drawer. */
+#maker-panel .pwa-card {display:flex;align-items:center;gap:11px;min-width:0;padding:8px 0}
+#maker-panel .pwa-app-icon {display:block;object-fit:cover;border-radius:12px;border:1px solid var(--frame-line);box-shadow:0 5px 13px #0005;flex:none}
+#maker-panel .pwa-app-info {min-width:0;flex:1}
+#maker-panel .pwa-app-info strong {font:normal 17px/1.2 'Times New Roman',Georgia,serif;color:var(--frame-gold)}
+#maker-panel .pwa-app-info .display-note {font:12px/1.35 Georgia,serif;margin-top:3px}
+#maker-panel #pwa-update-status:empty {display:none}
+#maker-panel .toy-btn:disabled {opacity:.55;cursor:default}
+</style>
+<script>
+/* BLOCK 05 — app installation and optional offline library, no forced reloads. */
+(function(){
+  let registration=null,installPrompt=null,packBusy=false,applyRequested=false,installedThisSession=false;
+  const byId=id=>document.getElementById(id);
+  const say=(id,text)=>{const el=byId(id);if(el)el.textContent=text;};
+  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||installedThisSession;
+  function updateInstallUI(){
+    const button=byId('pwa-install');if(!button)return;
+    button.hidden=standalone();
+    say('pwa-install-status',standalone()?'Installed app':installPrompt?'Ready to install':'Install from your browser menu if the prompt is unavailable.');
+  }
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;updateInstallUI();});
+  window.addEventListener('appinstalled',()=>{installedThisSession=true;installPrompt=null;updateInstallUI();});
+  window.installScribes=async function(){
+    if(standalone())return;
+    if(installPrompt){
+      const prompt=installPrompt;installPrompt=null;
+      try{
+        await prompt.prompt();
+        const choice=await prompt.userChoice;
+        if(choice&&choice.outcome==='accepted')say('pwa-install-status','Installation requested.');
+        else say('pwa-install-status','Installation cancelled. You can use your browser menu.');
+      }catch(e){say('pwa-install-status','Use your browser menu to install Scribes.');}
+      return;
+    }
+    if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){
+      await somniaAlert('Install SomniaScribes','Open this page in Safari, tap Share, then Add to Home Screen. Open the new icon to launch Scribes.');
+    }else{
+      await somniaAlert('Install SomniaScribes','In Chrome or Edge, use the install icon in the address bar if shown, or open the browser menu and look for Install app / Add to Home screen. On an installed app, open Scribes in a regular browser tab if you want to cast.');
+    }
+  };
+  function setPackBusy(value){packBusy=value;const button=byId('pwa-offline');if(button)button.disabled=value||!registration?.active;}
+  function showPackStatus(data){
+    const count=Number(data.count)||0,total=Number(data.total)||30;
+    const button=byId('pwa-offline');
+    if(button)button.textContent=count===total?'Refresh offline library':'Save offline library';
+    if(count===total)say('pwa-offline-status',data.failed?'All scenes and sounds are saved. Some files could not be refreshed.':'Offline library ready — '+total+' of '+total+' assets saved.');
+    else say('pwa-offline-status',count+' of '+total+' scene and sound files saved. '+(data.failed?'Some downloads failed; retry when connected.':'Download the rest before going offline.'));
+  }
+  function packMessage(type){
+    if(!registration?.active)return;
+    const channel=new MessageChannel();
+    let timeout=null,finished=false;
+    const end=()=>{if(finished)return;finished=true;clearTimeout(timeout);channel.port1.close();if(type==='DOWNLOAD_PACK')setPackBusy(false);};
+    function arm(ms){
+      clearTimeout(timeout);
+      timeout=setTimeout(()=>{end();say('pwa-offline-status',type==='DOWNLOAD_PACK'?'Download progress interrupted. Check again when connected; completed files are retained.':'Offline setup is still starting. Reload after the app update is ready.');},ms);
+    }
+    channel.port1.onmessage=event=>{
+      const data=event.data||{};
+      if(data.type==='PACK_PROGRESS'){
+        say('pwa-offline-status','Saving library: '+data.checked+' / '+data.total+(data.failed?' · '+data.failed+' failed':''));
+        arm(60000);return;
+      }
+      if(data.type==='PACK_BUSY'){say('pwa-offline-status','A download is already in progress…');arm(15*60000);return;}
+      if(data.type==='PACK_STATUS'||data.type==='PACK_DONE'){showPackStatus(data);end();}
+      else if(data.type==='PACK_ERROR'){say('pwa-offline-status','Unable to save the library. Existing files and journal data are unchanged.');end();}
+    };
+    arm(type==='DOWNLOAD_PACK'?60000:10000);
+    try{registration.active.postMessage({type},[channel.port2]);}catch(e){end();say('pwa-offline-status','Offline service is unavailable. Refresh the page to retry.');}
+  }
+  window.saveScribesOffline=async function(){
+    if(packBusy||!registration?.active)return;
+    if(navigator.onLine===false){say('pwa-offline-status','Connect to the internet to download or refresh the offline files.');return;}
+    setPackBusy(true);say('pwa-offline-status','Preparing offline library…');
+    // This is a best-effort request. The browser may decline or evict cache data later.
+    if(navigator.storage?.persist){try{navigator.storage.persist().catch(()=>{});}catch(e){}}
+    packMessage('DOWNLOAD_PACK');
+  };
+  function updateReady(){
+    const apply=byId('pwa-apply-update');
+    if(apply)apply.hidden=!registration?.waiting;
+    if(registration?.waiting)say('pwa-update-status','An update is ready. Save your writing before applying it.');
+  }
+  function watchUpdate(worker){
+    if(!worker)return;
+    worker.addEventListener('statechange',()=>{
+      if(worker.state==='installed')updateReady();
+      if(worker.state==='activated'){setPackBusy(packBusy);if(!packBusy)packMessage('PACK_STATUS');updateReady();}
+      if(worker.state==='redundant'&&!registration?.active)say('pwa-offline-status','Offline setup did not finish. Check the files and reload.');
+    });
+  }
+  window.checkScribesUpdate=async function(){
+    if(!registration){say('pwa-update-status','Offline service has not started yet.');return;}
+    try{
+      say('pwa-update-status','Checking for updates…');await registration.update();updateReady();
+      if(!registration.waiting)say('pwa-update-status',registration.installing?'An update is downloading…':'Service worker checked. Reload normally for the latest online page.');
+    }catch(e){say('pwa-update-status','Could not check updates. Connect to the internet and try again.');}
+  };
+  window.applyScribesUpdate=async function(){
+    if(!registration?.waiting||applyRequested)return;
+    if(typeof journalBusy!=='undefined'&&journalBusy){await somniaAlert('Wait a moment','Finish saving or importing your journal before updating.');return;}
+    if(typeof journalDirty!=='undefined'&&journalDirty){await somniaAlert('Save your page first','Your journal has unsaved changes. Save or discard them before applying an update.');return;}
+    if(packBusy){await somniaAlert('Download in progress','Wait for the offline download to finish before updating.');return;}
+    const confirmed=await somniaConfirm('Apply update?','Scribes will reload. Current sounds, casting and running timers may stop; saved journal entries and personalization stay on this device.');
+    if(!confirmed)return;
+    if(typeof journalDirty!=='undefined'&&(journalDirty||journalBusy))return;
+    applyRequested=true;say('pwa-update-status','Applying update…');
+    try{registration.waiting.postMessage({type:'SKIP_WAITING'});}
+    catch(e){applyRequested=false;say('pwa-update-status','Update not applied. Try again later.');}
+  };
+  async function setup(){
+    updateInstallUI();
+    if(!('serviceWorker' in navigator)||!window.isSecureContext){say('pwa-offline-status','Offline installation needs a supported browser on HTTPS or localhost.');return;}
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(applyRequested){applyRequested=false;location.reload();return;}
+      // Initial install can claim the page without interrupting a draft.
+      setPackBusy(packBusy);updateReady();if(!packBusy)packMessage('PACK_STATUS');
+    });
+    try{
+      registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+      registration.addEventListener('updatefound',()=>watchUpdate(registration.installing));watchUpdate(registration.installing);
+      updateReady();setPackBusy(false);
+      if(registration.active)packMessage('PACK_STATUS');
+      else say('pwa-offline-status','Setting up the offline app shell…');
+    }catch(e){say('pwa-offline-status','Offline setup failed. Scribes still works online; try reloading.');}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+
+</script>
 </body>
 </html>
