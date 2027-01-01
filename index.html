@@ -2,56 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="scriptorium-build" content="scriptorium-v18-catch-nib-feed-polish">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="SOMNIASCRIBES // A private, offline-first digital workshop and journal.">
+    <meta name="scriptorium-build" content="standalone-cleanup-block-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A personal writing sanctuary with customizable ambience and a local journal.">
     <meta name="theme-color" content="#020204">
-    <meta name="somniascribes-build" content="scriptorium-alignment-v15-soft-scrollbars">
+    <meta name="somniascribes-build" content="standalone-cleanup-block-1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>THE SCRIPTORIUM // CATCH NIB + FEED POLISH</title>
+    <title>SomniaScribes | The Scriptorium</title>
 <!-- SOMNIASCRIBES SCRIPTORIUM ALIGNMENT V1 / INDEX-ONLY SAFE -->
     <!-- SOMNIASCRIBES BUILT-IN AUDIO LIBRARY PREFETCH -->
-    <link rel="prefetch" href="binarymusicbox.mp3" as="audio">
-    <link rel="prefetch" href="cat.mp3" as="audio">
-    <link rel="prefetch" href="clock.mp3" as="audio">
-    <link rel="prefetch" href="crickets.mp3" as="audio">
-    <link rel="prefetch" href="darkmusic1.mp3" as="audio">
-    <link rel="prefetch" href="fire.mp3" as="audio">
-    <link rel="prefetch" href="frogs.mp3" as="audio">
-    <link rel="prefetch" href="musicbox1.mp3" as="audio">
-    <link rel="prefetch" href="musicbox2.mp3" as="audio">
-    <link rel="prefetch" href="musicbox3.mp3" as="audio">
-    <link rel="prefetch" href="owls.mp3" as="audio">
-    <link rel="prefetch" href="rain.mp3" as="audio">
-    <link rel="prefetch" href="raven.mp3" as="audio">
-    <link rel="prefetch" href="simmeringpot.mp3" as="audio">
-    <link rel="prefetch" href="teacup.mp3" as="audio">
-    <link rel="prefetch" href="thunder.mp3" as="audio">
-    <link rel="prefetch" href="waves.mp3" as="audio">
-    <link rel="prefetch" href="windchimes.mp3" as="audio">
-    <link rel="prefetch" href="winterwind.mp3" as="audio">
-    <link rel="prefetch" href="xmasmusicbox1.mp3" as="audio">
-    <link rel="prefetch" href="xmasmusicbox2.mp3" as="audio">
-    <link rel="prefetch" href="xmasmusicbox3.mp3" as="audio">
-    <link rel="prefetch" href="catchnib.png" as="image">
-    <link rel="prefetch" href="feednib.png" as="image">
 
     <!-- SOMNIASCRIBES PRESET IMAGE PREFETCH -->
-    <link rel="prefetch" href="rainywindow.png" as="image">
-    <link rel="prefetch" href="candledesk.png" as="image">
-    <link rel="prefetch" href="midnightpages.png" as="image">
-    <link rel="prefetch" href="forestmargins.png" as="image">
-    <link rel="prefetch" href="blanketfort.png" as="image">
-    <link rel="prefetch" href="inkandthunder.png" as="image">
-    <link rel="prefetch" href="gentlestatic.png" as="image">
-    <link rel="prefetch" href="moonlitarchive.png" as="image">
 
     <!-- NIB REACTION SPRITE PREFETCH -->
-    <link rel="prefetch" href="nib_candle_mouse.png" as="image">
-    <link rel="prefetch" href="nib_reaction_cozy.png" as="image">
-    <link rel="prefetch" href="nib_reaction_startled.png" as="image">
-    <link rel="prefetch" href="nib_reaction_curious.png" as="image">
 
     <style>
         /* ============================================================
@@ -2892,20 +2856,7 @@
 
     </style>
 </head>
-<body id="os-body" class="booting" onclick="restoreUI()">
-
-    <div id="boot-screen">
-        <div class="kore-orb"></div>
-        <div class="boot-content">
-            <h1 class="boot-title">THE SCRIPTORIUM</h1>
-            <p class="boot-disclaimer">
-                A quiet writing chamber for thoughts, memories, fragments, dreams, and unfinished things.<br><br>
-                No pressure to organize. No pressure to explain. Just put the words somewhere safe.<br><br>
-                This is a soft, offline-first corner for your brain. Everything you make stays here on your device until you choose to export it.
-            </p>
-            <button class="artifact-btn" style="padding: 16px 45px; font-size: 1rem; border-color: var(--accent); border-radius: 50px;" onclick="startEngine()">ENTER THE SCRIPTORIUM</button>
-        </div>
-    </div>
+<body id="os-body" onclick="restoreUI()">
 
     <div id="somnia-dialog" class="modal-overlay">
         <div class="cast-box">
@@ -2929,7 +2880,6 @@
 
     <div id="ui-wrapper">
         <div class="nav-logo">THE SCRIPTORIUM</div>
-        <div id="xp-display" class="xp-display" aria-label="Ink XP">INK XP // 0</div>
         
         <div id="top-nav" onclick="event.stopPropagation()">
             <div class="scribe-signal-row" aria-label="Time and weather">
@@ -2946,7 +2896,7 @@
             <button class="artifact-btn" onclick="toggleFullscreen()">Full Screen</button>
             <button class="artifact-btn" onclick="toggleCloak()">Cloak UI</button>
             <button class="artifact-btn" onclick="toggleModal('scratchpad-modal')">Journal</button>
-            <button class="artifact-btn" onclick="returnToCity(event)">Return to City</button>
+            <button class="artifact-btn" id="ambience-toggle" onclick="toggleDefaultAmbience()" aria-pressed="false">Play ambience</button>
         </div>
 
         <div class="widget-dock" onclick="event.stopPropagation()" aria-label="The Scriptorium time and weather widgets">
@@ -2961,16 +2911,16 @@
             </div>
         </div>
 
-        <main id="maker-panel" onclick="event.stopPropagation()">
+        <main id="maker-panel" class="editor-collapsed" onclick="event.stopPropagation()">
             <div class="tab-bar">
                 <button class="tab-btn active" onclick="switchTab('tab-audio', this)">Audio</button>
                 <button class="tab-btn" onclick="switchTab('tab-canvas', this)">Canvas</button>
                 <button class="tab-btn" onclick="switchTab('tab-atmos', this)">Atmos</button>
                 <button class="tab-btn" onclick="switchTab('tab-pomodoro', this)">Timer</button>
                 <button class="tab-btn" onclick="switchTab('tab-vault', this)">Vault</button>
-                <button class="tab-btn" onclick="switchTab('tab-protips', this)">Pro Tips</button>
+                <button class="tab-btn" onclick="switchTab('tab-protips', this)">Help</button>
             </div>
-                <button id="editor-collapse-toggle" class="editor-collapse-toggle" type="button" aria-expanded="true" onclick="toggleEditorCollapse()">Fold Editor ▴</button>
+                <button id="editor-collapse-toggle" class="editor-collapse-toggle" type="button" aria-expanded="false" onclick="toggleEditorCollapse()">Open Editor ▾</button>
 
             <div id="tab-audio" class="tab-content active">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
@@ -3048,43 +2998,37 @@
                 <h4 class="section-title" style="margin-top: 12px;">Scriptorium Presets</h4>
                 <div class="scriptorium-preset-gallery" id="scriptorium-preset-gallery">
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="rainyWindow" onclick="applyScriptoriumPreset('rainyWindow')">
-                        <img src="rainywindow.png" alt="Rainy Window preset">
+                        <img loading="lazy" src="rainywindow.png" alt="Rainy Window preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Rain + Tea</span>Rainy Window</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="candleDesk" onclick="applyScriptoriumPreset('candleDesk')">
-                        <img src="candledesk.png" alt="Candle Desk preset">
+                        <img loading="lazy" src="candledesk.png" alt="Candle Desk preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Warm Study</span>Candle Desk</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="midnightPages" onclick="applyScriptoriumPreset('midnightPages')">
-                        <img src="midnightpages.png" alt="Midnight Pages preset">
+                        <img loading="lazy" src="midnightpages.png" alt="Midnight Pages preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Quiet Night</span>Midnight Pages</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="forestMargins" onclick="applyScriptoriumPreset('forestMargins')">
-                        <img src="forestmargins.png" alt="Forest Margins preset">
+                        <img loading="lazy" src="forestmargins.png" alt="Forest Margins preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Green Hush</span>Forest Margins</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="blanketFort" onclick="applyScriptoriumPreset('blanketFort')">
-                        <img src="blanketfort.png" alt="Blanket Fort preset">
+                        <img loading="lazy" src="blanketfort.png" alt="Blanket Fort preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Safe Nest</span>Blanket Fort</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="inkAndThunder" onclick="applyScriptoriumPreset('inkAndThunder')">
-                        <img src="inkandthunder.png" alt="Ink and Thunder preset">
+                        <img loading="lazy" src="inkandthunder.png" alt="Ink and Thunder preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Storm Work</span>Ink and Thunder</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="gentleStatic" onclick="applyScriptoriumPreset('gentleStatic')">
-                        <img src="gentlestatic.png" alt="Gentle Static preset">
+                        <img loading="lazy" src="gentlestatic.png" alt="Gentle Static preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Soft Signal</span>Gentle Static</span>
                     </button>
                     <button class="toy-btn scriptorium-preset-card" data-preset-key="moonlitArchive" onclick="applyScriptoriumPreset('moonlitArchive')">
-                        <img src="moonlitarchive.png" alt="Moonlit Archive preset">
+                        <img loading="lazy" src="moonlitarchive.png" alt="Moonlit Archive preset">
                         <span class="preset-card-label"><span class="preset-card-kicker">Silver Stacks</span>Moonlit Archive</span>
                     </button>
-                </div>
-
-                <h4 class="section-title" style="margin-top: 18px;">Nib Games</h4>
-                <div class="nib-games-panel" id="nib-games-panel">
-                    <button class="toy-btn nib-game-btn" onclick="openNibGame('catch')"><span>🐭</span>Catch Nib</button>
-                    <button class="toy-btn nib-game-btn" onclick="openNibGame('feed')"><span>🍓</span>Feed Nib</button>
                 </div>
 
                 <h4 class="section-title" style="margin-top: 18px;">Saved Vibes</h4>
@@ -3092,38 +3036,18 @@
             </div>
 
             <div id="tab-protips" class="tab-content">
-                <h4 class="section-title">SOMNIASCRIBES PRO TIPS</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0;">
-                    Welcome to your highly aesthetic, offline-first digital workshop. Here is how to make the most of it:
-                </p>
-                <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; padding-left: 20px;">
-                    <li><strong>The Journal:</strong> Click the "Journal" button in the top navigation. Your thoughts and attached images are stored safely and permanently inside your device. We use IndexedDB to ensure you don't hit pesky storage limits.</li>
-                    <li><strong>Pomodoro Timer:</strong> Use the "Timer" tab for candlelit focus rounds. When the round ends, the tower gives a soft chime and the timer face flashes.</li>
-                    <li><strong>Vibe Architecture:</strong> Mix and match up to 60 total aesthetic variables. Try "Gothic" + "Bats" + "Inferno" for a dark vibe, or "Library" + "Motes" + "Sepia" for deep focus!</li>
-                    <li><strong>Cloak UI:</strong> Once your vibe is set, hit "Cloak UI" to hide all menus so you can focus entirely on the atmosphere. Click anywhere on the screen to bring the menus back.</li>
-                    <li><strong>Data Safety:</strong> This app runs entirely on your device (no local!). Make sure you regularly open your Journal and click <strong>"Export Journal"</strong> to save a backup file to your computer.</li>
+                <h4 class="section-title">Help</h4>
+                <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.65;padding-left:20px">
+                    <li><strong>Journal:</strong> Open Journal to write and attach images. Export regularly; clearing browser data can erase entries. The current export contains text and attachment references, not a complete image backup.</li>
+                    <li><strong>Ambience:</strong> Press Play ambience for fire, or use the Audio tab to mix sounds. Canvas and Atmos change the view.</li>
+                    <li><strong>Timer:</strong> Set a focus period in Timer. The countdown continues while the journal is open.</li>
+                    <li><strong>Display:</strong> Full Screen expands the room. Cloak UI hides controls; click the scene or press Escape to restore them.</li>
+                    <li><strong>TV:</strong> If your browser and TV support casting, use the browser menu to cast this tab. Keep the source device awake.</li>
+                    <li><strong>Weather:</strong> Tap the weather card to request local weather. Location is sent to Open-Meteo only when requested.</li>
                 </ul>
-
-                <h4 class="section-title" style="margin-top: 15px; color: var(--primary);">🕯️ Pro Tip: The Ink Oracle</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-                    The Ink Oracle is the candlelit voice of the Scriptorium: tower hush, ink-memory, margin-magic, and Nib’s tiny patrols woven into one room presence.
-                    Open <strong>Oracle Whisper</strong>, <strong>Nib & Oracle</strong>, or <strong>Tower Lore</strong> when you want the chamber to feel awake beside you.
-                    Your pages remain in your keeping, like sealed letters on the desk.
-                </p>
-                
-                <h4 class="section-title" style="margin-top: 15px; color: var(--primary);">PWA Support</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-                    This app is PWA enabled. Install it to your device's home screen for a completely offline, local-first computing experience!
-                </p>
+                <p>Offline installation and complete backups are not yet verified.</p>
             </div>
         </main>
-    </div>
-
-    <!-- Floating Local Oracle Widget: The Ink Oracle -->
-    <div id="ink-oracle-widget" class="ink-oracle-outer" onclick="activateOracle(event)">
-        <div class="ink-oracle-inner">
-            <img src="scribe1.png" alt="Ink Oracle" class="oracle-avatar">
-        </div>
     </div>
 
     <div id="scratchpad-modal" class="modal-overlay" onclick="toggleModal('scratchpad-modal')">
@@ -3169,38 +3093,6 @@
         </div>
     </div>
 
-    <div id="oracle-modal" class="modal-overlay" onclick="toggleModal('oracle-modal')">
-        <div class="scribes-bubble" onclick="event.stopPropagation()">
-            <div class="archive-vault">
-                <div class="vault-header">
-                    <div>
-                        <h2>Ink Oracle</h2>
-                        <div style="font-size: 0.65rem; opacity: 0.7; letter-spacing: 5px; font-family: monospace; color: var(--accent);">CANDLEWARD LOREKEEPER</div>
-                    </div>
-                    <div class="oracle-local-badge" title="The Ink Oracle keeps the tower lore awake.">
-                        CANDLEWARD LORE
-                    </div>
-                </div>
-                
-                <div class="oracle-intent-row">
-                    <button class="artifact-btn" style="font-size: 0.65rem; padding: 8px 15px;" onclick="oracleQuick('reflect')">Whisper</button>
-                    <button class="artifact-btn" style="font-size: 0.65rem; padding: 8px 15px;" onclick="oracleQuick('untangle')">Nib & Oracle</button>
-                    <button class="artifact-btn" style="font-size: 0.65rem; padding: 8px 15px;" onclick="oracleQuick('story')">Tower</button>
-                    <button class="artifact-btn oracle-clear-btn" style="font-size: 0.65rem; padding: 8px 15px;" onclick="clearOracleChat()">Clear</button>
-                </div>
-
-                <div id="oracle-chat" class="oracle-chat-body">
-                    <div class="oracle-msg ai">The Ink Oracle waits beside the candle. She is the tower’s margin-voice: part old library, part rain at the glass, part Nib rustling under the desk. Tap her when the room should speak in lore.</div>
-                </div>
-
-                <div class="editor-container">
-                    <textarea id="oracle-editor" class="lore-input" rows="2" placeholder="Leave the Oracle a fragment... [ENTER to send]"></textarea>
-                    <button class="toy-btn" style="align-self:flex-end; padding: 8px 22px; border-color: var(--accent);" onclick="summonOracle()">Listen</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div id="cast-modal" class="modal-overlay" onclick="toggleModal('cast-modal')">
         <div class="cast-box" onclick="event.stopPropagation()">
             <h3 style="color: var(--primary); letter-spacing: 4px; margin-top: 0; margin-bottom: 15px; font-family: 'Times New Roman', serif;">PROJECT TO THE BIG SCREEN</h3>
@@ -3216,15 +3108,6 @@
 
         // Set Default Aesthetic Mode on Root immediately
         document.documentElement.className = 'lunar-mode';
-
-        // PWA REGISTRATION
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                Promise.resolve({ scope: 'index-only-no-pwa' })
-                    .then(reg => console.log('Service Worker Registered!', reg))
-                    .catch(err => console.error('Service Worker Registration Failed:', err));
-            });
-        }
 
         // === 0. SOMNIADB (IndexedDB) - Fixes 5MB LocalStorage Limit ===
         const dbPromise = new Promise((resolve, reject) => {
@@ -3331,28 +3214,24 @@
             });
         }
 
-        // === 1. BOOT SEQUENCE ===
-        async function startEngine() {
-            document.body.classList.remove('booting');
-            if (typeof initSomniaSignals === 'function') initSomniaSignals();
-            const bootScreen = document.getElementById('boot-screen');
-            bootScreen.style.opacity = '0';
-            
-            if(!window.location.search) await restoreActiveState();
-
-            if (!activeAudio['fire']) {
-                toggleStem('fire', 'fire.mp3');
-                const fireSlider = document.getElementById('vol-fire');
-                if(fireSlider) fireSlider.value = 0.5; 
-            }
-            
-            setTimeout(() => { bootScreen.remove(); }, 1500);
+        // === 1. OPTIONAL AMBIENCE ===
+        function updateAmbienceButton() {
+            const button = document.getElementById('ambience-toggle');
+            if (!button) return;
+            const playing = Object.keys(activeAudio).length > 0;
+            button.textContent = playing ? 'Stop ambience' : 'Play ambience';
+            button.setAttribute('aria-pressed', String(playing));
+        }
+        function toggleDefaultAmbience() {
+            if (Object.keys(activeAudio).length) stopAllAudio();
+            else toggleStem('fire', 'fire.mp3');
         }
 
         // === 2. GLOBAL UI ===
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            toggleEditorCollapse(false);
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
         }
@@ -3364,10 +3243,7 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.classList.toggle('active');
-                if (modalId === 'oracle-modal') {
-                    // Update state variables to expand widget cleanly & slide chat out next to her
-                    document.body.classList.toggle('oracle-open', modal.classList.contains('active'));
-                }
+
             }
         }
         
@@ -3418,6 +3294,7 @@
             btn.onclick = () => {
                 grid.querySelectorAll('.toy-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+            toggleEditorCollapse(false);
                 document.getElementById('bg-anchor').style.backgroundImage = `url('${imgUrl}')`;
                 localStorage.setItem('somnia_active_bg_key', key);
                 saveCurrentState();
@@ -3540,9 +3417,6 @@
                             document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
                         }
                     }
-                    setNibReactionForBackgroundKey(activeBgKey);
-                } else {
-                    setNibReactionSprite('default');
                 }
 
                 if (stateStr) {
@@ -3668,23 +3542,23 @@
             if (state.bgKey === 'default_library' || state.bgKey === 'default_scribes_1_0') {
                 document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
                 localStorage.removeItem('somnia_active_bg_key');
-                setNibReactionSprite('default');
+
             } else if (state.bgKey && String(state.bgKey).startsWith('builtin:')) {
                 const builtInImage = String(state.bgKey).replace('builtin:', '');
                 document.getElementById('bg-anchor').style.backgroundImage = `url('${builtInImage}')`;
                 localStorage.setItem('somnia_active_bg_key', state.bgKey);
-                setNibReactionForBackgroundKey(state.bgKey);
+
             } else if (state.bgKey) {
                 const blob = await getMedia(state.bgKey);
                 if(blob) {
                     document.getElementById('bg-anchor').style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
                     localStorage.setItem('somnia_active_bg_key', state.bgKey);
                 }
-                setNibReactionSprite('default');
+
             } else {
                 document.getElementById('bg-anchor').style.backgroundImage = "url('scribes1.0.png')";
                 localStorage.removeItem('somnia_active_bg_key');
-                setNibReactionSprite('default');
+
             }
 
             updateVar('--anim-speed', state.vars.speed); updateVar('--glow-opac', state.vars.opac);
@@ -3731,7 +3605,7 @@
             { id: "simmeringpot", name: "Simmering Pot", url: "simmeringpot.mp3" },
             { id: "teacup", name: "Teacup Clink", url: "teacup.mp3" },
             { id: "thunder", name: "Thunderstorm", url: "thunder.mp3" },
-            { id: "waves", name: "Waves", url: "waves.mp3" },
+
             { id: "windchimes", name: "Wind Chimes", url: "windchimes.mp3" },
             { id: "winterwind", name: "Winter Wind", url: "winterwind.mp3" },
             { id: "xmasmusicbox1", name: "Xmas Music Box I", url: "xmasmusicbox1.mp3" },
@@ -3816,17 +3690,17 @@
             initAudioContext(); 
             const card = document.getElementById(`card-${id}`);
             if (activeAudio[id]) {
-                activeAudio[id].audio.pause(); delete activeAudio[id]; card.classList.remove('playing');
+                activeAudio[id].audio.pause(); delete activeAudio[id]; if(card) card.classList.remove('playing'); updateAmbienceButton();
             } else {
                 const audio = new Audio(url); audio.loop = true; 
                 const source = audioCtx.createMediaElementSource(audio); const gain = audioCtx.createGain();
                 gain.gain.value = document.getElementById(`vol-${id}`) ? document.getElementById(`vol-${id}`).value : 0.5;
                 source.connect(gain); gain.connect(masterGainNode);
-                audio.play().then(() => { activeAudio[id] = { audio, gain }; card.classList.add('playing'); }).catch(e => console.log("Unlock audio first."));
+                audio.play().then(() => { activeAudio[id] = { audio, gain }; if(card) card.classList.add('playing'); updateAmbienceButton(); }).catch(e => console.log("Audio playback unavailable",e));
             }
         }
         function adjustVol(id, val) { if (activeAudio[id]) activeAudio[id].gain.gain.value = val; }
-        function stopAllAudio() { Object.keys(activeAudio).forEach(id => { activeAudio[id].audio.pause(); document.getElementById(`card-${id}`).classList.remove('playing'); delete activeAudio[id]; }); }
+        function stopAllAudio() { Object.keys(activeAudio).forEach(id => { activeAudio[id].audio.pause(); document.getElementById(`card-${id}`)?.classList.remove('playing'); delete activeAudio[id]; }); updateAmbienceButton(); }
 
         // === 6. ATMOS & PARTICLES ===
         const colors = [
@@ -4165,6 +4039,7 @@
             } catch(e) {
                 somniaAlert("Memory Full!", "Your text journal is packed! Export it and clear some space to keep writing.");
                 archive.shift();
+                return;
             }
 
             input.value = "";
@@ -4172,12 +4047,8 @@
             document.getElementById('journal-media-name').innerText = "";
             renderAnnals();
 
-            if (typeof awardJournalXP === 'function') {
-                awardJournalXP();
-            }
-            if (typeof unlockNib === 'function') {
-                unlockNib(true);
-            }
+
+
 
             if (!window.hasRemindedExport) {
                 somniaAlert("Memory Saved! ✨", "Just a tiny reminder, sweet brain: don't forget to 'Export Journal' every so often to keep these cozy thoughts safe forever!");
@@ -4221,93 +4092,6 @@
 
 
         // === 8.5. CHRONICLE + WEATHER WIDGETS ===
-        function updateChronicleWidget() {
-            const now = new Date();
-            const timeEl = document.getElementById('time-display');
-            const dateEl = document.getElementById('date-display');
-            if (timeEl) {
-                timeEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            }
-            if (dateEl) {
-                dateEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
-            }
-        }
-
-        function weatherCodeToVibe(code, isDay) {
-            const night = isDay === 0 || isDay === false;
-            const table = {
-                0: [night ? '🌙' : '☀️', night ? 'Clear Moon' : 'Clear Sky'],
-                1: [night ? '🌙' : '🌤️', 'Mostly Clear'],
-                2: ['⛅', 'Partly Clouded'],
-                3: ['☁️', 'Clouded'],
-                45: ['🌫️', 'Fog'],
-                48: ['🌫️', 'Rime Fog'],
-                51: ['🌦️', 'Light Drizzle'],
-                53: ['🌦️', 'Drizzle'],
-                55: ['🌧️', 'Heavy Drizzle'],
-                61: ['🌧️', 'Light Rain'],
-                63: ['🌧️', 'Rain'],
-                65: ['🌧️', 'Heavy Rain'],
-                71: ['🌨️', 'Light Snow'],
-                73: ['🌨️', 'Snow'],
-                75: ['❄️', 'Heavy Snow'],
-                80: ['🌦️', 'Rain Showers'],
-                81: ['🌧️', 'Showers'],
-                82: ['⛈️', 'Heavy Showers'],
-                95: ['⛈️', 'Thunder'],
-                96: ['⛈️', 'Thunder Hail'],
-                99: ['⛈️', 'Storm Hail']
-            };
-            return table[code] || [night ? '🌙' : '✨', 'Sanctuary Sky'];
-        }
-
-        function setWeatherFallback() {
-            const hour = new Date().getHours();
-            const icon = hour >= 6 && hour < 18 ? '✨' : '🌙';
-            const label = hour >= 6 && hour < 12 ? 'Morning Glow' : hour < 18 ? 'Daylight Haze' : hour < 22 ? 'Evening Veil' : 'Moonlit Quiet';
-            const iconEl = document.getElementById('weather-icon');
-            const tempEl = document.getElementById('weather-temp');
-            const labelEl = document.getElementById('weather-label');
-            if (iconEl) iconEl.textContent = icon;
-            if (tempEl) tempEl.textContent = '--°F';
-            if (labelEl) labelEl.textContent = label;
-        }
-
-        async function initWeatherWidget() {
-            setWeatherFallback();
-            if (!navigator.geolocation || !window.fetch) return;
-
-            navigator.geolocation.getCurrentPosition(async position => {
-                try {
-                    const lat = position.coords.latitude.toFixed(4);
-                    const lon = position.coords.longitude.toFixed(4);
-                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit&timezone=auto`;
-                    const response = await fetch(url);
-                    if (!response.ok) throw new Error('Weather unavailable');
-                    const data = await response.json();
-                    const current = data.current || {};
-                    const temp = Math.round(current.temperature_2m);
-                    const [icon, label] = weatherCodeToVibe(current.weather_code, current.is_day);
-                    const iconEl = document.getElementById('weather-icon');
-                    const tempEl = document.getElementById('weather-temp');
-                    const labelEl = document.getElementById('weather-label');
-                    if (iconEl) iconEl.textContent = icon;
-                    if (tempEl && Number.isFinite(temp)) tempEl.textContent = `${temp}°F`;
-                    if (labelEl) labelEl.textContent = label;
-                } catch (error) {
-                    console.warn('SomniaScribes weather fallback:', error);
-                    setWeatherFallback();
-                }
-            }, () => setWeatherFallback(), { enableHighAccuracy: false, timeout: 7000, maximumAge: 30 * 60 * 1000 });
-        }
-
-        function initChronicleWidgets() {
-            updateChronicleWidget();
-            window.somniaChronicleTimer = window.somniaChronicleTimer || setInterval(updateChronicleWidget, 1000);
-            initWeatherWidget();
-        }
-
-
         // === 8.75. SCRIPTORIUM REVISION HELPERS ===
         const SCRIPTORIUM_JOURNAL_PROMPTS = [
             "One word is enough.",
@@ -4326,7 +4110,7 @@
             editor.value = existing ? existing + "\n\n" + prompt + "\n" : prompt + "\n";
             editor.focus();
             editor.selectionStart = editor.selectionEnd = editor.value.length;
-            if (typeof addXP === 'function') addXP(2, 'journal prompt');
+
         }
 
         function safeSetSlider(id, value) {
@@ -4346,67 +4130,11 @@
             moonlitArchive: 'moonlitarchive.png'
         };
 
-        const NIB_REACTION_SPRITES = {
-            default: 'nib_candle_mouse.png',
-            cozy: 'nib_reaction_cozy.png',
-            startled: 'nib_reaction_startled.png',
-            curious: 'nib_reaction_curious.png'
-        };
-
-        const NIB_PRESET_REACTION_MAP = {
-            'Rainy Window': 'cozy',
-            'Candle Desk': 'cozy',
-            'Midnight Pages': 'curious',
-            'Forest Margins': 'curious',
-            'Blanket Fort': 'cozy',
-            'Ink and Thunder': 'startled',
-            'Gentle Static': 'default',
-            'Moonlit Archive': 'curious'
-        };
-
-        const PRESET_LABEL_BY_BACKGROUND = {
-            'rainywindow.png': 'Rainy Window',
-            'candledesk.png': 'Candle Desk',
-            'midnightpages.png': 'Midnight Pages',
-            'forestmargins.png': 'Forest Margins',
-            'blanketfort.png': 'Blanket Fort',
-            'inkandthunder.png': 'Ink and Thunder',
-            'gentlestatic.png': 'Gentle Static',
-            'moonlitarchive.png': 'Moonlit Archive'
-        };
-
         function setBuiltInBackground(imageFile) {
             const bgAnchor = document.getElementById('bg-anchor');
             if (!bgAnchor || !imageFile) return;
             bgAnchor.style.backgroundImage = `url('${imageFile}')`;
             localStorage.setItem('somnia_active_bg_key', `builtin:${imageFile}`);
-        }
-
-        function setNibReactionSprite(mood = 'default') {
-            const nibImg = document.querySelector('#pet-nib img');
-            if (!nibImg) return;
-            nibImg.src = NIB_REACTION_SPRITES[mood] || NIB_REACTION_SPRITES.default;
-        }
-
-        function setNibReactionForPreset(presetLabel) {
-            const mood = NIB_PRESET_REACTION_MAP[presetLabel] || 'default';
-            setNibReactionSprite(mood);
-        }
-
-        function setNibReactionForBackgroundKey(bgKey) {
-            if (!bgKey || typeof bgKey !== 'string') {
-                setNibReactionSprite('default');
-                return;
-            }
-            if (bgKey.startsWith('builtin:')) {
-                const bgFile = bgKey.replace('builtin:', '');
-                const presetLabel = PRESET_LABEL_BY_BACKGROUND[bgFile];
-                if (presetLabel) {
-                    setNibReactionForPreset(presetLabel);
-                    return;
-                }
-            }
-            setNibReactionSprite('default');
         }
 
         function applyScriptoriumPreset(key) {
@@ -4472,7 +4200,6 @@
                 setBuiltInBackground(preset.bgImage);
                 localStorage.setItem('somnia_active_preset_label', preset.label);
             }
-            setNibReactionForPreset(preset.label);
 
             document.documentElement.className = preset.mode;
             const glowLayer = document.getElementById('glow-layer');
@@ -4505,233 +4232,15 @@
             }
 
             saveCurrentState();
-            if (typeof addXP === 'function') addXP(1, 'preset');
-            if (typeof showPetLoreForPreset === 'function') showPetLoreForPreset(preset.label);
+
+
             somniaAlert('Preset Loaded', `${preset.label} is active.`);
-        }
-
-        const INK_ORACLE_PERSONALITY = `The Ink Oracle is the candlelit lore-voice of the Scriptorium.
-She speaks as old paper, rain on tower glass, candle-smoke, Nib's tiny patrols, and the safe hush of a room that keeps unfinished things.
-She offers room whispers, tower lore, small story fragments, and gentle page-magic.
-She does not explain herself by what she used to be. She simply belongs to the Scriptorium.`;
-
-        const ORACLE_ROOM_WHISPERS = [
-            "The candle leans closer, as if the room has noticed you returned.",
-            "Ink settles in the bottle like a small black moon.",
-            "The desk remembers unfinished things without judging them.",
-            "Rain taps the tower glass in a language older than advice.",
-            "The Scriptorium keeps one chair open for the part of you that is tired.",
-            "Somewhere in the shelves, a book exhales dust and patience.",
-            "The city below is sharp. The room around you is not.",
-            "A page turns by itself, then thinks better of interrupting.",
-            "The fire makes a low sound of agreement.",
-            "The walls hum softly, like they are pretending not to listen.",
-            "The ink does not rush. Neither must you.",
-            "The room believes in drafts.",
-            "A little warmth gathers at the edge of the desk.",
-            "Nothing here needs to become a performance.",
-            "You may be unfinished here."
-        ];
-
-        const NIB_ROOM_WHISPERS = [
-            "Nib noses a crumb across the desk and looks terribly busy.",
-            "A tiny pawprint appears in the dust near the candle.",
-            "Nib sneezes at a mote of moonlight.",
-            "Nib climbs onto a closed book and declares it a hill.",
-            "Nib flicks his ears at the rain.",
-            "Nib watches the candle like it is telling secrets.",
-            "Nib tucks his tail around his feet and becomes a tiny comma.",
-            "Nib stares down the darkness with the confidence of a very small knight.",
-            "Nib drags a thread of gold ribbon behind the ink bottle.",
-            "Nib taps the desk twice. This may be a spell. Or manners.",
-            "Nib curls beside the warmest shadow.",
-            "Nib steals a crumb, regrets nothing, and vanishes behind a page.",
-            "Nib finds a safe corner in the margin.",
-            "Nib blinks at you as if you are also part of the furniture now.",
-            "Nib performs one tiny patrol around the candle."
-        ];
-
-        const ORACLE_NIB_EXCHANGES = [
-            "Nib: squeak.\nInk Oracle: Yes, little candle-thief, the scribe may have another minute.",
-            "The Ink Oracle lowers her voice. Nib immediately does the opposite and knocks over a crumb.",
-            "Nib climbs the bookstack. The Oracle pretends not to be impressed.",
-            "Ink Oracle: Careful with the quill.\nNib: absolutely not.",
-            "Nib circles the candle. The Oracle whispers, “Warmth is not a luxury here.”",
-            "Nib hides behind the inkpot. The Oracle marks his location with great discretion.",
-            "The Oracle hums a tower-lullaby. Nib falls asleep halfway through being suspicious.",
-            "Nib brings nothing useful and somehow improves the room.",
-            "Ink Oracle: We are being quiet.\nNib performs one tiny tap dance.",
-            "Nib squeaks at the window. The Oracle says, “Yes. The city is loud tonight.”",
-            "Nib settles near your words. The Oracle does not translate him. Some comfort does not need translation.",
-            "The Oracle folds a little silence around the room. Nib immediately curls inside it.",
-            "Nib gnaws a corner of imaginary paperwork. The Oracle approves this form of administration.",
-            "The candle flickers. Nib looks proud, as though he invented fire.",
-            "Ink Oracle: The room is still holding.\nNib: squeak.\nInk Oracle: Correct. So are we."
-        ];
-
-        const TOWER_LORE_LINES = [
-            "The Scriptorium lives high in the Candleward Tower, above gothic roofs where rain turns silver before it touches stone.",
-            "SomniaScapes glitters beautifully from up here, which is how the city hides its teeth.",
-            "The tower is older than the streets below it. Some say the city was built around its shadow, not the other way around.",
-            "At certain hours, the stairwell outside the Scriptorium adds an extra landing for people who are not ready to go back down.",
-            "The gargoyles below the tower do not guard treasure. They guard quiet.",
-            "From the window, the city canals look like ink spilled between cathedral bones.",
-            "The tower bells do not mark time. They mark thresholds.",
-            "There is a district below called the Velvet Narrows where every alley looks warm until it asks your name.",
-            "The Scriptorium is warded by candle-smoke, old grammar, and the small defiance of staying gentle in a dangerous city.",
-            "No one finds this room by being impressive. They find it by needing somewhere safe enough to be unfinished.",
-            "The upper tower windows bend moonlight into margins so silence has somewhere to sit.",
-            "The roofs of SomniaScapes are stitched with laundry lines, spell-cords, messenger ravens, and escaped wishes.",
-            "The Candleward Tower has no throne room. Its highest chamber is this desk.",
-            "In old city maps, this tower is labeled: For Fragments, Drafts, Small Survivals, and Weathered Hearts.",
-            "When thunder rolls across SomniaScapes, the tower does not shake. It listens.",
-            "Somewhere under the tower is a sealed archive of dreams too heavy to carry alone.",
-            "At dawn, the tower casts a shadow shaped like an open book across the sleeping district.",
-            "This is one of the few rooms in SomniaScapes where magic is allowed to be quiet."
-        ];
-
-        const TOWER_PROMPTS = [
-            "Look out the tower window: what does the city ask of you tonight?",
-            "Nib found a key that does not open a door. What does it open?",
-            "A bell tolls far below. What thought answers it?",
-            "The city is glittering and dangerous. What part of you needs a room above it?",
-            "Write one sentence the Candleward Tower would keep safe.",
-            "What would you leave on the desk before returning to the city?",
-            "A gargoyle saw you through the rain and nodded once. What did it understand?",
-            "The tower stairs added one extra landing for you. What was waiting there?",
-            "Nib dragged a tiny map across the page. Where does it lead?",
-            "A lantern below blinks three times. What message did it send?",
-            "The Scriptorium window shows the city as a spell. What word completes it?",
-            "What tiny thing in this room is protecting you tonight?"
-        ];
-
-        function escapeOracleHTML(value) {
-            return String(value || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        function appendOracleMessage(role, text) {
-            const chat = document.getElementById('oracle-chat');
-            if (!chat) return;
-            const div = document.createElement('div');
-            div.className = `oracle-msg ${role === 'user' ? 'user' : 'ai'}`;
-            div.innerHTML = escapeOracleHTML(text).replace(/\n/g, '<br>');
-            chat.appendChild(div);
-            chat.scrollTop = chat.scrollHeight;
-        }
-
-        function randomOracleItem(list) {
-            return list[Math.floor(Math.random() * list.length)];
-        }
-
-        function getOracleInputText() {
-            const input = document.getElementById('oracle-editor');
-            return input ? input.value.trim() : "";
-        }
-
-        function clearOracleInput() {
-            const input = document.getElementById('oracle-editor');
-            if (input) input.value = "";
-        }
-
-        function loreReply(kind, text = "") {
-            const fragment = text ? `\n\nThe page keeps your fragment safely:\n“${text.length > 170 ? text.slice(0, 170).trim() + "..." : text}”` : "";
-            if (kind === 'untangle') {
-                return `${randomOracleItem(ORACLE_NIB_EXCHANGES)}${fragment}`;
-            }
-            if (kind === 'story') {
-                return `${randomOracleItem(TOWER_LORE_LINES)}\n\nPrompt from the tower:\n${randomOracleItem(TOWER_PROMPTS)}${fragment}`;
-            }
-            if (kind === 'reflect') {
-                return `${randomOracleItem(ORACLE_ROOM_WHISPERS)}\n\n${randomOracleItem(TOWER_PROMPTS)}${fragment}`;
-            }
-
-            const roll = Math.random();
-            if (roll < 0.28) return `${randomOracleItem(ORACLE_ROOM_WHISPERS)}${fragment}`;
-            if (roll < 0.54) return `${randomOracleItem(NIB_ROOM_WHISPERS)}${fragment}`;
-            if (roll < 0.78) return `${randomOracleItem(ORACLE_NIB_EXCHANGES)}${fragment}`;
-            return `${randomOracleItem(TOWER_LORE_LINES)}\n\n${randomOracleItem(TOWER_PROMPTS)}${fragment}`;
-        }
-
-        function generateLocalOracleReply(kind, text) {
-            return loreReply(kind, text);
-        }
-
-        function oracleQuick(kind) {
-            const text = getOracleInputText();
-            if (text) {
-                appendOracleMessage('user', text);
-                clearOracleInput();
-            }
-            appendOracleMessage('ai', loreReply(kind, text));
-            if (typeof addXP === 'function') addXP(1, 'oracle lore');
-        }
-
-        function injectPrompt(text) {
-            const input = document.getElementById('oracle-editor');
-            if (!input) return;
-            input.value = text;
-            input.focus();
-        }
-
-        function summonOracle(kind = 'general') {
-            const text = getOracleInputText();
-            if (text) appendOracleMessage('user', text);
-            clearOracleInput();
-
-            const loadingId = 'local-lore-oracle-' + Date.now();
-            const chat = document.getElementById('oracle-chat');
-
-            if (chat) {
-                const loading = document.createElement('div');
-                loading.id = loadingId;
-                loading.className = 'oracle-msg ai';
-                loading.style.opacity = '0.55';
-                loading.textContent = 'The candle listens...';
-                chat.appendChild(loading);
-                chat.scrollTop = chat.scrollHeight;
-            }
-
-            setTimeout(() => {
-                const loading = document.getElementById(loadingId);
-                if (loading) loading.remove();
-                appendOracleMessage('ai', loreReply(kind, text));
-                if (typeof addXP === 'function') addXP(1, 'oracle lore');
-            }, 240);
-        }
-
-        function clearOracleChat() {
-            const chat = document.getElementById('oracle-chat');
-            if (!chat) return;
-            chat.innerHTML = `<div class="oracle-msg ai">The old ink has been cleared. The candle, the tower, and Nib are still here.</div>`;
-        }
-
-        function ambientOracleLore() {
-            if (document.body.classList.contains('booting') || document.body.classList.contains('cloaked')) return;
-            if (!document.body.classList.contains('oracle-open')) return;
-            if (Math.random() < 0.42) appendOracleMessage('ai', loreReply('general', ''));
-        }
-
-        if (!window.__oracleLoreTimer) {
-            window.__oracleLoreTimer = setInterval(ambientOracleLore, 42000);
-        }
-
-
-        // === 10. FLOATING ORACLE WIDGET INTERACTION ===
-        function activateOracle(event) {
-            if (event) event.stopPropagation();
-            // Toggle the Oracle Assistant Modal. The toggleModal script dynamically updates coordinates of the widget!
-            toggleModal('oracle-modal');
         }
 
         // === BOOT ===
         document.addEventListener('DOMContentLoaded', async () => {
             parseUrlState();
-            initChronicleWidgets();
+
             
             initStickers();
             populateGrid('color-grid', colors, 'color');
@@ -4740,60 +4249,20 @@ She does not explain herself by what she used to be. She simply belongs to the S
             populateGrid('particle-color-grid', particleColors, 'particleColor');
             populateGrid('glow-color-grid', glowColors, 'glowColor');
 
-            await loadCustomBackgrounds();
-            await loadCustomAudio();
-
-
-            try {
-                
-            } catch (error) {
-                console.warn('Local Oracle cleanup skipped:', error);
-            }
+            await Promise.allSettled([loadCustomBackgrounds(), loadCustomAudio()]);
+            if (!document.getElementById("mixer-container").children.length) initMixer();
+            if (!window.location.search) await restoreActiveState();
 
             initParticles();
             renderVault(); 
             updatePomoDisplay();
 const editor = document.getElementById('lore-editor');
             if (editor) { editor.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitLore(); } }); }
-            
-            const oracleInput = document.getElementById('oracle-editor'); 
-            if(oracleInput) { oracleInput.addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); summonOracle(); } }); }
 
             renderAnnals();
         });
     
         // === SOMNIA SIGNAL ENGINE: LIVE TIME + LOCAL WEATHER ===
-        const SOMNIA_WEATHER_CODES = {
-            0: ['☀️', 'Clear Sky'],
-            1: ['🌤️', 'Mostly Clear'],
-            2: ['⛅', 'Partly Clouded'],
-            3: ['☁️', 'Overcast'],
-            45: ['🌫️', 'Fog'],
-            48: ['🌫️', 'Rime Fog'],
-            51: ['🌦️', 'Light Drizzle'],
-            53: ['🌦️', 'Drizzle'],
-            55: ['🌧️', 'Heavy Drizzle'],
-            56: ['🌧️', 'Freezing Drizzle'],
-            57: ['🌧️', 'Freezing Drizzle'],
-            61: ['🌧️', 'Light Rain'],
-            63: ['🌧️', 'Rain'],
-            65: ['🌧️', 'Heavy Rain'],
-            66: ['🌧️', 'Freezing Rain'],
-            67: ['🌧️', 'Freezing Rain'],
-            71: ['❄️', 'Light Snow'],
-            73: ['❄️', 'Snow'],
-            75: ['❄️', 'Heavy Snow'],
-            77: ['❄️', 'Snow Grains'],
-            80: ['🌦️', 'Rain Showers'],
-            81: ['🌧️', 'Rain Showers'],
-            82: ['⛈️', 'Violent Showers'],
-            85: ['🌨️', 'Snow Showers'],
-            86: ['🌨️', 'Heavy Snow Showers'],
-            95: ['⛈️', 'Thunderstorm'],
-            96: ['⛈️', 'Storm + Hail'],
-            99: ['⛈️', 'Storm + Hail']
-        };
-
         function setTextIfPresent(id, value) {
             const el = document.getElementById(id);
             if (el) el.textContent = value;
@@ -4820,62 +4289,10 @@ const editor = document.getElementById('lore-editor');
             setTextIfPresent('date-display', date);
         }
 
-        function setWeatherFallback(reason = 'Sanctuary Sky') {
-            setTextIfPresent('weather-icon', '🌙 --°F');
-            setTextIfPresent('weather-text', reason);
-            setTextIfPresent('weather-temp', '--°F');
-            setTextIfPresent('weather-label', reason);
-        }
-
-        async function fetchSomniaWeatherByCoords(latitude, longitude) {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto`;
-            const response = await fetch(url, { cache: 'no-store' });
-            if (!response.ok) throw new Error('Weather request failed');
-            const data = await response.json();
-
-            const current = data.current || {};
-            const temp = Number.isFinite(current.temperature_2m)
-                ? `${Math.round(current.temperature_2m)}°F`
-                : '--°F';
-
-            const code = Number.isFinite(current.weather_code) ? current.weather_code : null;
-            const [icon, label] = SOMNIA_WEATHER_CODES[code] || ['🌙', 'Sanctuary Sky'];
-
-            setTextIfPresent('weather-icon', `${icon} ${temp}`);
-            setTextIfPresent('weather-text', label);
-
-            // Backward compatibility with older Scribes pill widget IDs.
-            setTextIfPresent('weather-temp', temp);
-            setTextIfPresent('weather-label', label);
-        }
-
-        function initSomniaWeather() {
-            if (!navigator.geolocation) {
-                setWeatherFallback('Weather Resting');
-                return;
-            }
-
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    fetchSomniaWeatherByCoords(
-                        position.coords.latitude,
-                        position.coords.longitude
-                    ).catch(() => setWeatherFallback('Weather Veiled'));
-                },
-                () => setWeatherFallback('Location Veiled'),
-                {
-                    enableHighAccuracy: false,
-                    timeout: 7000,
-                    maximumAge: 1000 * 60 * 30
-                }
-            );
-        }
-
         function initSomniaSignals() {
             updateSomniaClock();
             setInterval(updateSomniaClock, 1000 * 15);
-            initSomniaWeather();
-            setInterval(initSomniaWeather, 1000 * 60 * 30);
+            // No automatic location request.
         }
 
         if (document.readyState === 'loading') {
@@ -4885,609 +4302,7 @@ const editor = document.getElementById('lore-editor');
         }
 
     
-        // === SCRIPTORIUM INTEGRATION: RETURN, XP, AND ROOM BOND ===
-        function returnToCity(event) {
-            if (event) event.stopPropagation();
-            window.location.href = 'https://somniascapes.com/';
-        }
-
-        function getInkXP() {
-            return parseInt(localStorage.getItem('somniaScribesInkXP') || '0', 10);
-        }
-
-        function setInkXP(value) {
-            localStorage.setItem('somniaScribesInkXP', String(Math.max(0, value)));
-            updateXPDisplay();
-        }
-
-        function updateXPDisplay() {
-            const xpEl = document.getElementById('xp-display');
-            if (!xpEl) return;
-            const xp = getInkXP();
-            const level = Math.floor(xp / 100) + 1;
-            xpEl.textContent = `INK XP // ${xp}  ·  ROOM BOND ${level}`;
-        }
-
-        function addXP(amount, reason = '') {
-            const current = getInkXP();
-            setInkXP(current + Number(amount || 0));
-            if (reason) console.log(`[SomniaScribes] +${amount} XP: ${reason}`);
-        }
-
-        function awardJournalXP() {
-            const saves = parseInt(localStorage.getItem('somniaScribesJournalSaves') || '0', 10);
-            const isFirstEntry = saves === 0;
-            localStorage.setItem('somniaScribesJournalSaves', String(saves + 1));
-            addXP(isFirstEntry ? 25 : 10, isFirstEntry ? 'first journal entry' : 'journal entry');
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', updateXPDisplay);
-        } else {
-            updateXPDisplay();
-        }
-
-
     </script>
-
-
-    <div id="nib-game-modal" class="modal-overlay" onclick="closeNibGame()">
-        <div class="nib-game-stage" id="nib-game-stage" onclick="event.stopPropagation()">
-            <div class="nib-game-header">
-                <div class="nib-game-title" id="nib-game-title">Nib Game</div>
-                <div class="nib-game-stats" id="nib-game-stats">Score 0 · Time 0</div>
-            </div>
-            <img id="nib-feed-guide" class="nib-feed-guide" src="nib_reaction_cozy.png" alt="Nib waiting for snacks">
-            <div class="nib-game-toast" id="nib-game-toast">Nice!</div>
-            <div class="nib-game-instructions" id="nib-game-instructions">
-                <span><strong>Ready:</strong> Tiny games for a tiny mouse.</span>
-                <span id="nib-game-tip">Tap the glowing target or the falling snacks.</span>
-            </div>
-            <button class="toy-btn nib-game-close" onclick="closeNibGame()">Close</button>
-        </div>
-    </div>
-
-    <!-- Nib the Candle Mouse -->
-    <div id="pet-nib" title="Nib, the Candle Mouse" style="position:absolute; display:none; width:48px; height:48px; pointer-events:none; z-index:15000;">
-        <img src="nib_candle_mouse.png" alt="Nib, the Candle Mouse" style="width:100%; height:100%;">
-        <div id="pet-nib-lore" style="position:absolute; bottom:60px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.7); color:white; padding:4px 8px; border-radius:4px; font-size:12px; display:none;"></div>
-    </div>
-
-
-<script>
-const nibLore = [
-    "The ink remembers more kindly than people do.",
-    "A little draft is moving through the margins.",
-    "The room kept your words warm.",
-    "Something under the desk blinked, then pretended it didn’t.",
-    "The candle leaned closer."
-];
-
-const nibPresetLore = {
-    "Rainy Window": [
-        "Nib tucks his candle close to the rainy glass.",
-        "The window whispers. Nib listens from the warm side."
-    ],
-    "Candle Desk": [
-        "Nib approves of this candle. Very professional.",
-        "The desk glow makes Nib brave enough to peek out."
-    ],
-    "Midnight Pages": [
-        "Nib pads softly between the midnight pages.",
-        "The moonlight makes his little candle look ancient."
-    ],
-    "Forest Margins": [
-        "Nib found leaf-dust in the margins.",
-        "Something green and quiet made Nib sneeze."
-    ],
-    "Blanket Fort": [
-        "Nib has declared this blanket fort structurally excellent.",
-        "The room folds itself softer around you."
-    ],
-    "Ink and Thunder": [
-        "Nib heard the thunder and hid behind a comma.",
-        "The ink shivers, but the candle stays lit."
-    ],
-    "Gentle Static": [
-        "Nib’s whiskers twitch at the soft static.",
-        "The room hums like an old secret."
-    ],
-    "Moonlit Archive": [
-        "Nib patrols the moonlit shelves with great seriousness.",
-        "Silver dust gathers where tiny feet have been."
-    ]
-};
-
-let nibUnlocked = localStorage.getItem('nibUnlocked') === 'true';
-const nibEl = document.getElementById('pet-nib');
-const nibLoreEl = document.getElementById('pet-nib-lore');
-
-function unlockNib(showNotice = false) {
-    if (nibUnlocked) return;
-    nibUnlocked = true;
-    localStorage.setItem('nibUnlocked', 'true');
-
-    if (showNotice && typeof somniaAlert === 'function') {
-        somniaAlert("Something Small Appeared", "A tiny candle mouse named Nib has found his way into the Scriptorium.");
-    }
-
-    setTimeout(() => showNib("A tiny candle mouse has found a warm place near your words."), 900);
-}
-
-function getNibSafeSpot() {
-    const spots = [
-        { left: '8vw', top: '72vh' },
-        { left: '72vw', top: '70vh' },
-        { left: '84vw', top: '30vh' },
-        { left: '48vw', top: '82vh' },
-        { left: '62vw', top: '18vh' },
-        { left: '18vw', top: '24vh' }
-    ];
-
-    return spots[Math.floor(Math.random() * spots.length)];
-}
-
-function showNib(customLore = null) {
-    if (!nibUnlocked || !nibEl || !nibLoreEl || document.body.classList.contains('booting')) return;
-
-    const spot = getNibSafeSpot();
-    nibEl.style.left = spot.left;
-    nibEl.style.top = spot.top;
-
-    const lore = customLore || nibLore[Math.floor(Math.random() * nibLore.length)];
-    nibLoreEl.innerText = lore;
-    nibLoreEl.style.display = 'block';
-    nibEl.classList.add('nib-visible');
-
-    clearTimeout(window.__nibHideTimer);
-    window.__nibHideTimer = setTimeout(() => {
-        nibEl.classList.remove('nib-visible');
-        setTimeout(() => {
-            if (nibLoreEl) nibLoreEl.style.display = 'none';
-        }, 800);
-    }, 5200 + Math.random() * 2200);
-}
-
-function showPetLoreForPreset(presetLabel) {
-    setNibReactionForPreset(presetLabel);
-    if (!nibUnlocked) return;
-    const phrases = nibPresetLore[presetLabel] || nibLore;
-    showNib(phrases[Math.floor(Math.random() * phrases.length)]);
-}
-
-if (nibEl) {
-    nibEl.addEventListener('click', (event) => {
-        event.stopPropagation();
-        showNib();
-        if (typeof addXP === 'function') addXP(1, 'greeted Nib');
-    });
-}
-
-// Randomly show Nib every 24 seconds after unlock. The randomness is inside the check.
-setInterval(() => {
-    if (nibUnlocked && Math.random() > 0.45) showNib();
-}, 24000);
-
-// If already unlocked from a previous visit, let him appear after the boot clears.
-setTimeout(() => {
-    if (nibUnlocked && !document.body.classList.contains('booting')) showNib("Nib is still here, keeping the candle company.");
-}, 3500);
-</script>
-
-
-<script>
-/* === NIB MINI-GAMES: CATCH NIB + FEED NIB === */
-const NIB_GAME_STATE = {
-    active: false,
-    mode: null,
-    score: 0,
-    target: 0,
-    timeLeft: 0,
-    timer: null,
-    spawner: null,
-    mover: null
-};
-
-const NIB_GAME_BACKGROUNDS = {
-    catch: 'catchnib.png',
-    feed: 'feednib.png'
-};
-
-function getNibSpritePath(preferred = 'nib_candle_mouse.png') {
-    const candidates = [
-        preferred,
-        'nib_candle_mouse.png',
-        'nib_reaction_curious.png',
-        'nib_reaction_cozy.png',
-        'nib_reaction_startled.png'
-    ];
-    for (const candidate of candidates) {
-        if (candidate) return candidate;
-    }
-    return 'nib_candle_mouse.png';
-}
-
-function isNibUnlockedForGames() {
-    return localStorage.getItem('nibUnlocked') === 'true' || window.nibUnlocked === true;
-}
-
-function ensureNibGamesUnlocked() {
-    if (isNibUnlockedForGames()) return true;
-    if (typeof somniaAlert === 'function') {
-        somniaAlert("Nib Is Still Hiding", "Write and save your first journal entry. After Nib appears, his little games unlock.");
-    }
-    return false;
-}
-
-function setNibGameBackground(mode) {
-    const stage = document.getElementById('nib-game-stage');
-    if (!stage) return;
-    const bg = NIB_GAME_BACKGROUNDS[mode] || NIB_GAME_BACKGROUNDS.catch;
-    stage.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.54)), url('${bg}')`;
-    stage.style.backgroundSize = 'cover';
-    stage.style.backgroundPosition = 'center';
-}
-
-function setNibGameInstructions(mode) {
-    const instructions = document.getElementById('nib-game-instructions');
-    const tip = document.getElementById('nib-game-tip');
-    if (!instructions || !tip) return;
-
-    if (mode === 'catch') {
-        instructions.innerHTML = `<span><strong>Catch Nib:</strong> Tap Nib inside the glowing spell-ring before he blinks across the page.</span><span id="nib-game-tip">Catch him twelve times before the candle gutters.</span>`;
-    } else {
-        instructions.innerHTML = `<span><strong>Feed Nib:</strong> Catch the glowing pantry charms before they hit the floor.</span><span id="nib-game-tip">Warm treats help. Cursed crumbs and soggy scraps cost points.</span>`;
-    }
-}
-
-function toggleFeedGuide(show = false) {
-    const guide = document.getElementById('nib-feed-guide');
-    if (!guide) return;
-    guide.style.display = show ? 'block' : 'none';
-    if (show) {
-        guide.src = 'nib_reaction_cozy.png';
-        guide.onerror = function () {
-            this.onerror = null;
-            this.src = 'nib_candle_mouse.png';
-        };
-    }
-}
-
-function openNibGame(mode) {
-    if (!ensureNibGamesUnlocked()) return;
-
-    const modal = document.getElementById('nib-game-modal');
-    const stage = document.getElementById('nib-game-stage');
-    const title = document.getElementById('nib-game-title');
-
-    if (!modal || !stage || !title) return;
-
-    closeNibGame(false);
-
-    NIB_GAME_STATE.active = true;
-    NIB_GAME_STATE.mode = mode;
-    NIB_GAME_STATE.score = 0;
-
-    stage.querySelectorAll('.nib-catch-target, .nib-feed-item').forEach(el => el.remove());
-
-    setNibGameBackground(mode);
-    setNibGameInstructions(mode);
-    toggleFeedGuide(mode === 'feed');
-
-    if (mode === 'catch') {
-        NIB_GAME_STATE.target = 12;
-        NIB_GAME_STATE.timeLeft = 45;
-        title.textContent = 'Catch Nib';
-        modal.classList.add('active');
-        startCatchNibGame();
-    } else {
-        NIB_GAME_STATE.target = 18;
-        NIB_GAME_STATE.timeLeft = 50;
-        title.textContent = 'Feed Nib';
-        modal.classList.add('active');
-        startFeedNibGame();
-    }
-
-    updateNibGameStats();
-}
-
-function closeNibGame(removeActive = true) {
-    const modal = document.getElementById('nib-game-modal');
-    const stage = document.getElementById('nib-game-stage');
-
-    clearInterval(NIB_GAME_STATE.timer);
-    clearInterval(NIB_GAME_STATE.spawner);
-    clearInterval(NIB_GAME_STATE.mover);
-
-    NIB_GAME_STATE.timer = null;
-    NIB_GAME_STATE.spawner = null;
-    NIB_GAME_STATE.mover = null;
-    NIB_GAME_STATE.active = false;
-
-    if (stage) {
-        stage.querySelectorAll('.nib-catch-target, .nib-feed-item').forEach(el => el.remove());
-    }
-
-    toggleFeedGuide(false)
-    if (removeActive && modal) modal.classList.remove('active');
-}
-
-function updateNibGameStats() {
-    const stats = document.getElementById('nib-game-stats');
-    if (!stats) return;
-    stats.textContent = `Score ${NIB_GAME_STATE.score}/${NIB_GAME_STATE.target} · Time ${NIB_GAME_STATE.timeLeft}`;
-}
-
-function tickNibGameTimer() {
-    NIB_GAME_STATE.timeLeft -= 1;
-    updateNibGameStats();
-
-    if (NIB_GAME_STATE.timeLeft <= 0) {
-        finishNibGame(false);
-    }
-}
-
-function showNibGameToast(message) {
-    const toast = document.getElementById('nib-game-toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(window.__nibGameToastTimer);
-    window.__nibGameToastTimer = setTimeout(() => toast.classList.remove('show'), 900);
-}
-
-function awardNibGameXP(amount, reason) {
-    if (typeof addXP === 'function') {
-        addXP(amount, reason);
-    } else {
-        const current = parseInt(localStorage.getItem('somniaScribesInkXP') || '0', 10);
-        localStorage.setItem('somniaScribesInkXP', String(current + amount));
-    }
-}
-
-function finishNibGame(won) {
-    if (!NIB_GAME_STATE.active) return;
-
-    const mode = NIB_GAME_STATE.mode;
-    const score = NIB_GAME_STATE.score;
-
-    clearInterval(NIB_GAME_STATE.timer);
-    clearInterval(NIB_GAME_STATE.spawner);
-    clearInterval(NIB_GAME_STATE.mover);
-
-    NIB_GAME_STATE.timer = null;
-    NIB_GAME_STATE.spawner = null;
-    NIB_GAME_STATE.mover = null;
-    NIB_GAME_STATE.active = false;
-
-    const xp = won ? (mode === 'catch' ? 28 : 32) : Math.max(3, Math.floor(score / 2));
-    awardNibGameXP(xp, won ? `${mode} Nib win` : `${mode} Nib try`);
-
-    if (typeof somniaAlert === 'function') {
-        if (won) {
-            somniaAlert(
-                mode === 'catch' ? "Nib Was Caught" : "Nib Was Fed",
-                mode === 'catch'
-                    ? `You caught Nib ${score} times. +${xp} Ink XP.`
-                    : `Nib accepted ${score} tiny offerings. +${xp} Ink XP.`
-            );
-        } else {
-            somniaAlert(
-                "Nib Slipped Away",
-                `You scored ${score}. +${xp} Ink XP for trying.`
-            );
-        }
-    }
-
-    if (typeof showNib === 'function') {
-        setTimeout(() => showNib(won ? "Nib looks extremely proud of this nonsense." : "Nib vanishes, but leaves a warm little footprint."), 500);
-    }
-
-    closeNibGame(true);
-}
-
-function getNibGameBounds(itemSize = 90) {
-    const stage = document.getElementById('nib-game-stage');
-    if (!stage) return { maxX: 200, maxY: 200 };
-    const rect = stage.getBoundingClientRect();
-    return {
-        maxX: Math.max(10, rect.width - itemSize - 24),
-        maxY: Math.max(110, rect.height - itemSize - 150)
-    };
-}
-
-function moveCatchTarget(target) {
-    const stage = document.getElementById('nib-game-stage');
-    if (stage && target && target.parentNode === stage) {
-        const oldX = parseFloat(target.style.left || '0') + 58;
-        const oldY = parseFloat(target.style.top || '0') + 58;
-        if (oldX > 58 || oldY > 58) paintInkCatchTrail(stage, oldX, oldY);
-    }
-
-    const bounds = getNibGameBounds(124);
-    const x = 16 + Math.random() * bounds.maxX;
-    const y = 82 + Math.random() * Math.max(24, bounds.maxY - 44);
-    target.style.left = `${x}px`;
-    target.style.top = `${y}px`;
-}
-
-
-function paintInkCatchTrail(stage, x, y) {
-    if (!stage) return;
-    const trail = document.createElement('span');
-    trail.className = 'ink-catch-trail';
-    trail.style.left = `${x - 14}px`;
-    trail.style.top = `${y - 14}px`;
-    stage.appendChild(trail);
-    setTimeout(() => trail.remove(), 760);
-}
-
-function burstInkCatch(stage, x, y) {
-    if (!stage) return;
-    for (let i = 0; i < 9; i++) {
-        const burst = document.createElement('span');
-        burst.className = 'ink-catch-burst';
-        const angle = (Math.PI * 2 * i / 9) + Math.random() * 0.35;
-        const dist = 34 + Math.random() * 42;
-        burst.style.left = `${x}px`;
-        burst.style.top = `${y}px`;
-        burst.style.setProperty('--burst-x', `${Math.cos(angle) * dist}px`);
-        burst.style.setProperty('--burst-y', `${Math.sin(angle) * dist}px`);
-        stage.appendChild(burst);
-        setTimeout(() => burst.remove(), 700);
-    }
-}
-
-function startCatchNibGame() {
-    const stage = document.getElementById('nib-game-stage');
-    if (!stage) return;
-
-    const target = document.createElement('button');
-    target.className = 'nib-catch-target ink-catch-target';
-    target.type = 'button';
-    target.setAttribute('aria-label', 'Catch Nib in the spell ring');
-    target.innerHTML = `
-        <img src="${getNibSpritePath('nib_reaction_curious.png')}" alt="">
-        <span class="ink-catch-mote"></span>
-        <span class="ink-catch-mote"></span>
-        <span class="ink-catch-mote"></span>
-    `;
-
-    const img = target.querySelector('img');
-    if (img) {
-        img.onerror = function () {
-            if (this.src.includes('nib_reaction_curious.png')) {
-                this.src = 'nib_candle_mouse.png';
-            } else if (this.src.includes('nib_candle_mouse.png')) {
-                this.src = 'nib_reaction_cozy.png';
-            } else {
-                this.onerror = null;
-            }
-        };
-    }
-
-    target.addEventListener('click', event => {
-        event.stopPropagation();
-
-        const rect = target.getBoundingClientRect();
-        const stageRect = stage.getBoundingClientRect();
-        burstInkCatch(stage, rect.left - stageRect.left + rect.width / 2, rect.top - stageRect.top + rect.height / 2);
-
-        NIB_GAME_STATE.score += 1;
-        showNibGameToast(["Caught Nib!", "Nib blinked!", "Tiny comet!", "Mouse in the margin!", "Candle hop!"][Math.floor(Math.random() * 5)]);
-        updateNibGameStats();
-
-        if (NIB_GAME_STATE.score >= NIB_GAME_STATE.target) {
-            finishNibGame(true);
-            return;
-        }
-
-        moveCatchTarget(target);
-    });
-
-    stage.appendChild(target);
-    requestAnimationFrame(() => moveCatchTarget(target));
-
-    NIB_GAME_STATE.timer = setInterval(tickNibGameTimer, 1000);
-    NIB_GAME_STATE.mover = setInterval(() => {
-        if (NIB_GAME_STATE.active && NIB_GAME_STATE.mode === 'catch') moveCatchTarget(target);
-    }, 820);
-
-    showNibGameToast("Catch Nib twelve times!");
-}
-
-
-function burstFeedCharm(stage, x, y, bad = false) {
-    if (!stage) return;
-    for (let i = 0; i < 8; i++) {
-        const spark = document.createElement('span');
-        spark.className = `feed-spark ${bad ? 'bad' : ''}`;
-        const angle = (Math.PI * 2 * i / 8) + Math.random() * 0.3;
-        const dist = 28 + Math.random() * 34;
-        spark.style.left = `${x}px`;
-        spark.style.top = `${y}px`;
-        spark.style.setProperty('--spark-x', `${Math.cos(angle) * dist}px`);
-        spark.style.setProperty('--spark-y', `${Math.sin(angle) * dist}px`);
-        stage.appendChild(spark);
-        setTimeout(() => spark.remove(), 700);
-    }
-}
-
-function spawnFeedItem() {
-    if (!NIB_GAME_STATE.active || NIB_GAME_STATE.mode !== 'feed') return;
-
-    const stage = document.getElementById('nib-game-stage');
-    if (!stage) return;
-
-    const item = document.createElement('button');
-    const good = Math.random() > 0.34;
-    const goodFood = [
-        { emoji: '🍯', label: 'Honey', rare: true, points: 2 },
-        { emoji: '🧀', label: 'Cheese', points: 1 },
-        { emoji: '🍓', label: 'Berry', points: 1 },
-        { emoji: '🌰', label: 'Nut', points: 1 },
-        { emoji: '🍪', label: 'Biscuit', points: 1 },
-        { emoji: '☕', label: 'Steam', points: 1 }
-    ];
-    const badFood = [
-        { emoji: '🕯️', label: 'Wax', points: -1 },
-        { emoji: '🪨', label: 'Stone', points: -1 },
-        { emoji: '💧', label: 'Soggy', points: -1 },
-        { emoji: '🕸️', label: 'Web', points: -1 }
-    ];
-
-    const payload = good
-        ? goodFood[Math.floor(Math.random() * goodFood.length)]
-        : badFood[Math.floor(Math.random() * badFood.length)];
-
-    item.className = `nib-feed-item ${good ? 'good' : 'bad'} ${payload.rare ? 'rare' : ''}`;
-    item.type = 'button';
-    item.innerHTML = `<span>${payload.emoji}</span><small>${payload.label}</small>`;
-    item.setAttribute('aria-label', good ? 'Nib snack' : 'Not food');
-
-    const bounds = getNibGameBounds(78);
-    item.style.left = `${12 + Math.random() * bounds.maxX}px`;
-    item.style.top = `-84px`;
-    item.style.animationDuration = `${2.35 + Math.random() * 1.05}s`;
-
-    item.addEventListener('click', event => {
-        event.stopPropagation();
-
-        const rect = item.getBoundingClientRect();
-        const stageRect = stage.getBoundingClientRect();
-        burstFeedCharm(stage, rect.left - stageRect.left + rect.width / 2, rect.top - stageRect.top + rect.height / 2, !good);
-
-        if (good) {
-            NIB_GAME_STATE.score += payload.points || 1;
-            showNibGameToast(payload.rare
-                ? "Golden honey!"
-                : ["Nib accepts.", "Tiny feast!", "Good charm.", "Nib is pleased."][Math.floor(Math.random() * 4)]);
-        } else {
-            NIB_GAME_STATE.score = Math.max(0, NIB_GAME_STATE.score + (payload.points || -1));
-            showNibGameToast(["Cursed crumb.", "Not for Nib.", "Soggy scrap!", "Nib refuses."][Math.floor(Math.random() * 4)]);
-        }
-
-        updateNibGameStats();
-        item.remove();
-
-        if (NIB_GAME_STATE.score >= NIB_GAME_STATE.target) {
-            finishNibGame(true);
-        }
-    });
-
-    item.addEventListener('animationend', () => item.remove());
-    stage.appendChild(item);
-}
-
-function startFeedNibGame() {
-    NIB_GAME_STATE.timer = setInterval(tickNibGameTimer, 1000);
-    NIB_GAME_STATE.spawner = setInterval(spawnFeedItem, 460);
-    spawnFeedItem();
-    spawnFeedItem();
-    spawnFeedItem();
-    showNibGameToast("Catch eighteen pantry charms!");
-}
-</script>
 
 
 <script>
@@ -5658,12 +4473,7 @@ function startFeedNibGame() {
             setWeatherButton('Tap for local sky', false);
         }
 
-        // If user already allowed before, try one quiet refresh shortly after load.
-        try {
-            if (localStorage.getItem('somnia_weather_ok') === '1') {
-                setTimeout(() => window.refreshSomniaWeather(), 1200);
-            }
-        } catch (error) {}
+        // Cached weather is shown without an automatic refresh.
     });
 })();
 </script>
@@ -5689,44 +4499,8 @@ window.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
-<script>
-/* === RETURN TO SOMNIASCAPES DOT COM === */
-window.SOMNIASCAPES_HOME_URL = 'https://somniascapes.com/';
 
-window.returnToCity = function(event) {
-    if (event) event.stopPropagation();
-    window.location.href = window.SOMNIASCAPES_HOME_URL;
-};
-</script>
-    <script>
-
-        // --- SCRIPTORIUM ALIGNMENT V1: POSITIVE PROTIPS COPY ---
-        function polishScribesProtips() {
-            const replacements = [
-                ["this is not therapy", "this is a quiet writing chamber"],
-                ["not therapy", "quiet writing chamber"],
-                ["this is not a therapist", "this is a lore-lit companion space"],
-                ["not a therapist", "lore-lit companion"],
-                ["this is not medical advice", "this is a soft place to gather your words"],
-                ["not medical advice", "soft reflection space"],
-                ["this is not a crisis tool", "this is a calm room for ordinary moments and gentle returns"]
-            ];
-
-            document.querySelectorAll('body *').forEach((el) => {
-                if (!el || el.children.length) return;
-                let txt = el.textContent;
-                if (!txt) return;
-                let changed = txt;
-                replacements.forEach(([a,b]) => {
-                    const rx = new RegExp(a, 'ig');
-                    changed = changed.replace(rx, b);
-                });
-                if (changed !== txt) el.textContent = changed;
-            });
-        }
-        document.addEventListener('DOMContentLoaded', polishScribesProtips);
-
-    </script>
+    
     <script>
 
         // --- SCRIPTORIUM ALIGNMENT V2: REAL COLLAPSIBLE EDITOR ---
@@ -5750,127 +4524,20 @@ window.returnToCity = function(event) {
 
         document.addEventListener('DOMContentLoaded', () => {
             try {
-                const saved = localStorage.getItem('somniascribes_editor_collapsed');
-                if (saved === '1') toggleEditorCollapse(true);
+                toggleEditorCollapse(true);
             } catch (e) {}
         });
 
     </script>
 
-    <div id="oracle-lore-panel" class="oracle-lore-panel" aria-live="polite">
-        <button id="oracle-lore-close" class="oracle-lore-close" type="button" aria-label="Close Ink Oracle">×</button>
-        <div id="oracle-lore-log" class="oracle-lore-log">
-            <div class="oracle-msg ai">The Ink Oracle waits beside the candle. Choose a whisper when the tower should speak.</div>
-        </div>
-        <div id="oracle-lore-buttons" class="oracle-lore-buttons" aria-label="Ink Oracle lore choices">
-            <button class="oracle-lore-btn" type="button" data-oracle-guide="whisper">Whisper</button>
-            <button class="oracle-lore-btn" type="button" data-oracle-guide="tower">Tower</button>
-            <button class="oracle-lore-btn" type="button" data-oracle-guide="nib">Nib</button>
-            <button class="oracle-lore-btn" type="button" data-oracle-guide="prompt">Spark</button>
-        </div>
-    </div>
-
-    <script>
-        // --- SCRIPTORIUM ALIGNMENT V10: WORKING ORACLE BUTTONS + CLOSE ---
-        const ORACLE_GUIDE_LORE_V10 = {
-            whisper: [
-                "The candle leans toward the page. The Ink Oracle murmurs: one sentence is enough to open the door.",
-                "Rain touches the tower glass. Somewhere between the shelves, a blank page waits without judgment.",
-                "The Scriptorium breathes softer when you begin with one small truth."
-            ],
-            tower: [
-                "Candleward Tower was built for unfinished things: drafts, memories, fragments, and names too heavy to carry outside the room.",
-                "Every shelf in the Scriptorium keeps a different weather. Some hold storms. Some hold moonlight. Some hold the quiet after.",
-                "The oldest rule of the tower is simple: no page has to become a masterpiece before it is allowed to exist."
-            ],
-            nib: [
-                "Nib patrols the desk-edge with a candle crumb tucked under one paw. He reports that the room is safe enough for one tiny beginning.",
-                "Nib found a margin-spark behind the ink bottle. He recommends putting down one word before it escapes.",
-                "Nib has declared the next sentence a treasure. He is very serious about this."
-            ],
-            prompt: [
-                "Page Spark: What color is today, and where do you feel it in the room?",
-                "Page Spark: Write the thing sitting on your chest as if it were weather passing over the tower.",
-                "Page Spark: What can wait until tomorrow, and what wants one gentle line tonight?"
-            ]
-        };
-
-        function isOracleLorePanelOpen() {
-            return document.body.classList.contains('oracle-panel-open') || document.body.classList.contains('oracle-open');
-        }
-
-        function openOracleLorePanel() {
-            document.body.classList.add('oracle-open', 'oracle-panel-open');
-            const modal = document.getElementById('oracle-modal');
-            if (modal) modal.classList.remove('active');
-        }
-
-        function closeOracleLorePanel() {
-            document.body.classList.remove('oracle-open', 'oracle-panel-open');
-            const modal = document.getElementById('oracle-modal');
-            if (modal) modal.classList.remove('active');
-        }
-
-        function toggleOracleLorePanel() {
-            if (isOracleLorePanelOpen()) {
-                closeOracleLorePanel();
-            } else {
-                openOracleLorePanel();
-            }
-        }
-
-        function oracleGuideSpeak(kind) {
-            openOracleLorePanel();
-
-            const log = document.getElementById('oracle-lore-log');
-            if (!log) return;
-
-            const choices = ORACLE_GUIDE_LORE_V10[kind] || ORACLE_GUIDE_LORE_V10.whisper;
-            const text = choices[Math.floor(Math.random() * choices.length)];
-
-            const msg = document.createElement('div');
-            msg.className = 'oracle-msg ai';
-            msg.textContent = text;
-            log.appendChild(msg);
-            log.scrollTop = log.scrollHeight;
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const oracleAvatar =
-                document.querySelector('.ink-oracle-outer') ||
-                document.getElementById('ink-oracle') ||
-                document.querySelector('.oracle-avatar');
-
-            if (oracleAvatar) {
-                oracleAvatar.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    toggleOracleLorePanel();
-                }, true);
-            }
-
-            const closeBtn = document.getElementById('oracle-lore-close');
-            if (closeBtn) {
-                closeBtn.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    closeOracleLorePanel();
-                }, true);
-            }
-
-            document.addEventListener('click', (event) => {
-                const btn = event.target.closest('.oracle-lore-btn');
-                if (!btn) return;
-                event.preventDefault();
-                event.stopPropagation();
-                oracleGuideSpeak(btn.dataset.oracleGuide || 'whisper');
-            }, true);
-
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') closeOracleLorePanel();
-            });
-        });
-    </script>
-
+<script>
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('cloaked')) restoreUI();
+});
+</script>
+<style>
+#maker-panel.editor-collapsed .tab-bar { display:none !important; }
+#maker-panel.editor-collapsed { min-height:0 !important; }
+</style>
 </body>
 </html>
