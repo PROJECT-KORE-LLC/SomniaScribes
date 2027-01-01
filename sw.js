@@ -1,22 +1,22 @@
-/* SomniaScribes Block 06 — scoped offline PWA.
+/* SomniaScheds Block 02c — scoped offline PWA.
  * Update SHELL_VERSION whenever releasing a new app shell.
  * CacheStorage is origin-wide on GitHub Pages: never delete unrelated caches.
  */
 'use strict';
 const ROOT = new URL(self.registration.scope);
 const ROOT_PATH = ROOT.pathname;
-const PREFIX = 'somniascribes-pwa:' + ROOT_PATH + ':';
-const SHELL_VERSION = '06.1';
+const PREFIX = 'somniascheds-pwa:' + ROOT_PATH + ':';
+const SHELL_VERSION = '02.3';
 const SHELL_CACHE = PREFIX + 'shell-' + SHELL_VERSION;
 const ASSET_CACHE = PREFIX + 'assets-v1';
 const shellFiles = ['index.html','manifest.json','icon1.0.png','icon1.0-192.png','icon1.0-180.png','icon1.0-48.png','icon1.0-maskable.png'];
-const imageFiles = ['scribes1.0.png','rainywindow.png','candledesk.png','midnightpages.png','forestmargins.png','blanketfort.png','inkandthunder.png','gentlestatic.png','moonlitarchive.png'];
-const audioFiles = ['binarymusicbox.mp3','cat.mp3','clock.mp3','crickets.mp3','darkmusic1.mp3','fire.mp3','frogs.mp3','musicbox1.mp3','musicbox2.mp3','musicbox3.mp3','owls.mp3','rain.mp3','raven.mp3','simmeringpot.mp3','teacup.mp3','thunder.mp3','windchimes.mp3','winterwind.mp3','xmasmusicbox1.mp3','xmasmusicbox2.mp3','xmasmusicbox3.mp3'];
+const imageFiles = ["library.png", "scheds1.png", "scheds2.png", "scheds3.png", "scheds4.png", "scheds5.png", "scheds6.png", "scheds7.png", "scheds8.png"];
+const audioFiles = ['binarymusicbox.mp3','cat.mp3','clock.mp3','crickets.mp3','darkmusic1.mp3','fire.mp3','frogs.mp3','musicbox1.mp3','musicbox2.mp3','musicbox3.mp3','owls.mp3','rain.mp3','raven.mp3','simmeringpot.mp3','teacup.mp3','thunder.mp3','waves.mp3','windchimes.mp3','winterwind.mp3','xmasmusicbox1.mp3','xmasmusicbox2.mp3','xmasmusicbox3.mp3'];
 const assetFiles = [...imageFiles,...audioFiles];
 const shellSet = new Set(shellFiles), imageSet = new Set(imageFiles), audioSet = new Set(audioFiles);
 const urlOf = file => new URL(file, ROOT).href;
 const absoluteRequest = (file,options={}) => new Request(urlOf(file),options);
-const offlineResponse = () => new Response('SomniaScribes is offline and this resource has not been saved yet. Connect to the internet and try again.',{status:503,statusText:'Offline',headers:{'Content-Type':'text/plain; charset=utf-8'}});
+const offlineResponse = () => new Response('SomniaScheds is offline and this resource has not been saved yet. Connect to the internet and try again.',{status:503,statusText:'Offline',headers:{'Content-Type':'text/plain; charset=utf-8'}});
 let packJob = null;
 
 // Every shell file is required. Do not activate a broken or partial shell.
@@ -25,16 +25,16 @@ self.addEventListener('install',event=>{
     const cache=await caches.open(SHELL_CACHE);
     await cache.addAll(shellFiles.map(file=>absoluteRequest(file,{cache:'reload'})));
     // The first room must be available offline. This is the only large eager asset.
-    const res=await fetch(absoluteRequest('scribes1.0.png',{cache:'reload'}));
+    const res=await fetch(absoluteRequest('library.png',{cache:'reload'}));
     if(!res.ok||res.status!==200)throw Error('Opening artwork unavailable');
-    await (await caches.open(ASSET_CACHE)).put(urlOf('scribes1.0.png'),res);
-    // No skipWaiting on update: existing pages may contain an unsaved journal draft.
+    await (await caches.open(ASSET_CACHE)).put(urlOf('library.png'),res);
+    // No skipWaiting on update: existing pages may contain an unsaved planner draft.
   })());
 });
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>(k.startsWith(PREFIX+'shell-')&&k!==SHELL_CACHE) || k==='somniascribes-v35-return-to-dot-com').map(k=>caches.delete(k)));
+    await Promise.all(keys.filter(k=>(k.startsWith(PREFIX+'shell-')&&k!==SHELL_CACHE) || ['somniascheds-v3-library-librarian-static','somniascheds-v3-library-librarian-runtime'].includes(k)).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
