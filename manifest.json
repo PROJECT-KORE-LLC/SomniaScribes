@@ -1,45 +1,18 @@
 {
-  "id": "/SomniaScheds/",
-  "name": "SomniaScheds",
-  "short_name": "Scheds",
-  "description": "A private personal planner in a customizable ambient sanctuary.",
+  "id": "./",
+  "name": "SomniaScribes",
+  "short_name": "Scribes",
+  "description": "A private writing sanctuary with customizable ambience.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090e0c",
-  "theme_color": "#090e0c",
+  "background_color": "#08060b",
+  "theme_color": "#08060b",
   "orientation": "any",
   "lang": "en",
   "icons": [
-    {
-      "src": "icon1.0-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon1.0.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon1.0-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Open planner",
-      "url": "./#planner",
-      "icons": [
-        {
-          "src": "icon1.0-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
+    { "src": "icon1.0-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon1.0.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon1.0-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
